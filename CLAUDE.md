@@ -15,6 +15,13 @@ are under [Design of the new validation set](#design-of-the-new-validation-set) 
 - **The Git LFS objects are the only copy of the audio and spots.** The radio signals were live and the raw
   run folders (`~/tmp/ft8-validation-set/…`) are gone. Never run `git lfs prune`, rewrite history, or
   force-push over the LFS commits.
+- **The new set replaces runs 1–4** (decided 2026-11-15). They're deleted **only** at the end (`PLAN.md`
+  Phase 6), once the new set is published:
+  - Tag the last commit that has them (`v1-runs1-4`) and push the tag.
+  - Delete them with a **normal commit**. Never rewrite history or prune LFS.
+  - The old data then stays retrievable from the tag, and ft8-nn's submodule pin and its published numbers keep
+    working.
+  - Until then, runs 1–4 stay as they are.
 - **Never edit files listed in a `MANIFEST.sha256`** (`meta.json`, `decodes.txt`, `selection.json`,
   `session.json`, the audio, the spots). The byte-for-byte restore check depends on them. Put new derived data
   in new files.
@@ -29,7 +36,7 @@ are under [Design of the new validation set](#design-of-the-new-validation-set) 
   - Respect busy, time-limit and session-limit replies, and back off.
   - Keep the `ft8-recorder` ident and user agent.
   - No parallel probes per receiver; at most 2 UberSDR sessions per instance.
-- **Work on `new-validation-set-rules`, never on `main`.** Runs 1–4 on `main` are published and stay as they are.
+- **Work on `new-validation-set-rules`, never on `main`.** Runs 1–4 stay untouched until `PLAN.md` Phase 6.
 
 ## Layout
 
@@ -64,8 +71,9 @@ Stored vs. derived:
 
 ## Environment
 
-- **Python 3.12** (`.tool-versions`: 3.12.14, via asdf) for every tool **except `tools/ubersdr.py`**.
-  - `ubersdr.py` needs **Python ≥ 3.14** for the stdlib `compression.zstd`.
+- **Python: moving to 3.14** (decided 2026-11-15; `PLAN.md` 1e). Today `.tool-versions` still pins 3.12.14 for
+  the existing tools.
+  - `tools/ubersdr.py` already needs **≥ 3.14**, for the stdlib `compression.zstd`.
   - Inside this repo, `python3` and the asdf `python3.14` shim both resolve to 3.12 (`.tool-versions`), so call
     an explicit interpreter: `/opt/homebrew/bin/python3.14` (3.14.10 on this Mac).
   - All tools are stdlib only; keep it that way.
@@ -214,10 +222,32 @@ dropped. Dates refer to when they were measured.
      AP, context or repeat stages.
    - It isn't addressed to an UberSDR instance's own callsign, or to `K1ABC`.
    - The decoder at either end can be different.
-3. **confirmed** = `slot` or `xconf`.
-4. **`active`**: the sender was spotted on the band within ±10 min, so it's a real station. Count it as real for
+3. **confirmed** = `slot` or `xconf`. **Spots from SDRs count as confirmations** (decided 2026-11-15), including
+   UberSDR instances' own decodes.
+4. **Exclusive decodes need a stronger confirmation** (decided 2026-11-15). We expect ft8-nn to decode far more
+   than the other decoders. For a decode that **no other decoder finds on our receiver**, the weak point is our
+   receiver's own decoders, so confirm it from **other SDRs** instead: `xconf-strict`.
+   - **What it needs**: another SDR decoded the same message in the same slot, with **tight frequency and DT
+     tolerances**. The coincidence of time, frequency and full message text is what makes it strong.
+     - Set the tolerances from the measured spread of cross-receiver pairs (`PLAN.md` 2b), not by guessing.
+     - Remove each receiver's frequency offset first, **and its DT offset**: Kiwi timing is estimated from
+       packet arrival.
+   - **Where the precision comes from**:
+     - **UberSDR spots give `dt` in whole seconds only**, so a confirmation from an UberSDR spot rests on
+       **frequency**. In the first test, the instance's GPS-locked receiver agreed with our recording to within
+       2 Hz.
+     - DT precision needs the confirming SDR's **audio**, decoded by us.
+   - **Any decoder can confirm**, ft8-nn included: running ft8-nn on the other recorded SDRs is what can confirm
+     ft8-nn's weak exclusive decodes. The no-a-priori rule still applies.
+   - **Exclude zero-filled gaps.** Two receivers with zero-filled gaps feed a decoder identical input, so a
+     deterministic false decode could repeat. Check each decoder on all-zero input.
+   - **An exclusive decode no SDR confirms is `unconfirmable`**, not proven false. Report it separately, and
+     estimate its false-decode rate from the noise-only set (`ft8-nn` `data/bench/noise`) and from the
+     `unconf` rate compared with jt9.
+5. **`active`**: the sender was spotted on the band within ±10 min, so it's a real station. Count it as real for
    false-decode rates; it just isn't confirmed for this slot.
-5. **`unconf`**: about the same as a false decode.
+6. **`unconf`**: about the same as a false decode, for decoders that don't find many exclusive weak signals.
+   For ft8-nn, split it into `unconfirmable` exclusives (above) and the rest.
 
 Why (runs 1–4, measured 2026-11-15):
 
@@ -255,6 +285,13 @@ Why (runs 1–4, measured 2026-11-15):
   `grid` and `gps_good` in the new set's `meta.json` (never in the old runs).
 - **Mixing Kiwis and UberSDR instances is fine.** An UberSDR instance and a Kiwi within 50 km of each other
   count as one site.
+- **Listen with as many SDRs as possible at the same moment**: these are the confirmers for `xconf-strict`.
+  - Record audio from the 3–4 receivers per band, and run **all four decoders** on every one of them.
+  - During each run, also subscribe to the spot stream of **every suitable UberSDR instance** on the run's bands
+    (one session each, `available_clients` ≥ 2). That adds dozens of confirmers at the cost of a session each,
+    with no audio.
+- **Sites from the training set**: still excluded. **Sites from runs 1–4**: recommended excluded too, since
+  ft8-nn was tuned against them. Not decided (`PLAN.md`, open questions).
 - **Spot capture as today**: every band being recorded, until 12 min after the last slot, keeping `t_tx` and
   `rx_t`. `MINUTES` stays 30.
 - **Acceptance for each run**, on its own jt9 baseline:
