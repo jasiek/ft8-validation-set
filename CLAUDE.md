@@ -1,0 +1,367 @@
+# CLAUDE.md — ft8-validation-set
+
+This repo holds real off-air FT8 recordings from public KiwiSDRs, together with every PSK Reporter FT8 spot
+captured on the same bands at the same time. The spots are the ground truth: a decode is real if other
+stations heard that transmitter in the same slot. `README.md` describes the data and how to score a decoder;
+this file describes how to work in the repo.
+
+**Current work** (branch `new-validation-set-rules`): designing and building a **brand-new validation set**, in
+three sizes, with stronger ground truth. **`PLAN.md` is the checklist**: read it first, work through it in
+order, tick items off, and write down the numbers you measure, with dates. The design rules the plan follows
+are under [Design of the new validation set](#design-of-the-new-validation-set) below.
+
+## Rules that must not be broken
+
+- **The Git LFS objects are the only copy of the audio and spots.** The radio signals were live and the raw
+  run folders (`~/tmp/ft8-validation-set/…`) are gone. Never run `git lfs prune`, rewrite history, or
+  force-push over the LFS commits.
+- **Never edit files listed in a `MANIFEST.sha256`** (`meta.json`, `decodes.txt`, `selection.json`,
+  `session.json`, the audio, the spots). The byte-for-byte restore check depends on them. Put new derived data
+  in new files.
+- **Privacy:**
+  - UberSDR's directory has `distance` and `bearing_degrees` fields, computed from **our** IP address. Never
+    store them.
+  - Receiver status pages (`/status`, `/status.json`, `/~~orgstatus`) include admin e-mail addresses. Keep
+    only the location fields.
+  - Don't put the user's name, e-mail or location into requests or data files.
+- **Be a good guest on volunteers' receivers:**
+  - Leave at least one free channel or client (Kiwi: ≥ 2 free channels; UberSDR: `available_clients` ≥ 2).
+  - Respect busy, time-limit and session-limit replies, and back off.
+  - Keep the `ft8-recorder` ident and user agent.
+  - No parallel probes per receiver; at most 2 UberSDR sessions per instance.
+- **Work on `new-validation-set-rules`, never on `main`.** Runs 1–4 on `main` are published and stay as they are.
+
+## Layout
+
+| Run | Folder | Receivers | Window (UTC) | Slots | Spots |
+|---|---|---|---|---|---|
+| 1 | `.` (`recordings/`, `pskr_spots.jsonl.xz`) | 9 training-set Kiwis, other bands | 2026-11-04 22:17:45–22:47:45 | 1,077 | 920k |
+| 2 | `run2/` | 9 fresh sites | 2026-11-04 22:28:30–22:58:30 | 1,077 | 853k |
+| 3 | `run3/` | 12 fresh sites (none from run 2) | 2026-11-09 05:32:00–06:02:00 | 1,435 | 556k |
+| 4 | `run4/` | 15 fresh sites (none from runs 2–3) | 2026-11-09 15:00:00–15:30:00 | 1,790 | 1,473k |
+
+Every run folder has the same files:
+
+- **`selection.json`**: the chosen receivers and their probe results. These are also the operator credits.
+- **`session.json`**: the start and end times, bands and MQTT topics.
+- **`pskr_spots.jsonl.xz`**: the spots.
+- **`MANIFEST.sha256`**: hashes of the unpacked files.
+- **Logs**: `record.log`, plus `decode.log` and `verify_jt9.log` for runs 2–4 (run 1's `verify_jt9.log` sits at
+  the repo root). The probe logs sit at the root too: `probe.log`, `runN_probe.log`.
+- **`recordings/NN_<band>_<host-slug>/`**, one per receiver, holding:
+  - `meta.json`: url, band, dial kHz, station, `lat`/`lon`
+  - `decodes.txt`: the jt9 baseline
+  - `verified_jt9.tsv`: each decode's tier
+  - `slots/YYMMDD_HHMMSS.flac`: one per 15 s slot
+
+`receivers.json` (root) is the receiverbook.de/map snapshot from 2026-11-04 17:27 that runs 2–4 were drawn from.
+
+Stored vs. derived:
+
+- **In Git LFS** (`.gitattributes`): `*.flac` (slot audio, `flac -8`, lossless) and `*.jsonl.xz` (spots, `xz -9`).
+- **Gitignored, rebuilt by unpack**: `*.wav` (slots plus the `*_30min.wav` joins) and `*.jsonl`.
+- **Not in the manifests** (they change with every decoder): `decodes_<tag>.txt` and `verified_<tag>.tsv`.
+
+## Environment
+
+- **Python 3.12** (`.tool-versions`: 3.12.14, via asdf) for every tool **except `tools/ubersdr.py`**.
+  - `ubersdr.py` needs **Python ≥ 3.14** for the stdlib `compression.zstd`.
+  - Inside this repo, `python3` and the asdf `python3.14` shim both resolve to 3.12 (`.tool-versions`), so call
+    an explicit interpreter: `/opt/homebrew/bin/python3.14` (3.14.10 on this Mac).
+  - All tools are stdlib only; keep it that way.
+- **jt9 from WSJT-X 3.0.2 (Improved)** on `PATH`, for `decode` and the probes. On the mini it's at
+  `/usr/local/bin/jt9`; on this Mac use `PATH=$HOME/wsjtx-prefix/build:$PATH`. Another jt9 version gives a
+  different `decodes.txt`.
+- `git-lfs`, `flac`, `xz` (Homebrew), plus `zstd` if needed.
+- Sibling repos:
+  - `../ft8-nn` holds the decoders, benches and copies of these tools (`collect/`).
+  - `../ft8-training-data` holds the training recordings. Its `selection.json` is needed by `val.py probe*`.
+  - In the ft8-nn checkout this repo is the submodule `datasets/ft8-validation-set`.
+- Use the session scratchpad for temporary files, never the repo.
+
+## Tools (`tools/`)
+
+| Tool | Does |
+|---|---|
+| `kiwi.py` | KiwiSDR WebSocket client that writes slot-aligned 15 s WAVs (12 kHz mono int16) |
+| `pskr.py` | MQTT 3.1.1 subscriber for PSK Reporter (`mqtt.pskreporter.info:1883`, `pskr/filter/v2/<band>/FT8/#`) |
+| `val.py` | Runs a recording: `probe`, `probe-fresh`, `record`, `decode` (env: `OUTDIR`, `RECEIVERS_JSON`, `N_RX`, `PER_BAND`, `MINUTES`) |
+| `verify.py` | Sorts each decode into a tier against the spots (slot > active > repeat > unconf; n/a) |
+| `datarepo.py` | `pack` (WAV → FLAC, jsonl → xz) and `unpack` (byte-for-byte, checked against the manifests) |
+| `scheduled_run.sh` | One full run started at a set UTC time (made run 4; macOS only, uses BSD `date -j -f`) |
+| `ubersdr.py` | **New, prototype.** UberSDR lossless PCM recorder plus the instance's own decodes (Python ≥ 3.14) |
+
+### The ft8-nn copies
+
+`../ft8-nn/collect/` has copies of these tools, plus `manifest.py`. `kiwi.py`, `pskr.py` and `datarepo.py`
+are identical apart from their docstrings. **`val.py` and `verify.py` aren't**:
+
+- **ft8-nn `val.py`** writes to `$OUTDIR` (default `.`).
+  - It reads the training receivers from `$TRAIN_SELECTION` (default `collect/runs/train/selection.json`).
+  - `probe-fresh` excludes the sites in every `collect/runs/*/selection.json`.
+- **This repo's `val.py`** reads `../ft8-training-data/selection.json`.
+  - `probe-fresh` excludes the sites in every `run<digits>/selection.json` next to it.
+  - So archive every run in **both** places, or later runs from the other copy may pick the same receivers again.
+- **ft8-nn `verify.py`** only changes the default root (`$V`).
+
+`ft8-nn/collect/runs/{train,val1..val4}/` hold copies of each run's `selection.json`, `session.json` and
+manifest. They match this repo byte for byte (checked 2026-11-14).
+
+The decoder runners live in ft8-nn:
+
+- `bench/run_real.py`: ft8-nn
+- `tools/jtdx_run.py`: JTDX, one process per receiver, slots in order
+- `tools/ft8lib_run.py`: ft8_lib
+- `tools/compare_decoders.py`: compares the decoders' `verified_<tag>.tsv` files
+
+Their timings are in `ft8-nn/docs/decoder-comparison.md`.
+
+## Common tasks
+
+**Restore the data, exactly** (about 5 s per run):
+
+```sh
+python3 tools/datarepo.py unpack . --manifest MANIFEST.sha256 --manifest run2/MANIFEST.sha256 \
+                                   --manifest run3/MANIFEST.sha256 --manifest run4/MANIFEST.sha256
+```
+
+- To get part of the set: `GIT_LFS_SKIP_SMUDGE=1 git clone …`, `git lfs pull --include="run4/**"`, then
+  `unpack run4 --manifest run4/MANIFEST.sha256`.
+- GitHub's free LFS bandwidth is 10 GiB a month, about 14 full clones.
+
+**Score a decoder:** see `README.md`. Its output goes in `<root>/<station>/decodes_<tag>.txt`, in jt9 or ft8nn
+tab format. Then run `python3 tools/verify.py --recordings runN/recordings --spots runN/pskr_spots.jsonl --decodes <root> --tag <tag> --list`.
+
+**Re-derive the outputs.** Each of these is exact; all were checked against runs 3 and 4 on 2026-11-14.
+
+- **jt9 baseline**: `OUTDIR=runN python3 tools/val.py decode`. This also drops jt9's invented `K1ABC …` decodes.
+- **Tiers**: the `verify.py` command above, without `--decodes`.
+- **Manifest**: `python3 ../ft8-nn/collect/manifest.py make runN pskr_spots.jsonl selection.json session.json`,
+  **only on a raw run folder** (on an unpacked tree it also hashes the FLACs). Run 1 also lists
+  `receivers.json`. On any tree, this gives the same bytes:
+  ```sh
+  cd runN && { find recordings -type f ! -name 'decodes_*' ! -name 'verified_*' ! -name '.DS_Store' ! -name '*.flac'
+               printf '%s\n' pskr_spots.jsonl selection.json session.json; } \
+    | LC_ALL=C sort | while read -r f; do shasum -a 256 "$f"; done > MANIFEST.sha256
+  ```
+
+**Record a Kiwi run with the current tools** (about 45 min, machine kept awake):
+
+- One shot: `nohup caffeinate -dims tools/scheduled_run.sh runN "YYYY-MM-DD HH:MM:SS" > runN.log 2>&1 &`.
+  It runs probe-fresh, record, decode, verify and manifest. The manifest step calls `../ft8-nn/collect/manifest.py`,
+  which doesn't exist inside the ft8-nn submodule layout, so use the `shasum` recipe there.
+- By hand: `RECEIVERS_JSON=receivers.json OUTDIR=runN N_RX=16 PER_BAND=6 python3 tools/val.py probe-fresh`, then
+  `OUTDIR=runN python3 tools/val.py record` and `… decode`, then `verify.py`, then the manifest.
+
+What the steps choose:
+
+- **probe-fresh**:
+  - Shuffles the receiver list (unseeded) and keeps one Kiwi per 0.1° site.
+  - Drops training-set and earlier-run sites.
+  - Requires `/status` to show the Kiwi online, covering 1.8–29 MHz, with ≥ 2 free channels, and no time limit
+    shorter than the run plus 10 min.
+  - Keeps Kiwis with ≥ 5 jt9 decodes in one probe slot.
+- **record**:
+  - Starts at the next 15 s boundary.
+  - USB 200–3000 Hz, AGC on, no compression.
+  - Keeps a slot only if it starts within 0.2 s and is ≥ 90 % complete.
+  - Spots are captured until 12 min after the last slot.
+
+**Publish a run:**
+
+1. `python3 tools/datarepo.py pack runN "$TMPDIR/runN-packed"`. Never pack in place: it crashes with
+   `shutil.SameFileError`.
+2. `rsync -a --include='*/' --include='*.flac' --include='*.jsonl.xz' --exclude='*' "$TMPDIR/runN-packed/" runN/`.
+3. Unpack a copy and check it against the manifest.
+4. Update `README.md`.
+5. Copy `selection.json`, `session.json`, the manifest and `record.log` to `../ft8-nn/collect/runs/valN/`, and
+   update ft8-nn's `docs/data-collection.md`.
+
+**Refresh `receivers.json`:**
+
+- `https://www.receiverbook.de/map` embeds `var receivers = [...]`, a list of sites. Each site has a `label`,
+  `location.coordinates = [lon, lat]` and a list of `receivers` (`label`, `version`, `url`, `type`).
+- Flatten it to `{station, lat, lon, label, version, url, type}`, one entry per receiver. Parse it with
+  `json.JSONDecoder().raw_decode`.
+- On 2026-11-15 it had 1,236 sites: 1,256 receivers, 723 of them KiwiSDRs.
+
+**Find a receiver's location:**
+
+- **Kiwi**: `meta.json` `lat`/`lon`, which equal the Kiwi's `/status` `gps=`.
+- **Independent checks**:
+  - the Kiwi's hand-typed `/status` `grid=`. Ignore the factory default `RF82CI`.
+  - a WebSDR's `/~~orgstatus` `Qth:` locator, which can be 10 characters.
+  - the operator's PSK Reporter `rl`.
+- On 2026-11-15, 596 of 1,256 receiverbook receivers were confirmed within 10 km by one of these.
+- A receiver's self-reported coordinates are a **copy** of receiverbook's, so they aren't independent.
+- **UberSDR**: the directory gives `latitude`, `longitude`, `maidenhead`, `callsign` and `gps_enabled`.
+
+## Design of the new validation set
+
+These are the rules `PLAN.md` builds towards. The measured reasons are kept so they can be re-checked, not
+dropped. Dates refer to when they were measured.
+
+### What confirms a decode (tiers)
+
+1. **`slot`**: a PSK Reporter reporter **more than 50 km from our receiver** spotted the sender in the same slot
+   (±2 s), within ±50 Hz after removing this receiver's frequency offset. The distance comes from the
+   reporter's `rl`. **Today's `verify.py` accepts any reporter.**
+2. **`xconf`** (new): another of our receivers decoded the **same message** in the same slot. The rule:
+   - The other receiver is on the same band and **≥ 50 km away**.
+   - Frequencies agree within ±50 Hz, after removing both receivers' offsets; DT is similar.
+   - The texts are the same once normalised. If the sender's call is hashed (`<...>`), match on the sender only.
+   - The confirming decode didn't use a-priori information: no jt9 `a1`–`a7`/`?` marker, and none of ft8-nn's
+     AP, context or repeat stages.
+   - It isn't addressed to an UberSDR instance's own callsign, or to `K1ABC`.
+   - The decoder at either end can be different.
+3. **confirmed** = `slot` or `xconf`.
+4. **`active`**: the sender was spotted on the band within ±10 min, so it's a real station. Count it as real for
+   false-decode rates; it just isn't confirmed for this slot.
+5. **`unconf`**: about the same as a false decode.
+
+Why (runs 1–4, measured 2026-11-15):
+
+- **PSK Reporter samples transmissions; it doesn't log them all.**
+  - Each reporter uploads a given callsign about **once every 20 min**: in run 4 the median gap between
+    re-spots was 22 min, none under 2 min, and 85 % of reporter–sender pairs appear once in 42 min.
+  - So only 75–77 % of jt9's real decodes are `slot`. **Never require `slot` to keep a decode.**
+  - Spots arrive a median of 43–62 s after the transmission ends (99th percentile 5.5–6 min); all arrived
+    within 12 min.
+- **Weak signals aren't confirmed less often** (≤ −18 dB: 76 % vs 75 % overall).
+- **Our own receivers fill the gaps.** Where 2–3 of our receivers shared a band (95,068 decodes):
+  - 70 % were also decoded by another of our receivers, and the text matched in 99.5 % of those. The rest were
+    senders transmitting two messages in one slot, or hashed calls; no real disagreements.
+  - 66 % of PSK Reporter's `active` decodes were cross-confirmed in their own slot.
+  - Slot-level confirmation was 76.7 % from PSK Reporter alone and **92.0 % from either**.
+- **Random false decodes never repeat on another receiver** (0 of 64 jt9 `unconf` decodes were cross-confirmed).
+  Decodes filled in from prior information can repeat: jt9's `K1ABC …` decodes appeared on many receivers.
+- **Nearby reporters may be decoding our own audio**: a Kiwi owner's skimmer (K1RA spotted K1RA's Kiwi 2,509
+  times in run 1), or an UberSDR instance's own uploads. In runs 1–4, 64 of 85,426 `slot` confirmations rested
+  only on reporters within 50 km, about as many as all jt9 `unconf` decodes in runs 2–4 (62).
+- **Neither source tells you what a decoder missed.** jt9 decoded only 30 % of what reporters within 50 km heard
+  (run 4). Measure missed signals against other decoders on the **same audio**.
+
+### Recording rules
+
+- **3–4 receivers per band at the same time**, each ≥ 50 km from the others and ideally within about 1,500 km
+  (that limit is a judgement, not a measurement).
+  - In runs 3–4, two receivers on a band were cross-confirmed for 15–85 % of decodes; three gave 46–82 %.
+  - So two can collapse (run 4's 10 m pair: 15 %); three never dropped below 46 %.
+- **About 2 bands × 3–4 receivers per run, over 5–6 runs** at different UTC times (about 00/06/12/18) and days.
+  Rotate bands and regions so the whole set covers 160–10 m, every continent, and day, dawn/dusk and night.
+  Aim for a full set of 4,000–6,000 slots.
+- **Prefer areas with many reporters.**
+- **Receivers need a known location**: `lat`/`lon` with ≥ 2 decimals, checked against `grid=`/`rl`. Store
+  `grid` and `gps_good` in the new set's `meta.json` (never in the old runs).
+- **Mixing Kiwis and UberSDR instances is fine.** An UberSDR instance and a Kiwi within 50 km of each other
+  count as one site.
+- **Spot capture as today**: every band being recorded, until 12 min after the last slot, keeping `t_tx` and
+  `rx_t`. `MINUTES` stays 30.
+- **Acceptance for each run**, on its own jt9 baseline:
+  - jt9 `unconf` ≤ ~0.1 % (runs 1–4: 0.05–0.08 %).
+  - `slot` ≥ ~70 % (runs 1–4: 75–78 %).
+  - For a band with 3–4 receivers, confirmed ≥ ~85 %.
+
+### Three sizes, built from blocks
+
+- **The unit is a block: 8 consecutive slots (2 min) from one receiver.**
+- **The 2 slots before each block are decoded but not scored.** ft8-nn uses the decodes from 30 s and 60 s
+  earlier (`decode_slot(context=…)`). JTDX keeps a memory of earlier messages and a table for resolving hashed
+  calls.
+- **Run each block as its own short sequence**, lead-in first, for every decoder. With so little lead-in, JTDX
+  resolves fewer `<...>` calls (tier `n/a`, not scored). Don't compare `n/a` counts between sets.
+- **Each set is a committed list** `sets/<name>.txt`, one block per line (run, receiver folder, first scored
+  slot), with the seed at the top. Never draw it again; a changed list gets a new name (`small-v2`).
+
+| Set | Size | Run time for ft8-nn, ft8_lib, jt9 and JTDX (defaults) | What it can tell you |
+|---|---|---|---|
+| **small** | 16 blocks (128 scored + 32 lead-in) | ~7 min on the M4 mini (8 workers); ~9–10 min on the 8-core M1 (6 workers) | Recall, regressions and ranking. **Not false-decode rates** (jt9 expects about 2 `unconf` decodes, 0–6). |
+| **third** | Every 3rd block of every receiver, with a random offset per receiver | ~1/3 of full | About 20 jt9 `unconf` decodes, enough to see a 2× jump in false decodes. |
+| **full** | Every block, ≥ 4,000 slots | ~3.8 h on the M4 for 5,000 slots | False-decode rates per band and region. |
+
+- **small is chosen greedily**: every band, region and time of day at least once, spread evenly over three
+  density levels (< 10, 10–28, > 28 jt9 decodes per slot), plus 1–2 nearly empty blocks. Prefer bands with
+  3+ receivers.
+- **third and full** are diverse because the recordings are.
+
+Where the sizes come from (full runs of runs 2–4, 4,302 slots, from ft8-nn `docs/decoder-comparison.md`):
+
+| Decoder | Time | Per slot per core |
+|---|---|---|
+| ft8-nn (`bench/run_real.py`) | 131 min (M4, 8 workers) | ~14.6 s, about 2/3 of the total |
+| JTDX defaults | 46.4 min (M4) / 58 min (M1, 6 workers) | ~4.9 s |
+| ft8_lib | under 1 min | ~0.03 s |
+| jt9 | ~15–20 min (estimate) | 2.4 s, measured on the M1 |
+
+- That's about 195 min for all four, so 10 minutes is about 220 decoded slots.
+- Time grows with decodes per slot, so parallelise per block, not per receiver.
+- Switching ft8-nn to the C program would change the budget.
+- Precision, simulated on runs 2–4 (300 draws of each):
+  - **16 blocks**: decodes/slot ±11 %, `slot` rate ±1.5 %, `unconf` 0–6.
+  - **36 blocks**: ±2 %, ±0.7 %.
+  - **third**: ±0.5 %, ±0.2 %, `unconf` 11–31.
+- Every decoder runs on the same blocks, so differences between decoders vary less than these absolute
+  numbers; that hasn't been measured yet.
+- Use **small** for quick checks and **third** before committing a decoder change. If they disagree, small
+  has a blind spot.
+
+### UberSDR (second receiver source)
+
+The project is [madpsy/ka9q_ubersdr](https://github.com/madpsy/ka9q_ubersdr). The facts below come from the
+server source at `247fa74` (2026-11-13) and **were checked by the first live test** (`PLAN.md`).
+
+**Directory**
+
+- `https://instances.ubersdr.org/api/instances?conditions=true`. On 2026-11-15: 73 instances, 66 decoding FT8.
+- Choose instances with:
+  - `is_online`, `antenna_connected`, `load_status == "ok"`, and a `tuning_range` covering the band
+  - `available_clients` ≥ 2
+  - `max_session_time` of 0, or at least the run plus 10 min
+
+**Audio**
+
+- Open a session: `POST <url>/connection` with `{"user_session_id": uuid4}`. The reply must contain `allowed: true`.
+- Connect to `ws(s)://<host>/ws?frequency=<dial Hz>&mode=usb&format=pcm-zstd&version=3&user_session_id=…`, then
+  send `{"type":"tune","frequency":…,"mode":"usb","bandwidthLow":200,"bandwidthHigh":3000}`.
+- Send `{"type":"ping"}` every 20 s; there's an inactivity timeout. The `pong` reply carries `serverTimeNs`,
+  which gives a check on our clock.
+- **Never use `format=opus` or `/audio/stream`** (WebM/Opus): both are lossy. **Don't use `version=4`**: it's a
+  custom predictive codec.
+
+**Packets** (versions 1–3)
+
+- Each binary message is one zstd-compressed packet. **Every header field is little-endian**; the source's doc
+  comment doesn't say so.
+- **Full header** (magic `0x5043`, so the bytes `43 50`; 29 bytes in v1, 37 in v2–3):
+  - offset 4: uint64, **the GPS time of the packet's first sample, in ns**. The source comment calls it an
+    "RTP timestamp (sample count)", which is **wrong**.
+  - offset 12: the same time in ms.
+  - offset 20: uint32 sample rate. Require 12,000.
+  - offset 24: channel count. Require mono.
+- **Minimal header** (magic `0x504D`, 13 bytes): offset 3 is the GPS time in ns.
+- **The samples are big-endian int16** (radiod's), so `kiwi.be_to_le` works.
+- A packet with time 0 was seen once; skip it.
+
+**The instance's own decodes**
+
+- `ws(s)://<host>/ws/dxcluster?user_session_id=…` with `{"type":"subscribe_digital_spots"}` streams them, with
+  `message`, `frequency` (absolute Hz), `snr`, `dt` and `timestamp`.
+- **`timestamp` is the end of the slot** (slot start + 15 s).
+- **`dt` is whole seconds.**
+- The subscription first replays older spots; drop them.
+- The spot's `distance_km`/`bearing_deg` are from the receiver to the sender, so they're fine to keep.
+
+## Gotchas
+
+- **`MINUTES` must stay 30.** `datarepo.py unpack` always rebuilds `_30min.wav`.
+- **Only run `manifest.py` on a raw run folder.**
+- **A mis-tuned Kiwi doesn't spoil a run.** `verify.py` estimates each receiver's frequency offset (median over
+  same-slot matches) before the ±50 Hz match. Runs 2–4 have Kiwis 48–319 Hz off.
+- **jt9 without a MyCall invents `K1ABC …` decodes** in its a-priori pass. `val.py` drops them;
+  `../ft8-training-data` labels still contain 5.
+- **Before timing anything on the mini, check `pmset -g log` for sleep.** In "dark wake", heavy CPU triggers a
+  thermal-emergency sleep and inflates timings.
+- **A shell glob can break `grep --include`.** zsh expands an unquoted `--include=*.py`; quote it.
+- **macOS `cat` has no `-A`**; use `cat -v`.
+- **Read the encoder, not the comments.** Two UberSDR protocol comments were wrong (byte order, timestamp field);
+  the encoder code was right.
