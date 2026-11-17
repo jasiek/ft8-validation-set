@@ -16,7 +16,7 @@ Status at hand-off: **2026-11-17**. Phase 0 and **Phase 1 are done**: OpenWebRX 
 real-time confirmers (2 Hz / 0.1 s agreement with a Kiwi; 88 % of a Kiwi's non-CQ decodes confirmed by ≥ 1 of
 14 instances in the 1g test), and `val.py record` runs them next to the Kiwis. Found on the way: Kiwi DT drifts
 with the Kiwi's audio clock (fixed in `kiwi.py`; 2b-strict must allow for it in runs 1–4). Python is 3.14.2t.
-2a, 2b and 2b-strict are done (50 km rule, `xconf`, `xconf-strict` in `verify.py`; `kiwi.py` zero-fills dropped packets). Next: 2c. Phase 1 is committed (`ac5d3c4`).
+2a, 2b and 2b-strict are done (50 km rule, `xconf`, `xconf-strict` in `verify.py`; `kiwi.py` zero-fills dropped packets). 2c is done (`--set`). Next: 2d (unit tests). Phase 1 is committed (`ac5d3c4`).
 
 ## Decisions (user)
 
@@ -373,7 +373,17 @@ while the run is live.**
       - ft8_lib scored, `--others jt9`: 164 exclusives, 69 `xconf-strict`, 95 `unconfirmable`, all of them
         `slot` or `active` underneath; none `unconf`.
     - To do in 2e: repeat with ft8-nn and JTDX outputs (on the mini), the decoders with the most exclusives.
-- [ ] **2c. `--set sets/<name>.txt`**: score only the listed blocks; lead-in slots are decoded but not scored.
+- [x] **2c. `--set sets/<name>.txt`**: score only the listed blocks; lead-in slots are decoded but not scored.
+  - **Done 2026-11-17.** Format: one block per line, `RUN RECEIVER FIRST_SLOT` (RUN relative to the repo root,
+    e.g. `run4`, `runs/r05`; FIRST_SLOT the first scored slot); `#` comments, the seed line first. A block is
+    8 scored slots; the 2 before are lead-in. `verify.py --set FILE [--run NAME]` scores only those slots of
+    this run's receivers and writes `verified_<tag>_<set>.tsv`.
+    - Confirmers aren't limited to the set (spots, other receivers, any slot). The frequency offset comes from
+      the receiver's full jt9 `decodes.txt`, since a block alone may have too few matches.
+    - Errors for a receiver not in the run and a slot off the 15 s grid; a warning for scored slots that were
+      never recorded (a block past the end of the run).
+    - Check: a 4-block set on run 4 (one block at the run's first slot, plus a run 3 line that's ignored)
+      gives 921 rows, **identical to the full run's rows for those slots**.
 - [ ] **2d. Unit tests** for the tier logic on small hand-made inputs: same text, hashed calls, two messages
   from one sender in a slot, a-priori markers, the 50 km boundary, the `xconf-strict` tolerance edges, an
   OpenWebRX instance counted once across its stream and its PSK Reporter uploads.

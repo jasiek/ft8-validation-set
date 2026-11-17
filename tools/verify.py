@@ -32,6 +32,13 @@ Writes <station>/verified_<tag>.tsv next to the decodes (with --xconf on, an ext
 other receivers decoded the same message, whatever the tier).
 Legacy scoring (runs 1-4's stored verified_jt9.tsv): --near-km 0 --xconf off.
 
+--set sets/<name>.txt: score only that set's blocks in this run. One block per line, `RUN RECEIVER FIRST_SLOT`
+(RUN = the run folder relative to the repo root, e.g. run4 or runs/r05; FIRST_SLOT = the first *scored* slot,
+YYMMDD_HHMMSS); `#` starts a comment (the seed line). A block is BLOCK_SLOTS scored slots; the LEAD_IN slots
+before it are decoded but never scored. Confirmers (spots, other receivers) are not limited to the set. The
+receiver's frequency offset comes from its full jt9 decodes.txt when there is one. Writes
+verified_<tag>_<set>.tsv; --run names this run when the folder isn't where the set says (a copy).
+
 xconf-strict (--others TAG[,TAG]): a decode that none of those decoders found on the same receiver is
 *exclusive*. It counts only if another receiver >= XCONF_KM away decoded the same message in the same slot within
 STRICT_F_TOL Hz and STRICT_DT_TOL s of that (decoder, confirmer) pair's median differences (DT per 6-min window,
@@ -126,6 +133,7 @@ XCONF_DT_TOL = 0.5  # s around the pair's median DT difference ("DT is similar";
 STRICT_F_TOL = 4    # Hz around the (decoder, confirmer) pair's median frequency difference (p99 of jt9 pairs)
 STRICT_DT_TOL = 0.2  # s around that pair's median DT difference in a 6-min window (p99 of jt9 pairs, 2-min blocks)
 BLOCK_S = 120       # the set's block: 8 slots
+BLOCK_SLOTS, LEAD_IN = 8, 2  # scored slots per block; slots before it that are decoded but not scored
 
 
 def locator_latlon(loc):
@@ -370,6 +378,25 @@ def xconf_counts(cands):
             for hits in cands]
 
 
+def load_set(path):
+    """sets/<name>.txt -> {(run, receiver): set(scored slot names)}."""
+    out = defaultdict(set)
+    for n, line in enumerate(open(path), 1):
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        w = line.split()
+        if len(w) != 3 or not re.match(r"^\d{6}_\d{6}$", w[2]):
+            raise SystemExit(f"{path}:{n}: expected `RUN RECEIVER YYMMDD_HHMMSS`, got {line!r}")
+        run = os.path.normpath(w[0])
+        t0 = slot_t(w[2])
+        if t0 % 15:
+            raise SystemExit(f"{path}:{n}: {w[2]} isn't on a 15 s slot boundary")
+        for k in range(BLOCK_SLOTS):
+            out[(run, w[1])].add(datetime.fromtimestamp(t0 + 15 * k, timezone.utc).strftime("%y%m%d_%H%M%S"))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--recordings", default=os.path.join(ROOT, "recordings"))
@@ -384,11 +411,32 @@ def main():
     ap.add_argument("--others", default="", metavar="TAG[,TAG]",
                     help="other decoders on the same receivers (jt9 = decodes.txt, else decodes_<TAG>.txt in the "
                          "--decodes root, then in --recordings): enables xconf-strict for exclusive decodes")
+    ap.add_argument("--set", help="sets/<name>.txt: score only these blocks (see above)")
+    ap.add_argument("--run", help="this run's name in the set file (default: the run folder relative to the repo)")
     ap.add_argument("--near-km", type=float, default=NEAR_KM,
                     help=f"reporters this close don't confirm `slot` (default {NEAR_KM}; 0 = any reporter)")
     a = ap.parse_args()
 
     stations = sorted(d for d in os.listdir(a.recordings) if os.path.isdir(os.path.join(a.recordings, d)))
+    scored = None
+    if a.set:
+        run_name = os.path.normpath(a.run or os.path.relpath(os.path.dirname(os.path.abspath(a.recordings)), ROOT))
+        blocks = load_set(a.set)
+        scored = {rcv: sl for (run, rcv), sl in blocks.items() if run == run_name}
+        missing = sorted(set(scored) - set(stations))
+        if missing:
+            raise SystemExit(f"--set: receivers not in {a.recordings}: {', '.join(missing)}")
+        stations = [st for st in stations if st in scored]
+        for st in stations:  # a block outside the recording would silently score nothing
+            sd = os.path.join(a.recordings, st, "slots")
+            if os.path.isdir(sd):
+                have = {f[:13] for f in os.listdir(sd) if f.endswith((".wav", ".flac"))}
+                lost = sorted(scored[st] - have)
+                if lost:
+                    print(f"warning: {st}: {len(lost)} scored slot(s) not recorded, e.g. {lost[0]}")
+        set_name = os.path.splitext(os.path.basename(a.set))[0]
+        print(f"set {set_name}: {sum(len(v) for v in scored.values()) // BLOCK_SLOTS} blocks in run {run_name} "
+              f"({len(stations)} receivers; {sum(len(v) for v in blocks.values()) // BLOCK_SLOTS} in the whole set)")
     metas = {s: json.load(open(os.path.join(a.recordings, s, "meta.json"))) for s in stations}
     idx, reporters = load_spots(a.spots, {m["band"] for m in metas.values()})
     print(f"spots indexed: {sum(map(len, idx.values()))} for {len(idx)} (band, call) pairs; "
@@ -431,11 +479,16 @@ def main():
             continue
         decs_full = parse_full(path)
         decs = [(sl, f0, t) for sl, f0, _, t, _ in decs_full]
+        off_decs = decs
+        if scored is not None:
+            base = os.path.join(a.recordings, s, "decodes.txt")  # the full jt9 baseline: enough matches for an offset
+            if os.path.exists(base):
+                off_decs = [(sl, f0, t) for sl, f0, _, t, _ in parse_full(base)]
         rx = (m["lat"], m["lon"]) if m.get("lat") is not None and m.get("lon") is not None else None
         if a.near_km and not rx:
             print(f"{s:42s} (no lat/lon in meta.json: the {a.near_km:g} km rule is off for it)")
         dial = m["freq_khz"] * 1000
-        off = freq_offset(idx, m["band"], decs, dial)
+        off = freq_offset(idx, m["band"], off_decs, dial)
         dial += off
         offsets[s] = off
         if xc:
@@ -463,6 +516,8 @@ def main():
         for i, (slot, f0, text) in enumerate(decs):
             if (slot, text) in seen:  # some decoders emit the same message twice per slot
                 continue
+            if scored is not None and slot not in scored[s]:
+                continue  # lead-in or outside the set's blocks
             seen.add((slot, text))
             call = sender(text)
             tier, n, near = ("n/a", 0, False) if not call else classify(idx, m["band"], call, slot_t(slot),
@@ -491,7 +546,8 @@ def main():
                         + (f"\t{int(excl[i])}\t{sn[i]}\t{base}" if others else ""))
             if tier == "unconf":
                 unconf_list.append((s, slot, f0, text))
-        with open(os.path.join(os.path.dirname(path), f"verified_{a.tag}.tsv"), "w") as fh:
+        out_name = f"verified_{a.tag}_{set_name}.tsv" if scored is not None else f"verified_{a.tag}.tsv"
+        with open(os.path.join(os.path.dirname(path), out_name), "w") as fh:
             fh.write("slot\tfreq\ttext\tsender\ttier\tn_reporters_or_spots" + ("\txconf_n" if xc else "")
                      + ("\texcl\tstrict_n\tbase_tier" if others else "") + "\n"
                      + "\n".join(rows) + "\n")

@@ -348,6 +348,8 @@ Why (runs 1–4, measured 2026-11-15):
   resolves fewer `<...>` calls (tier `n/a`, not scored). Don't compare `n/a` counts between sets.
 - **Each set is a committed list** `sets/<name>.txt`, one block per line (run, receiver folder, first scored
   slot), with the seed at the top. Never draw it again; a changed list gets a new name (`small-v2`).
+  Format: `RUN RECEIVER FIRST_SLOT` per line, `#` comments; score it with `verify.py --set sets/<name>.txt`
+  (`PLAN.md` 2c).
 
 | Set | Size | Run time for ft8-nn, ft8_lib, jt9 and JTDX (defaults) | What it can tell you |
 |---|---|---|---|
