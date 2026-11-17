@@ -5,8 +5,12 @@
   RECEIVERS_JSON=rx.json OUTDIR=run2 python3 tools/val.py probe-fresh
                                  -> random receiverbook Kiwis, excluding training sites and earlier runs
                                     (N_RX receivers, default 10; PER_BAND probes per band, default 4)
-  python3 tools/val.py record    -> 30 min of slot-aligned WAVs from every selected receiver, while
-                                    capturing PSK Reporter MQTT spots for the same bands (+ upload tail)
+  RECEIVERS_JSON=rx.json OUTDIR=rNN python3 tools/val.py probe-owrx
+                                 -> OpenWebRX instances decoding FT8 live on the selection's bands
+                                    (session-free scan); adds them to selection.json as "confirmers"
+  python3 tools/val.py record    -> 30 min of slot-aligned WAVs from every selected receiver, plus the
+                                    real-time FT8 decodes of every confirmer, while capturing PSK Reporter
+                                    MQTT spots for the same bands (+ upload tail)
   python3 tools/val.py decode    -> jt9 baseline decodes.txt + 30-min WAV per receiver
 """
 import concurrent.futures as cf
@@ -14,7 +18,7 @@ import json, os, random, re, subprocess, sys, tempfile, threading, time, urllib.
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
-import kiwi, pskr
+import kiwi, openwebrx, pskr
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BASE = os.path.abspath(os.environ.get("OUTDIR", ROOT))  # one folder per recording run
@@ -23,6 +27,8 @@ RECEIVERS_JSON = os.environ.get("RECEIVERS_JSON")  # flattened receiverbook.de/m
 SOURCE_SEL = os.path.join(ROOT, "..", "ft8-training-data", "selection.json")
 MINUTES = int(os.environ.get("MINUTES", 30))
 PSKR_TAIL_S = 12 * 60  # reporters batch uploads (up to ~5 min); keep listening after the last slot
+OWRX_LEAD_S = 30  # open confirmer sessions this long before the first slot (connect, attach, start jt9)
+OWRX_TAIL_S = 70  # and keep them this long after the last slot (decodes arrive up to ~45 s late; PLAN.md 1c)
 
 BANDS = {"160m": 1840.0, "80m": 3573.0, "60m": 5357.0, "40m": 7074.0, "30m": 10136.0,
          "20m": 14074.0, "17m": 18100.0, "15m": 21074.0, "12m": 24915.0, "10m": 28074.0}
@@ -196,22 +202,47 @@ def cmd_probe_fresh(seed=None):
         log(f"chosen {c['band']:4s} {c['probe_decodes']:3d}  {c['url']}  {c['station'][:45]}")
 
 
+def cmd_probe_owrx():
+    """Session-free scan for OpenWebRX confirmers on the selection's bands (PLAN.md 3e, decision 6)."""
+    path = os.path.join(BASE, "selection.json")
+    sel = json.load(open(path))
+    bands = sorted({c["band"] for c in sel["chosen"]})
+    rx = [r for r in json.load(open(RECEIVERS_JSON)) if r.get("type") == "OpenWebRX" and r.get("url")]
+    live = openwebrx.scan([r["url"] for r in rx], bands, log=log)
+    by_host = {}
+    for c in sorted(live, key=lambda c: -c["ft8_decodes_in_gap"]):
+        by_host.setdefault(openwebrx.urlparse(c["url"]).hostname, c)  # one session per instance
+    sel["confirmers"] = sorted(by_host.values(), key=lambda c: (c["band"], c["url"]))
+    json.dump(sel, open(path, "w"), indent=1)
+    for c in sel["confirmers"]:
+        log(f"confirmer {c['band']:4s} {c['users']}/{c['max_clients']}  {c['url']}")
+    log(f"{len(sel['confirmers'])} confirmers on {bands}")
+
+
 def slug(s):
     return re.sub(r"[^A-Za-z0-9]+", "-", s).strip("-")[:40]
 
 
 def cmd_record():
-    sel = json.load(open(os.path.join(BASE, "selection.json")))["chosen"]
+    selection = json.load(open(os.path.join(BASE, "selection.json")))
+    sel, confirmers = selection["chosen"], selection.get("confirmers", [])
     start = (int(time.time()) // 15 + 1) * 15
+    if confirmers and start - time.time() < OWRX_LEAD_S:
+        start += 15 * -(-(OWRX_LEAD_S - (start - time.time())) // 15)  # leave the confirmers time to start
     until = start + MINUTES * 60 + 1
     bands = sorted({c["band"] for c in sel})
     topics = [f"pskr/filter/v2/{b}/FT8/#" for b in bands]
     os.makedirs(OUT, exist_ok=True)
     spots = os.path.join(BASE, "pskr_spots.jsonl")
-    json.dump(dict(start_utc=start, until_utc=until, pskr_tail_s=PSKR_TAIL_S, bands=bands, topics=topics),
+    conf = [c for c in confirmers if c["band"] in bands]
+    json.dump(dict(start_utc=start, until_utc=until, pskr_tail_s=PSKR_TAIL_S, bands=bands, topics=topics,
+                   **({"owrx_lead_s": OWRX_LEAD_S, "owrx_tail_s": OWRX_TAIL_S,
+                       "confirmers": [[c["band"], c["url"]] for c in conf]} if conf else {})),
               open(os.path.join(BASE, "session.json"), "w"), indent=1)
     log(f"recording {len(sel)} receivers from {time.strftime('%H:%M:%S', time.gmtime(start))}Z "
         f"for {MINUTES} min; pskr topics {bands}")
+    if conf:
+        log(f"{len(conf)} OpenWebRX confirmers")
 
     pthread = threading.Thread(target=pskr.capture, daemon=True,
                                args=(spots, until + PSKR_TAIL_S - time.time(), topics, log))
@@ -222,18 +253,36 @@ def cmd_record():
         slots = os.path.join(rx["dir"], "slots")
         os.makedirs(slots, exist_ok=True)
         json.dump(rx, open(os.path.join(rx["dir"], "meta.json"), "w"), indent=1)
+        info = {}
+        time.sleep(max(0.0, start - 10 - time.time()))  # an earlier connect would record slots before `start`
         attempts = 0
         while time.time() < until and attempts < 5:
             attempts += 1
             try:
-                kiwi.record_slots(rx["url"], rx["freq_khz"], slots, until, log=log)
+                kiwi.record_slots(rx["url"], rx["freq_khz"], slots, until, log=log, info=info)
             except Exception as e:
                 log(f"[{rx['url']}] {e!r}; retry in 20s")
                 time.sleep(20)
+        with open(os.path.join(rx["dir"], "kiwi_info.json"), "w") as f:  # sample_rate etc., after the fact
+            json.dump(info, f, indent=1)
         log(f"[{i:02d} {rx['band']}] done: {len(os.listdir(slots))} slots")
 
-    with cf.ThreadPoolExecutor(len(sel)) as ex:
-        list(ex.map(lambda a: run(*a), enumerate(sel)))
+    def run_conf(i, c):
+        d = os.path.join(BASE, "confirmers", f"{i:02d}_{c['band']}_{slug(c['url'].split('//')[1])}")
+        os.makedirs(d, exist_ok=True)
+        time.sleep(max(0.0, start - OWRX_LEAD_S - time.time()))
+        try:
+            openwebrx.decodes(c["url"], c["band"], d, until + OWRX_TAIL_S - time.time(),
+                              log=lambda *a: log("[owrx]", *a))
+        except openwebrx.Refused as e:
+            log(f"[owrx {c['url']}] not used: {e}")
+        except Exception as e:
+            log(f"[owrx {c['url']}] failed: {e!r}")
+
+    jobs = [lambda i=i, rx=rx: run(i, rx) for i, rx in enumerate(sel)]
+    jobs += [lambda i=i, c=c: run_conf(i, c) for i, c in enumerate(conf)]
+    with cf.ThreadPoolExecutor(len(jobs)) as ex:
+        list(ex.map(lambda f: f(), jobs))
     log(f"audio done; waiting {PSKR_TAIL_S}s more for late PSK Reporter uploads")
     pthread.join()
 
@@ -268,4 +317,5 @@ def cmd_decode():
 
 
 if __name__ == "__main__":
-    {"probe": cmd_probe, "probe-fresh": cmd_probe_fresh, "record": cmd_record, "decode": cmd_decode}[sys.argv[1]]()
+    {"probe": cmd_probe, "probe-fresh": cmd_probe_fresh, "probe-owrx": cmd_probe_owrx, "record": cmd_record,
+     "decode": cmd_decode}[sys.argv[1]]()

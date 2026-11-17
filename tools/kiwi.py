@@ -144,6 +144,8 @@ def kiwi_stream(url, freq_khz, lo=200, hi=3000, timeout=10, info=None):
                         rate = float(v)
                         if abs(rate - RATE) > 50:
                             raise KiwiError(f"unsupported sample rate {rate} (wideband kiwi?)")
+                        if info is not None:
+                            info["sample_rate"] = rate
                 if not started and "audio_rate" in text:
                     started = True
                     for cmd in ("SET squelch=0 max=0", "SET genattn=0", "SET gen=0 mix=-1",
@@ -180,8 +182,12 @@ def be_to_le(b):
 
 def record_slots(url, freq_khz, outdir, until, log=print, max_slots=None, info=None):
     """Record slot-aligned 15 s WAVs into outdir until wall-clock `until`.
-    Reconnects on failure. Returns list of written filenames."""
+    Reconnects on failure. Returns list of written filenames.
+    Slot boundaries are timed with the Kiwi's reported `sample_rate` (e.g. 11998.97 Hz), not the nominal
+    12000: counting at 12000 drifts ~0.05 s per 10 min on a Kiwi 86 ppm off (PLAN.md 1e). The WAVs are
+    still labelled 12000 Hz (an 86 ppm pitch error is ~0.1 Hz at 1.5 kHz)."""
     os.makedirs(outdir, exist_ok=True)
+    info = {} if info is None else info
     written = []
     need = SLOT * RATE * 2
     backoff = 5
@@ -194,15 +200,16 @@ def record_slots(url, freq_khz, outdir, until, log=print, max_slots=None, info=N
                 pcm = be_to_le(data)
                 ns = len(pcm) // 2
                 if t0 is None:
-                    # anchor: first sample of this chunk was produced ~ns/RATE before arrival
-                    t0 = arrival - ns / RATE
+                    rate = info.get("sample_rate") or RATE  # the Kiwi sends it before any audio
+                    # anchor: first sample of this chunk was produced ~ns/rate before arrival
+                    t0 = arrival - ns / rate
                 # chunk may straddle a slot boundary: split it
                 pos = 0
                 while pos < ns:
-                    t = t0 + (n + pos) / RATE
+                    t = t0 + (n + pos) / rate
                     slot = int(t // SLOT)
                     slot_end = (slot + 1) * SLOT
-                    take = min(ns - pos, max(1, int(round((slot_end - t) * RATE))))
+                    take = min(ns - pos, max(1, int(round((slot_end - t) * rate))))
                     if slot != cur_slot:
                         if cur_slot is not None and len(buf) >= need * 0.9:
                             fn = time.strftime("%y%m%d_%H%M%S", time.gmtime(cur_slot * SLOT)) + ".wav"
