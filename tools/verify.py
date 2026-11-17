@@ -14,6 +14,13 @@ after CQ [modifier]). Tiers, strongest first:
             Kiwi owner's skimmer, an OpenWebRX instance's uploads). Distance from the reporter's `rl` locator
             centre to meta.json lat/lon; reporters without a locator count as far. --near-km 0: any reporter
             (the tiers runs 1-4 were published with)
+  xconf   - another of our receivers, >= XCONF_KM away on the same band, decoded the same message in the same
+            slot: same normalised text (an unresolved <...> matches any call), within FREQ_TOL Hz after both
+            receivers' offsets, DT within XCONF_DT_TOL s of that pair's median DT difference. The confirming
+            decode is never a-priori (jt9 a1-a7/? marker; OpenWebRX streams strip the marker, so they never
+            confirm CQ), and nothing with K1ABC counts. Confirmers: every receiver of the run (jt9
+            decodes.txt) plus --xconf-from run folders recorded at the same time, and their OpenWebRX
+            confirmers/ streams. --xconf off: the tiers runs 1-4 were published with
   active  - call spotted on this band within +/- ACTIVE_WIN s (real station, slot/freq not matched)
   repeat  - not spotted, but this decoder heard the same call in >= 2 slots on this receiver
             (random false decodes don't repeat a callsign; usually a station only local reporters hear)
@@ -21,7 +28,9 @@ after CQ [modifier]). Tiers, strongest first:
   n/a     - no checkable transmitter call (hashed <...> sender, free text, telemetry)
 jt9 has a very low false-decode rate, so its 'unconf' share measures PSK Reporter coverage gaps;
 a decoder whose 'unconf' share is well above jt9's is producing false decodes.
-Writes <station>/verified_<tag>.tsv next to the decodes.
+Writes <station>/verified_<tag>.tsv next to the decodes (with --xconf on, an extra `xconf_n` column: how many
+other receivers decoded the same message, whatever the tier).
+Legacy scoring (runs 1-4's stored verified_jt9.tsv): --near-km 0 --xconf off.
 """
 import argparse, json, math, os, re
 from bisect import bisect_left, bisect_right
@@ -105,6 +114,8 @@ def load_spots(path, bands):
 
 T_TOL = 2           # s; some reporters' clocks are a little off
 NEAR_KM = 50        # reporters this close to the receiver don't confirm `slot` (PLAN.md 2a)
+XCONF_KM = 50       # an xconf confirmer must be at least this far from the receiver
+XCONF_DT_TOL = 0.5  # s around the pair's median DT difference ("DT is similar"; 2b-strict tightens it)
 
 
 def locator_latlon(loc):
@@ -176,6 +187,121 @@ def classify(idx, band, call, t, f_hz, rx=None, near_km=0):
     return ("active", hi - lo, near_only) if hi > lo else ("unconf", 0, near_only)
 
 
+def parse_full(path):
+    """Like parse_decodes, plus DT and the a-priori flag: [(slot, f0, dt, text, ap)]. ft8nn lines: ap unknown
+    (False); only jt9 decodes.txt and OpenWebRX streams are used as confirmers."""
+    out = []
+    for line in open(path):
+        line = line.rstrip("\n")
+        if not line.strip():
+            continue
+        if "\t" in line:
+            p = line.split("\t")
+            out.append((p[0], float(p[1]), float(p[2]), norm_text(p[4]), False))
+        else:
+            m = re.match(r"(\d{6}_\d{6})\s+\d{6}\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+~\s+(.*)$", line)
+            if m:
+                raw = m.group(5).strip()
+                t = norm_text(raw)
+                out.append((m.group(1), float(m.group(4)), float(m.group(3)), t, t != raw))
+    return out
+
+
+HASHED = "<...>"
+
+
+def match_text(t):
+    """Text for matching: collapsed spaces, resolved <CALL> -> CALL (an unresolved <...> stays)."""
+    return " ".join(w if w == HASHED else w.strip("<>") for w in t.split())
+
+
+def same_message(a, b):
+    """Identical, or identical except where either side has an unresolved hash."""
+    if a == b:
+        return True
+    wa, wb = a.split(), b.split()
+    if len(wa) != len(wb) or (HASHED not in wa and HASHED not in wb):
+        return False
+    return all(x == y or HASHED in (x, y) for x, y in zip(wa, wb))
+
+
+def load_pool(run_dirs, idx_by_run, log=print):
+    """Confirming decodes of every receiver in run_dirs: {band: {slot: [(site, (lat, lon), f_abs, dt, text)]}}.
+    f_abs has the receiver's frequency offset (vs that run's spots) removed. A-priori and K1ABC decodes,
+    and OpenWebRX CQs, are left out."""
+    pool = defaultdict(lambda: defaultdict(list))
+    sites, slot_sites = {}, defaultdict(lambda: defaultdict(set))  # slot_sites: who was listening, per slot
+    for run in run_dirs:
+        idx = idx_by_run[run]
+        rec = os.path.join(run, "recordings")
+        for st in sorted(os.listdir(rec)) if os.path.isdir(rec) else []:
+            mp, dp = os.path.join(rec, st, "meta.json"), os.path.join(rec, st, "decodes.txt")
+            if not (os.path.exists(mp) and os.path.exists(dp)):
+                continue
+            m = json.load(open(mp))
+            ll = (m["lat"], m["lon"]) if m.get("lat") is not None else None
+            decs = parse_full(dp)
+            dial = m["freq_khz"] * 1000
+            dial += freq_offset(idx, m["band"], [(sl, f0, t) for sl, f0, _, t, _ in decs], dial)
+            site = os.path.relpath(os.path.join(rec, st), ROOT)
+            sites[site] = (m["band"], ll)
+            for sl, f0, dt, t, ap in decs:
+                slot_sites[m["band"]][sl].add(site)
+                if not ap and "K1ABC" not in t:
+                    pool[m["band"]][sl].append((site, ll, dial + f0, dt, match_text(t)))
+        conf = os.path.join(run, "confirmers")
+        for st in sorted(os.listdir(conf)) if os.path.isdir(conf) else []:
+            mp, dp = os.path.join(conf, st, "meta.json"), os.path.join(conf, st, "owrx_decodes.jsonl")
+            if not (os.path.exists(mp) and os.path.exists(dp)):
+                continue
+            m = json.load(open(mp))
+            g = m.get("lat_lon") or {}
+            ll = (g["lat"], g["lon"]) if g.get("lat") is not None else None
+            recs = [json.loads(l) for l in open(dp)]
+            recs = [r for r in recs if r.get("slot") and r.get("freq") and r.get("msg")]
+            dial = m["dial_hz"]
+            off = freq_offset(idx, m["band"], [(r["slot"], r["freq"] - dial, norm_text(r["msg"])) for r in recs], dial)
+            site = os.path.relpath(os.path.join(conf, st), ROOT)
+            sites[site] = (m["band"], ll)
+            for r in recs:
+                slot_sites[m["band"]][r["slot"]].add(site)
+                t = norm_text(r["msg"])
+                if not t.startswith("CQ ") and "K1ABC" not in t:
+                    pool[m["band"]][r["slot"]].append((site, ll, r["freq"] + off, r.get("dt") or 0.0, match_text(t)))
+    log(f"xconf pool: {len(sites)} receivers in {len(run_dirs)} run folder(s), "
+        f"{sum(len(v) for b in pool.values() for v in b.values())} confirming decodes")
+    return pool, sites, slot_sites
+
+
+def xconf_candidates(pool, band, me, rx, decs, dial):
+    """For each decode index: [(site, dt_diff)] of other receivers >= XCONF_KM away with the same message
+    in the same slot within FREQ_TOL Hz. DT isn't checked yet (see xconf_counts)."""
+    out = []
+    for slot, f0, dt, text, _ in decs:
+        hits = []
+        if "K1ABC" not in text:
+            mt = match_text(text)
+            for site, ll, f_abs, cdt, ct in pool.get(band, {}).get(slot, ()):
+                if site == me or abs(f_abs - (dial + f0)) > FREQ_TOL or not same_message(mt, ct):
+                    continue
+                if not rx or not ll or km(rx, ll) < XCONF_KM:
+                    continue  # unknown or too close: could be the same antenna, or the same audio
+                hits.append((site, cdt - dt))
+        out.append(hits)
+    return out
+
+
+def xconf_counts(cands):
+    """Distinct confirming receivers per decode, keeping a hit only if its DT difference is within
+    XCONF_DT_TOL of that receiver pair's median DT difference."""
+    by_site = defaultdict(list)
+    for hits in cands:
+        for site, d in hits:
+            by_site[site].append(d)
+    med = {k: sorted(v)[len(v) // 2] for k, v in by_site.items()}
+    return [len({site for site, d in hits if abs(d - med[site]) <= XCONF_DT_TOL}) for hits in cands]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--recordings", default=os.path.join(ROOT, "recordings"))
@@ -183,6 +309,10 @@ def main():
     ap.add_argument("--decodes", help="root holding <station>/decodes_<tag>.txt (default: recordings, jt9)")
     ap.add_argument("--tag", default="jt9")
     ap.add_argument("--list", action="store_true", help="print unconfirmed decodes")
+    ap.add_argument("--xconf", choices=("on", "off"), default="on", help="score the xconf tier (default on)")
+    ap.add_argument("--xconf-from", action="append", default=[], metavar="RUN_DIR",
+                    help="another run folder recorded at the same time (recordings/, confirmers/, "
+                         "pskr_spots.jsonl); repeatable. The run being scored is always included")
     ap.add_argument("--near-km", type=float, default=NEAR_KM,
                     help=f"reporters this close don't confirm `slot` (default {NEAR_KM}; 0 = any reporter)")
     a = ap.parse_args()
@@ -192,10 +322,29 @@ def main():
     idx, reporters = load_spots(a.spots, {m["band"] for m in metas.values()})
     print(f"spots indexed: {sum(map(len, idx.values()))} for {len(idx)} (band, call) pairs; "
           f"reporters per band: " + ", ".join(f"{b}={len(r)}" for b, r in sorted(reporters.items())))
+    xc = a.xconf == "on"
+    if xc:
+        own = os.path.dirname(os.path.abspath(a.recordings))
+        runs = [own] + [os.path.abspath(r) for r in a.xconf_from if os.path.abspath(r) != own]
+        idx_by_run = {own: idx}
+        for r in runs[1:]:
+            rm = [json.load(open(os.path.join(r, "recordings", d, "meta.json")))
+                  for d in os.listdir(os.path.join(r, "recordings")) if os.path.exists(os.path.join(r, "recordings", d, "meta.json"))]
+            cm = [json.load(open(os.path.join(r, "confirmers", d, "meta.json")))
+                  for d in (os.listdir(os.path.join(r, "confirmers")) if os.path.isdir(os.path.join(r, "confirmers")) else [])
+                  if os.path.exists(os.path.join(r, "confirmers", d, "meta.json"))]
+            idx_by_run[r] = load_spots(os.path.join(r, "pskr_spots.jsonl"), {m["band"] for m in rm + cm})[0]
+        cm = [json.load(open(os.path.join(own, "confirmers", d, "meta.json")))
+              for d in (os.listdir(os.path.join(own, "confirmers")) if os.path.isdir(os.path.join(own, "confirmers")) else [])
+              if os.path.exists(os.path.join(own, "confirmers", d, "meta.json"))]
+        if {m["band"] for m in cm} - {m["band"] for m in metas.values()}:
+            idx_by_run[own] = load_spots(a.spots, {m["band"] for m in list(metas.values()) + cm})[0]
+        pool, sites, slot_sites = load_pool(runs, idx_by_run)
 
-    tiers = ["slot", "active", "repeat", "unconf", "n/a"]
+    tiers = ["slot", "xconf", "active", "repeat", "unconf", "n/a"] if xc else ["slot", "active", "repeat", "unconf", "n/a"]
     print(f"\n{'station':42s} {'band':>4s} {'dec':>5s} " + " ".join(f"{t:>7s}" for t in tiers) + "  conf%")
     grand, unconf_list, offsets, near_only = Counter(), [], {}, 0
+    xstat = Counter()  # over decodes on receivers that have an xconf partner on their band
     for s in stations:
         m = metas[s]
         droot = a.decodes or a.recordings
@@ -203,7 +352,8 @@ def main():
         if not os.path.exists(path):
             print(f"{s:42s} (no {os.path.relpath(path, ROOT)})")
             continue
-        decs = parse_decodes(path)
+        decs_full = parse_full(path)
+        decs = [(sl, f0, t) for sl, f0, _, t, _ in decs_full]
         rx = (m["lat"], m["lon"]) if m.get("lat") is not None and m.get("lon") is not None else None
         if a.near_km and not rx:
             print(f"{s:42s} (no lat/lon in meta.json: the {a.near_km:g} km rule is off for it)")
@@ -211,13 +361,18 @@ def main():
         off = freq_offset(idx, m["band"], decs, dial)
         dial += off
         offsets[s] = off
+        if xc:
+            me = os.path.relpath(os.path.join(a.recordings, s), ROOT)  # this receiver, whichever decoder is scored
+            xn = xconf_counts(xconf_candidates(pool, m["band"], me, rx, decs_full, dial))
+            far = {site for site, (b, ll) in sites.items()
+                   if b == m["band"] and site != me and rx and ll and km(rx, ll) >= XCONF_KM}
         cnt, rows, seen = Counter(), [], set()
         slots_by_call = defaultdict(set)
         for slot, f0, text in decs:
             c = sender(text)
             if c:
                 slots_by_call[c].add(slot)
-        for slot, f0, text in decs:
+        for i, (slot, f0, text) in enumerate(decs):
             if (slot, text) in seen:  # some decoders emit the same message twice per slot
                 continue
             seen.add((slot, text))
@@ -225,14 +380,25 @@ def main():
             tier, n, near = ("n/a", 0, False) if not call else classify(idx, m["band"], call, slot_t(slot),
                                                                           dial + f0, rx, a.near_km)
             near_only += near
+            x = xn[i] if xc else 0
+            if xc and x and tier in ("active", "repeat", "unconf"):
+                tier, n = "xconf", x
             if tier == "unconf" and len(slots_by_call[call]) >= 2:
                 tier, n = "repeat", len(slots_by_call[call])
+            if xc and far & slot_sites[m["band"]].get(slot, set()):  # a partner was listening in this slot
+                xstat["dec"] += 1
+                xstat["x"] += x > 0
+                if tier != "n/a":
+                    xstat["chk"] += 1
+                    xstat["conf"] += tier in ("slot", "xconf")
+                    xstat["slot"] += tier == "slot"
             cnt[tier] += 1
-            rows.append(f"{slot}\t{f0:.1f}\t{text}\t{call or ''}\t{tier}\t{n}")
+            rows.append(f"{slot}\t{f0:.1f}\t{text}\t{call or ''}\t{tier}\t{n}" + (f"\t{x}" if xc else ""))
             if tier == "unconf":
                 unconf_list.append((s, slot, f0, text))
         with open(os.path.join(os.path.dirname(path), f"verified_{a.tag}.tsv"), "w") as fh:
-            fh.write("slot\tfreq\ttext\tsender\ttier\tn_reporters_or_spots\n" + "\n".join(rows) + "\n")
+            fh.write("slot\tfreq\ttext\tsender\ttier\tn_reporters_or_spots" + ("\txconf_n" if xc else "") + "\n"
+                     + "\n".join(rows) + "\n")
         tot = sum(cnt.values())
         chk = tot - cnt["n/a"]
         conf = (chk - cnt["unconf"]) / chk if chk else 0
@@ -243,7 +409,12 @@ def main():
     print(f"{'TOTAL':42s} {'':4s} {tot:5d} " + " ".join(f"{grand[t]:7d}" for t in tiers)
           + f"  {(chk - grand['unconf']) / max(chk, 1):5.1%}")
     print(f"\nof checkable decodes: slot-confirmed {grand['slot'] / max(chk, 1):.1%}, "
-          f"active-only {grand['active'] / max(chk, 1):.1%}, repeat-only {grand['repeat'] / max(chk, 1):.1%}, unconfirmed {grand['unconf'] / max(chk, 1):.1%}")
+          + (f"xconf-only {grand['xconf'] / max(chk, 1):.1%}, " if xc else "")
+          + f"active-only {grand['active'] / max(chk, 1):.1%}, repeat-only {grand['repeat'] / max(chk, 1):.1%}, unconfirmed {grand['unconf'] / max(chk, 1):.1%}")
+    if xc and xstat["dec"]:
+        print(f"in slots shared with a receiver >= {XCONF_KM} km away: {xstat['dec']} decodes, cross-confirmed {xstat['x']} "
+              f"({xstat['x'] / xstat['dec']:.1%}); of {xstat['chk']} checkable: slot {xstat['slot']} ({xstat['slot'] / xstat['chk']:.1%}), "
+              f"confirmed (slot or xconf) {xstat['conf']} ({xstat['conf'] / xstat['chk']:.1%})")
     if a.near_km:
         print(f"slot matches only from reporters within {a.near_km:g} km (not counted as `slot`): {near_only}")
     print("per-receiver freq offset vs spots (Hz): " + ", ".join(f"{k[:2]}={v:+.0f}" for k, v in offsets.items()))

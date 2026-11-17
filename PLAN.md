@@ -16,7 +16,7 @@ Status at hand-off: **2026-11-17**. Phase 0 and **Phase 1 are done**: OpenWebRX 
 real-time confirmers (2 Hz / 0.1 s agreement with a Kiwi; 88 % of a Kiwi's non-CQ decodes confirmed by ≥ 1 of
 14 instances in the 1g test), and `val.py record` runs them next to the Kiwis. Found on the way: Kiwi DT drifts
 with the Kiwi's audio clock (fixed in `kiwi.py`; 2b-strict must allow for it in runs 1–4). Python is 3.14.2t.
-2a is done (50 km rule in `verify.py`). Next: 2b (`xconf`). Phase 1 is committed (`ac5d3c4`).
+2a and 2b are done (50 km rule and `xconf` in `verify.py`). Next: 2b-strict. Phase 1 is committed (`ac5d3c4`).
 
 ## Decisions (user)
 
@@ -292,13 +292,35 @@ while the run is live.**
       All 64 become `active`; none `unconf`.
     - `--near-km 0` reproduces every stored `verified_jt9.tsv` of runs 1–4 byte for byte.
     - `slot` rates with the rule: run 1 78.2 %, run 2 75.1 %, run 3 77.3 %, run 4 74.7 %.
-- [ ] **2b. The `xconf` tier**, as defined in `CLAUDE.md`:
+- [x] **2b. The `xconf` tier**, as defined in `CLAUDE.md`:
   - same band, ≥ 50 km apart, ±50 Hz after both offsets, similar DT, same normalised text
   - no a-priori confirmer, nothing addressed to an OpenWebRX instance's own callsign or `K1ABC`
   - any decoder at either end; OpenWebRX decode streams (`owrx_decodes.jsonl`) also usable as confirmers
   - one confirmer per station: an OpenWebRX instance's stream and its own PSK Reporter uploads count once
   - *Done when*, on runs 1+2, 3 and 4, it gives about 70 % cross-confirmed and 92.0 % confirmed (`slot` or
     `xconf`), with 0 `unconf` cross-confirmed.
+  - **Done 2026-11-17.** `verify.py` scores `xconf` by default (`--xconf on|off`; `--xconf-from RUN_DIR`,
+    repeatable, for runs recorded at the same time). Tier order: `slot` > `xconf` > `active` > `repeat` >
+    `unconf`; `n/a` stays `n/a`. The TSV gets an `xconf_n` column: how many other receivers decoded the same
+    message, whatever the tier.
+    - **Confirmers**: every receiver of the run (and of `--xconf-from` runs), from its jt9 `decodes.txt`,
+      without a-priori lines (`a1`–`a7`/`?`) and `K1ABC`; plus OpenWebRX streams in `<run>/confirmers/`,
+      without `CQ …` and `K1ABC`. Each receiver's frequency offset is estimated against its own run's spots
+      (`freq_offset`), so the ±50 Hz test is after both offsets. A confirmer must be ≥ 50 km away, with known
+      positions at both ends. DT: within 0.5 s of that receiver pair's median DT difference.
+    - **Text**: normalised; a resolved `<CALL>` is `CALL`; an unresolved `<...>` matches any word in its place.
+    - **Runs 1+2, 3 and 4** (in slots where a receiver ≥ 50 km away on the same band was listening):
+      **95,068 checkable decodes, exactly Phase 0's count**; `slot` 76.7 % (Phase 0: 76.7 %);
+      **cross-confirmed 67.9 %** (Phase 0, slot + sender only: 70 %); **confirmed 91.6 %** (Phase 0: 92.0 %);
+      **0 `unconf` cross-confirmed**. Per run: 81.9 / 72.7 / 75.9 / 51.1 % cross-confirmed, 96.1 / 92.1 /
+      93.8 / 86.8 % confirmed (run 4's 10 m pair is the weak spot, as in Phase 0).
+    - The stricter matching (full text, ±50 Hz, DT, ≥ 50 km, no a-priori) costs ~3.5 points on run 4: relaxing
+      all four gives 54.6 % instead of 51.1 %. DT is the largest single part (2.6 points).
+    - `--near-km 0 --xconf off` still reproduces every stored `verified_jt9.tsv` of runs 1–4 byte for byte.
+    - Not implemented: "one confirmer per station" (an OpenWebRX instance's stream and its own PSK Reporter
+      uploads). We can't link them, because the upload callsign isn't public; it only matters for counting
+      confirmers, not for the tier. "Addressed to the instance's own callsign" is moot: OpenWebRX runs jt9
+      without a MyCall.
 - [ ] **2b-strict. Measure the tolerances for `xconf-strict`** on runs 1+2, 3 and 4, from jt9 pairs of the same
   message in the same slot on two receivers ≥ 50 km apart.
   - Measure the spread of Δf (after both receivers' frequency offsets) and ΔDT (after each receiver's median

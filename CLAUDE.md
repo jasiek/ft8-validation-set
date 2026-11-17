@@ -147,14 +147,16 @@ python3 tools/datarepo.py unpack . --manifest MANIFEST.sha256 --manifest run2/MA
 
 **Score a decoder:** see `README.md`. Its output goes in `<root>/<station>/decodes_<tag>.txt`, in jt9 or ft8nn
 tab format. Then run `python3 tools/verify.py --recordings runN/recordings --spots runN/pskr_spots.jsonl --decodes <root> --tag <tag> --list`.
+Runs 1 and 2 were recorded at the same time: add `--xconf-from run2` when scoring run 1 (and `--xconf-from .`
+for run 2), so their receivers confirm each other.
 
 **Re-derive the outputs.** Each of these is exact on the machine that made the run (the mini, for runs 1–4);
 all were checked against runs 3 and 4 on 2026-11-14. On the M1 (2026-11-17), restore, tiers and manifest match
 except those two jt9 files (see Environment).
 
 - **jt9 baseline**: `OUTDIR=runN python3 tools/val.py decode`. This also drops jt9's invented `K1ABC …` decodes.
-- **Tiers**: the `verify.py` command above, without `--decodes`, **plus `--near-km 0`**: runs 1–4's stored
-  `verified_jt9.tsv` predate the 50 km rule (2026-11-17), which moves 64 of their decodes from `slot` to `active`.
+- **Tiers**: the `verify.py` command above, without `--decodes`, **plus `--near-km 0 --xconf off`**: runs 1–4's
+  stored `verified_jt9.tsv` predate the 50 km rule and the `xconf` tier (both 2026-11-17).
 - **Manifest**: `python3 ../ft8-nn/collect/manifest.py make runN pskr_spots.jsonl selection.json session.json`,
   **only on a raw run folder** (on an unpacked tree it also hashes the FLACs). Run 1 also lists
   `receivers.json`. On any tree, this gives the same bytes:
@@ -228,10 +230,13 @@ dropped. Dates refer to when they were measured.
    reporter's `rl` (its locator's centre). Reporters without a locator count as far. `verify.py` applies it
    by default since 2026-11-17 (`--near-km`, default 50; `0` = any reporter). A decode matched only by near
    reporters drops to `active` (runs 1–4: 64 of them, all to `active`).
-2. **`xconf`** (new): another of our receivers decoded the **same message** in the same slot. The rule:
+2. **`xconf`**: another of our receivers decoded the **same message** in the same slot. `verify.py` scores it by
+   default since 2026-11-17 (`--xconf on|off`, `--xconf-from RUN_DIR`; `PLAN.md` 2b). The rule:
    - The other receiver is on the same band and **≥ 50 km away**.
-   - Frequencies agree within ±50 Hz, after removing both receivers' offsets; DT is similar.
-   - The texts are the same once normalised. If the sender's call is hashed (`<...>`), match on the sender only.
+   - Frequencies agree within ±50 Hz, after removing both receivers' offsets; DT is similar (`verify.py`: within
+     0.5 s of that receiver pair's median DT difference).
+   - The texts are the same once normalised. If the sender's call is hashed (`<...>`), match on the sender only
+     (`verify.py`: a resolved `<CALL>` is `CALL`, and an unresolved `<...>` matches any word in its place).
    - The confirming decode didn't use a-priori information: no jt9 `a1`–`a7`/`?` marker, and none of ft8-nn's
      AP, context or repeat stages.
      **OpenWebRX strips jt9's marker**, so an OpenWebRX decode never confirms a `CQ …` message (see the
