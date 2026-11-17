@@ -213,26 +213,47 @@ def classify(idx, band, call, t, f_hz, rx=None, near_km=0):
     return ("active", hi - lo, near_only) if hi > lo else ("unconf", 0, near_only)
 
 
+AP_METHOD = re.compile(r"^rp|_ap\d|_cx")  # ft8-nn stages that use prior information (repeat, a-priori, context)
+JTDX_AP_MARKS = "*^"  # JTDX: '*' a-priori, '^' its ft8sd stage (decodes known messages)
+
+
 def parse_full(path):
-    """Like parse_decodes, plus DT and the a-priori flag: [(slot, f0, dt, text, ap)]. ft8nn lines: ap unknown
-    (False); only jt9 decodes.txt and OpenWebRX streams are used as confirmers."""
+    """Like parse_decodes, plus DT and the a-priori flag: [(slot, f0, dt, text, ap)].
+    A-priori: jt9 `a1`-`a7`/`?` after the text; ft8-nn (tab) lines whose method is a repeat (`rp`), a-priori
+    (`_apN`) or context (`_cx`) stage; JTDX decodes marked `*` or `^` in the markers_<tag>.tsv next to
+    decodes_<tag>.txt (tools/jtdx_run.py writes it)."""
     out = []
     with open(path) as fh:
         lines = fh.readlines()
+    marks = {}
+    mk = re.match(r"decodes_(.+)\.txt$", os.path.basename(path))
+    mp = os.path.join(os.path.dirname(path), f"markers_{mk.group(1)}.tsv") if mk else None
+    if mp and os.path.exists(mp):
+        with open(mp) as fh:
+            for l in fh:
+                q = l.rstrip("\n").split("\t")
+                if len(q) >= 4:
+                    marks[(q[0], int(q[1]), " ".join(q[3].split()))] = q[2]
     for line in lines:
         line = line.rstrip("\n")
         if not line.strip():
             continue
         if "\t" in line:
             p = line.split("\t")
-            out.append((p[0], float(p[1]), float(p[2]), norm_text(p[4]), False))
+            out.append((p[0], float(p[1]), float(p[2]), norm_text(p[4]), bool(AP_METHOD.search(p[3]))))
         else:
             m = re.match(r"(\d{6}_\d{6})\s+\d{6}\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+~\s+(.*)$", line)
             if m:
                 raw = m.group(5).strip()
                 t = norm_text(raw)
-                out.append((m.group(1), float(m.group(4)), float(m.group(3)), t, t != raw))
+                ap = t != raw or marks.get((m.group(1), int(m.group(4)), " ".join(raw.split())), "-") in JTDX_AP_MARKS
+                out.append((m.group(1), float(m.group(4)), float(m.group(3)), t, ap))
     return out
+
+
+def site_of(src):
+    """A pool source is `<receiver>` (jt9) or `<receiver>#<tag>`: one receiver, possibly several decoders."""
+    return src.split("#", 1)[0]
 
 
 HASHED = "<...>"
@@ -253,10 +274,12 @@ def same_message(a, b):
     return all(x == y or HASHED in (x, y) for x, y in zip(wa, wb))
 
 
-def load_pool(run_dirs, idx_by_run, log=print):
-    """Confirming decodes of every receiver in run_dirs: {band: {slot: [(site, (lat, lon), f_abs, dt, text)]}}.
-    f_abs has the receiver's frequency offset (vs that run's spots) removed. A-priori and K1ABC decodes,
-    and OpenWebRX CQs, are left out."""
+def load_pool(run_dirs, idx_by_run, tags=("jt9",), roots=(), log=print):
+    """Confirming decodes of every receiver in run_dirs: {band: {slot: [(src, (lat, lon), f_abs, dt, text)]}}.
+    src is the receiver, plus `#<tag>` for decoders other than jt9 (`tags`; decodes_<tag>.txt in the receiver's
+    folder or in <root>/<receiver>/ for any of `roots`). f_abs has the receiver's frequency offset (vs that run's
+    spots, from its jt9 decodes.txt when present) removed. A-priori and K1ABC decodes, and OpenWebRX CQs, are
+    left out."""
     pool = defaultdict(lambda: defaultdict(list))
     sites, slot_sites = {}, defaultdict(lambda: defaultdict(set))  # slot_sites: who was listening, per slot
     gap_slots = defaultdict(set)  # site -> slots with zero-filled audio (kiwi_info.json "gaps")
@@ -264,13 +287,22 @@ def load_pool(run_dirs, idx_by_run, log=print):
         idx = idx_by_run[run]
         rec = os.path.join(run, "recordings")
         for st in sorted(os.listdir(rec)) if os.path.isdir(rec) else []:
-            mp, dp = os.path.join(rec, st, "meta.json"), os.path.join(rec, st, "decodes.txt")
-            if not (os.path.exists(mp) and os.path.exists(dp)):
+            mp = os.path.join(rec, st, "meta.json")
+            if not os.path.exists(mp):
+                continue
+            srcs = []
+            for tag in tags:
+                cands = ([os.path.join(rec, st, "decodes.txt")] if tag == "jt9" else
+                         [os.path.join(d, st, f"decodes_{tag}.txt") for d in (rec,) + tuple(roots)])
+                dp = next((c for c in cands if os.path.exists(c)), None)
+                if dp:
+                    srcs.append((tag, parse_full(dp)))
+            if not srcs:
                 continue
             m = _jload(mp)
             ll = (m["lat"], m["lon"]) if m.get("lat") is not None else None
-            decs = parse_full(dp)
             dial = m["freq_khz"] * 1000
+            decs = dict(srcs).get("jt9") or srcs[0][1]
             dial += freq_offset(idx, m["band"], [(sl, f0, t) for sl, f0, _, t, _ in decs], dial)
             site = os.path.relpath(os.path.join(rec, st), ROOT)
             sites[site] = (m["band"], ll)
@@ -278,10 +310,12 @@ def load_pool(run_dirs, idx_by_run, log=print):
             for arrival, fill in (_jload(ki).get("gaps") or []) if os.path.exists(ki) else []:
                 for t in range(int((arrival - fill / 12000.0 - 1) // 15) * 15, int(arrival) + 1, 15):
                     gap_slots[site].add(datetime.fromtimestamp(t, timezone.utc).strftime("%y%m%d_%H%M%S"))
-            for sl, f0, dt, t, ap in decs:
-                slot_sites[m["band"]][sl].add(site)
-                if not ap and "K1ABC" not in t:
-                    pool[m["band"]][sl].append((site, ll, dial + f0, dt, match_text(t)))
+            for tag, decs in srcs:
+                src = site if tag == "jt9" else f"{site}#{tag}"
+                for sl, f0, dt, t, ap in decs:
+                    slot_sites[m["band"]][sl].add(site)
+                    if not ap and "K1ABC" not in t:
+                        pool[m["band"]][sl].append((src, ll, dial + f0, dt, match_text(t)))
         conf = os.path.join(run, "confirmers")
         for st in sorted(os.listdir(conf)) if os.path.isdir(conf) else []:
             mp, dp = os.path.join(conf, st, "meta.json"), os.path.join(conf, st, "owrx_decodes.jsonl")
@@ -315,16 +349,16 @@ def strict_counts(pool, band, me, rx, decs, dial, excl, gap_slots):
         if "K1ABC" in text:
             continue
         mt = match_text(text)
-        for site, ll, f_abs, cdt, ct in pool.get(band, {}).get(slot, ()):
-            if site == me or abs(f_abs - (dial + f0)) > FREQ_TOL + EPS or not same_message(mt, ct):
+        for src, ll, f_abs, cdt, ct in pool.get(band, {}).get(slot, ()):
+            if site_of(src) == me or abs(f_abs - (dial + f0)) > FREQ_TOL + EPS or not same_message(mt, ct):
                 continue
             if not rx or not ll or km(rx, ll) < XCONF_KM:
                 continue
-            matches.append((i, site, f_abs - (dial + f0), cdt - dt, int(slot_t(slot) // BLOCK_S)))
+            matches.append((i, src, f_abs - (dial + f0), cdt - dt, int(slot_t(slot) // BLOCK_S)))
     fmed, dblk = defaultdict(list), defaultdict(list)
-    for i, site, df, ddt, b in matches:
-        fmed[site].append(df)
-        dblk[(site, b)].append(ddt)
+    for i, src, df, ddt, b in matches:
+        fmed[src].append(df)
+        dblk[(src, b)].append(ddt)
     fmed = {k: sorted(v)[len(v) // 2] for k, v in fmed.items()}
     by = defaultdict(lambda: defaultdict(list))
     for (site, b), ds in dblk.items():
@@ -334,12 +368,12 @@ def strict_counts(pool, band, me, rx, decs, dial, excl, gap_slots):
         return window_median(by[site], b)
 
     out = [set() for _ in decs]
-    for i, site, df, ddt, b in matches:
+    for i, src, df, ddt, b in matches:  # offsets per source (receiver + decoder); count receivers
         slot = decs[i][0]
-        if not excl[i] or slot in gap_slots.get(me, ()) or slot in gap_slots.get(site, ()):
+        if not excl[i] or slot in gap_slots.get(me, ()) or slot in gap_slots.get(site_of(src), ()):
             continue
-        if abs(df - fmed[site]) <= STRICT_F_TOL + EPS and abs(ddt - dt_ref(site, b)) <= STRICT_DT_TOL + EPS:
-            out[i].add(site)
+        if abs(df - fmed[src]) <= STRICT_F_TOL + EPS and abs(ddt - dt_ref(src, b)) <= STRICT_DT_TOL + EPS:
+            out[i].add(site_of(src))
     return [len(x) for x in out]
 
 
@@ -360,12 +394,12 @@ def xconf_candidates(pool, band, me, rx, decs, dial):
         hits = []
         if "K1ABC" not in text:
             mt = match_text(text)
-            for site, ll, f_abs, cdt, ct in pool.get(band, {}).get(slot, ()):
-                if site == me or abs(f_abs - (dial + f0)) > FREQ_TOL + EPS or not same_message(mt, ct):
+            for src, ll, f_abs, cdt, ct in pool.get(band, {}).get(slot, ()):
+                if site_of(src) == me or abs(f_abs - (dial + f0)) > FREQ_TOL + EPS or not same_message(mt, ct):
                     continue
                 if not rx or not ll or km(rx, ll) < XCONF_KM:
                     continue  # unknown or too close: could be the same antenna, or the same audio
-                hits.append((site, cdt - dt, int(slot_t(slot) // BLOCK_S)))
+                hits.append((src, cdt - dt, int(slot_t(slot) // BLOCK_S)))
         out.append(hits)
     return out
 
@@ -385,7 +419,7 @@ def xconf_counts(cands):
     for hits in cands:
         for site, d, b in hits:
             by[site][b].append(d)
-    return [len({site for site, d, b in hits if abs(d - window_median(by[site], b)) <= XCONF_DT_TOL + EPS})
+    return [len({site_of(src) for src, d, b in hits if abs(d - window_median(by[src], b)) <= XCONF_DT_TOL + EPS})
             for hits in cands]
 
 
@@ -416,6 +450,9 @@ def main():
     ap.add_argument("--tag", default="jt9")
     ap.add_argument("--list", action="store_true", help="print unconfirmed decodes")
     ap.add_argument("--xconf", choices=("on", "off"), default="on", help="score the xconf tier (default on)")
+    ap.add_argument("--pool-tags", default="jt9", metavar="TAG[,TAG]",
+                    help="decoders whose decodes on the other receivers can confirm (default jt9 = decodes.txt; "
+                         "others: decodes_<TAG>.txt in the receiver folder or the --decodes root)")
     ap.add_argument("--xconf-from", action="append", default=[], metavar="RUN_DIR",
                     help="another run folder recorded at the same time (recordings/, confirmers/, "
                          "pskr_spots.jsonl); repeatable. The run being scored is always included")
@@ -469,7 +506,8 @@ def main():
               if os.path.exists(os.path.join(own, "confirmers", d, "meta.json"))]
         if {m["band"] for m in cm} - {m["band"] for m in metas.values()}:
             idx_by_run[own] = load_spots(a.spots, {m["band"] for m in list(metas.values()) + cm})[0]
-        pool, sites, slot_sites, gap_slots = load_pool(runs, idx_by_run)
+        pool, sites, slot_sites, gap_slots = load_pool(runs, idx_by_run, tags=tuple(t for t in a.pool_tags.split(",") if t),
+                                                       roots=(a.decodes,) if a.decodes else ())
 
     tiers = ["slot", "xconf", "active", "repeat", "unconf", "n/a"] if xc else ["slot", "active", "repeat", "unconf", "n/a"]
     others = [t for t in a.others.split(",") if t]

@@ -12,11 +12,14 @@ their measured reasons are in `CLAUDE.md`, under "Design of the new validation s
 - If a measurement contradicts a rule in `CLAUDE.md`, update the rule *and* its reason, and say so here.
 - Branch: `new-validation-set-rules`. Don't touch runs 1–4 or `main`.
 
-Status at hand-off: **2026-11-17**. Phase 0 and **Phase 1 are done**: OpenWebRX decode streams are live,
-real-time confirmers (2 Hz / 0.1 s agreement with a Kiwi; 88 % of a Kiwi's non-CQ decodes confirmed by ≥ 1 of
-14 instances in the 1g test), and `val.py record` runs them next to the Kiwis. Found on the way: Kiwi DT drifts
-with the Kiwi's audio clock (fixed in `kiwi.py`; 2b-strict must allow for it in runs 1–4). Python is 3.14.2t.
-2a, 2b and 2b-strict are done (50 km rule, `xconf`, `xconf-strict` in `verify.py`; `kiwi.py` zero-fills dropped packets). 2c and 2d are done (`--set`, `tests/test_verify.py`). Next: 2e. Phase 1 is committed (`ac5d3c4`).
+Status at hand-off: **2026-11-17**. **Phases 0–2 are done**, except 2e's decoder runs, which belong on the mini.
+- Phase 1: OpenWebRX decode streams are live, real-time confirmers (2 Hz / 0.1 s agreement with a Kiwi), and
+  `val.py record` runs them next to the Kiwis. Python is 3.14.2t.
+- Phase 2: `verify.py` has the 50 km rule, `xconf`, `xconf-strict` / `unconfirmable` (`--others`), `--set` and
+  `--pool-tags`, with unit tests in `tests/`. `kiwi.py` times slots with the Kiwi's real sample rate and
+  zero-fills dropped packets (Kiwi DT drifted up to ~2 s in runs 3–4).
+- r02 15 m and 17 m pass the acceptance rules on their Kiwis alone (2f): the campaign's first 2 bands.
+- Next: Phase 3 (3a). All work up to 2d is committed; `runs/` stays untracked (3c).
 
 ## Decisions (user)
 
@@ -405,7 +408,24 @@ while the run is live.**
   decodes are what can confirm ft8-nn's weak exclusive decodes.
   - Also run each decoder on an **all-zero slot**. If it produces any decode, that decode could repeat across
     receivers with zero-filled gaps, so exclude gap slots from confirmation.
-- [ ] **2f. Re-score r01–r03 on their Kiwis only** (decision 5).
+  - 2026-11-17 (partly done, on the M1):
+    - **All-zero slot**: jt9 (raw, before the `K1ABC` filter), ft8_lib (`9fec6ca`) and ft8-nn (`models/v3`,
+      `bench/run_real.py`, two consecutive zero slots so the context stage runs) give **no decodes**. JTDX
+      isn't built on the M1: check it on the mini. `verify.py` excludes gap slots from strict confirmation
+      anyway (2b-strict).
+    - **The pool takes any decoder**: `verify.py --pool-tags jt9,ft8nn,jtdx,…` adds each receiver's
+      `decodes_<tag>.txt` (its folder, or the `--decodes` root) to the confirmers; a receiver counts once
+      whatever decoders found the message; strict offsets are per (receiver, decoder).
+    - **No-a-priori for every decoder**: ft8-nn tab lines whose method is `rp…` (repeat), `…_apN` (a-priori)
+      or `…_cx…` (context) are a-priori; `_er` (erasure) and `_cc` (co-channel) decode blindly and count.
+      JTDX decodes marked `*` (a-priori) or `^` (ft8sd, decodes known messages) in `markers_<tag>.tsv` are
+      a-priori. Read from ft8-nn `ft8nn/decoder.py` and `tools/jtdx_run.py`; tests added (27 now).
+    - ft8_lib on runs 1–4 (scratchpad) adds +6 cross-confirmations in run 3 and +6 in run 4 to the jt9 pool:
+      it decodes nearly a subset of jt9.
+    - **Left**: run ft8-nn and JTDX over every receiver (the mini has runs 1–4 already; new runs in Phase 4),
+      then `verify.py --tag nn… --others jt9,jtdx,ft8lib --pool-tags jt9,nn…,jtdx,ft8lib` to see how many of
+      ft8-nn's exclusives other receivers' ft8-nn decodes confirm.
+- [x] **2f. Re-score r01–r03 on their Kiwis only** (decision 5).
   - Leave out the UberSDR receiver folders and `spotters/`: they mustn't be confirmers or scored receivers.
     **Don't delete them.** They're untracked and the only copy, so move them aside (for example to
     `runs/rNN/excluded-ubersdr/`), keep them out of the manifests, and ask before removing them for good.
@@ -418,6 +438,30 @@ while the run is live.**
     3+ receiver acceptance rule. Keep their Kiwi audio as material, but don't count them as campaign runs.
   - *Done when* the jt9 tiers for every remaining band are written here, and r02 15 m/17 m pass (or don't) the
     acceptance rules in `CLAUDE.md`.
+  - **Done 2026-11-17.** Before touching anything, every file of r01–r03 matched its manifest (877 / 1,245 /
+    633). Then, per run:
+    - **Moved aside, not deleted**, into `runs/rNN/excluded-ubersdr/`: the UberSDR receiver folders (r01: 4,
+      r02: 3, r03: 3), `spotters/`, `ubersdr_instances.json`, plus `original/` copies of `selection.json`,
+      `session.json` and `MANIFEST.sha256` and a `README.txt`. All 2,755 original files still match the
+      original manifests at their new paths.
+    - **Kiwi-only `selection.json`** (`chosen` = Kiwis, no `spotters`, a `kiwi_only` note) and
+      **`session.json`** (`receivers` = the Kiwi count, no `spotters`). `bands`/`topics` are unchanged: they
+      describe the spot capture (r02 still lists 10 m, which had only an UberSDR).
+    - **New manifests** (the `CLAUDE.md` recipe plus `receivers.json`): r01 250, r02 741, r03 127 files; none
+      under UberSDR paths; re-checked OK.
+    - **Scored** with 2a/2b (`verify.py` defaults; logs in `runs/rNN/verify_kiwi_jt9.log`):
+
+      | Run, band | Kiwis | `slot` | `xconf` | confirmed | `active` | `unconf` | Acceptance |
+      |---|---|---|---|---|---|---|---|
+      | r01 40 m | 1 | 81.6 % | – | 81.6 % | 18.4 % | 2 (0.04 %) | < 3 receivers |
+      | r01 80 m | 1 | 73.6 % | – | 73.6 % | 26.3 % | 2 (0.08 %) | < 3 receivers |
+      | **r02 15 m** | 3 | 78.7 % | 17.1 % | **95.8 %** | 4.1 % | 5 (0.04 %) | **pass** |
+      | **r02 17 m** | 3 | 75.6 % | 20.8 % | **96.4 %** | 3.5 % | 7 (0.06 %) | **pass** |
+      | r03 20 m | 1 | 77.5 % | – | 77.5 % | 22.5 % | 6 (0.09 %) | < 3 receivers |
+
+      r02's six Kiwis: 85.1 % of their decodes cross-confirmed. **r02 15 m and 17 m count towards the
+      campaign** (2 bands × 3 Kiwis, 2026-11-15 11:53 UTC, Europe); r01 and r03 stay as Kiwi material only.
+    - The `runs/` data is still untracked (3c: ask before adding it).
 
 ## Phase 3: recording tooling
 

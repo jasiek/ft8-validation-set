@@ -144,6 +144,20 @@ class Helpers(unittest.TestCase):
         self.assertEqual(got, [("CQ W1ABC FN42", True), ("CQ K2XYZ FN31", True), ("CQ N3QQ FM19", True),
                                ("K2XYZ W1ABC -05", False)])
 
+    def test_ft8nn_methods_and_jtdx_markers(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "decodes_nn.txt")
+            rows = [("bp0", False), ("osd0", False), ("osd_bp0", False), ("bp_er1", False), ("osd_cc2", False),
+                    ("osd_bp_cc0", False), ("bp_ap0", True), ("osd_ap01", True), ("bp_cx0", True), ("osd_cx1", True),
+                    ("rp0", True), ("rp", True)]
+            write(p, "".join(f"{S0}\t{1000 + k}.0\t0.2\t{m}\tK{k}AA W1ABC -05\t00\t-10\n" for k, (m, _) in enumerate(rows)))
+            self.assertEqual([ap for *_, ap in V.parse_full(p)], [ap for _, ap in rows])
+            q = os.path.join(d, "decodes_jtdx.txt")
+            write(q, "".join(jt9(S0, 1000 + k, f"K{k}AA W1ABC -05") + "\n" for k in range(4)))
+            write(os.path.join(d, "markers_jtdx.tsv"),
+                  "".join(f"{S0}\t{1000 + k}\t{mk}\tK{k}AA W1ABC -05\n" for k, mk in enumerate("-*^.")))
+            self.assertEqual([ap for *_, ap in V.parse_full(q)], [False, True, True, False])
+
     def test_same_message(self):
         m = V.match_text
         self.assertTrue(V.same_message(m("<K2XYZ> W1ABC -10"), m("K2XYZ W1ABC -10")))  # resolved hash
@@ -253,6 +267,15 @@ class XconfTier(unittest.TestCase):
         t = tiers(self.r.score()["A"])
         self.assertEqual(t[(S0, "K2XYZ W1ABC -05")], "slot")
         self.assertEqual(t[(S0, "K2XYZ N3QQ -05")], "unconf")
+
+    def test_pool_tags_count_a_receiver_once_and_skip_its_prior_decodes(self):
+        self.r.rx("A", self.a, [jt9(S0, 1000, "K2XYZ W1ABC -05"), jt9(S0, 1500, "K2XYZ N3QQ -05")])
+        bdir = self.r.rx("B", north(self.a, 300), [jt9(S0, 1000, "K2XYZ W1ABC -05")])
+        write(os.path.join(bdir, "decodes_nn.txt"), f"{S0}\t1000.0\t0.2\tbp0\tK2XYZ W1ABC -05\n"
+                                                    f"{S0}\t1500.0\t0.2\tosd_cx0\tK2XYZ N3QQ -05\n")
+        t = {(r["slot"], r["text"]): (r["tier"], r["xconf_n"]) for r in self.r.score("--pool-tags", "jt9,nn")["A"]}
+        self.assertEqual(t[(S0, "K2XYZ W1ABC -05")], ("xconf", "1"))  # jt9 and nn on B: one receiver
+        self.assertEqual(t[(S0, "K2XYZ N3QQ -05")], ("unconf", "0"))  # only B's context decode has it
 
     def test_xconf_off_has_no_column(self):
         self.r.rx("A", self.a, [jt9(S0, 1000, "K2XYZ W1ABC -05")])
