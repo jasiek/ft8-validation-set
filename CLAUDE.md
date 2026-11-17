@@ -117,7 +117,8 @@ apart from their docstrings. **`kiwi.py`, `val.py` and `verify.py` aren't**:
 - **This repo's `val.py`** reads `../ft8-training-data/selection.json`.
   - `probe-fresh` excludes the sites in every `run<digits>/selection.json` next to it.
   - So archive every run in **both** places, or later runs from the other copy may pick the same receivers again.
-- **ft8-nn `verify.py`** only changes the default root (`$V`).
+- **ft8-nn `verify.py`** changes the default root (`$V`), and doesn't have the 50 km rule (`--near-km`, added
+  here 2026-11-17): it scores like `--near-km 0` until `PLAN.md` 6b syncs it.
 
 `ft8-nn/collect/runs/{train,val1..val4}/` hold copies of each run's `selection.json`, `session.json` and
 manifest. They match this repo byte for byte (checked 2026-11-14).
@@ -152,7 +153,8 @@ all were checked against runs 3 and 4 on 2026-11-14. On the M1 (2026-11-17), res
 except those two jt9 files (see Environment).
 
 - **jt9 baseline**: `OUTDIR=runN python3 tools/val.py decode`. This also drops jt9's invented `K1ABC …` decodes.
-- **Tiers**: the `verify.py` command above, without `--decodes`.
+- **Tiers**: the `verify.py` command above, without `--decodes`, **plus `--near-km 0`**: runs 1–4's stored
+  `verified_jt9.tsv` predate the 50 km rule (2026-11-17), which moves 64 of their decodes from `slot` to `active`.
 - **Manifest**: `python3 ../ft8-nn/collect/manifest.py make runN pskr_spots.jsonl selection.json session.json`,
   **only on a raw run folder** (on an unpacked tree it also hashes the FLACs). Run 1 also lists
   `receivers.json`. On any tree, this gives the same bytes:
@@ -223,7 +225,9 @@ dropped. Dates refer to when they were measured.
 
 1. **`slot`**: a PSK Reporter reporter **more than 50 km from our receiver** spotted the sender in the same slot
    (±2 s), within ±50 Hz after removing this receiver's frequency offset. The distance comes from the
-   reporter's `rl`. **Today's `verify.py` accepts any reporter.**
+   reporter's `rl` (its locator's centre). Reporters without a locator count as far. `verify.py` applies it
+   by default since 2026-11-17 (`--near-km`, default 50; `0` = any reporter). A decode matched only by near
+   reporters drops to `active` (runs 1–4: 64 of them, all to `active`).
 2. **`xconf`** (new): another of our receivers decoded the **same message** in the same slot. The rule:
    - The other receiver is on the same band and **≥ 50 km away**.
    - Frequencies agree within ±50 Hz, after removing both receivers' offsets; DT is similar.

@@ -9,7 +9,11 @@ Accepts jt9 lines ("<slot> <hhmmss> <snr> <dt> <freq> ~ <text>") and ft8nn tab l
 
 For each decode the *transmitting* call is extracted (2nd call of a standard message, or the call
 after CQ [modifier]). Tiers, strongest first:
-  slot    - someone else spotted that call on this band in this exact 15 s slot, within FREQ_TOL Hz
+  slot    - a reporter more than --near-km (default 50) km from this receiver spotted that call on this band
+            in this exact 15 s slot, within FREQ_TOL Hz. Nearer reporters may be decoding our own audio (a
+            Kiwi owner's skimmer, an OpenWebRX instance's uploads). Distance from the reporter's `rl` locator
+            centre to meta.json lat/lon; reporters without a locator count as far. --near-km 0: any reporter
+            (the tiers runs 1-4 were published with)
   active  - call spotted on this band within +/- ACTIVE_WIN s (real station, slot/freq not matched)
   repeat  - not spotted, but this decoder heard the same call in >= 2 slots on this receiver
             (random false decodes don't repeat a callsign; usually a station only local reporters hear)
@@ -19,7 +23,7 @@ jt9 has a very low false-decode rate, so its 'unconf' share measures PSK Reporte
 a decoder whose 'unconf' share is well above jt9's is producing false decodes.
 Writes <station>/verified_<tag>.tsv next to the decodes.
 """
-import argparse, json, os, re
+import argparse, json, math, os, re
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -77,7 +81,7 @@ def slot_t(slot):
 
 
 def load_spots(path, bands):
-    """index[(band, call)] -> sorted list of (t_tx, f_hz, reporter)"""
+    """index[(band, call)] -> sorted list of (t_tx, f_hz, reporter, reporter locator)"""
     idx = defaultdict(list)
     reporters = defaultdict(set)
     for line in open(path):
@@ -92,7 +96,7 @@ def load_spots(path, bands):
         if not c:
             continue
         ttx = d.get("t_tx") or (d["t"] - 13) // 15 * 15
-        idx[(b, c)].append((int(ttx), d["f"], d.get("rc", "")))
+        idx[(b, c)].append((int(ttx), d["f"], d.get("rc", ""), d.get("rl") or ""))
         reporters[b].add(d.get("rc", ""))
     for v in idx.values():
         v.sort()
@@ -100,6 +104,30 @@ def load_spots(path, bands):
 
 
 T_TOL = 2           # s; some reporters' clocks are a little off
+NEAR_KM = 50        # reporters this close to the receiver don't confirm `slot` (PLAN.md 2a)
+
+
+def locator_latlon(loc):
+    """Centre of a Maidenhead locator of 2-10 characters, or None."""
+    loc = (loc or "").strip().upper()
+    if len(loc) < 2 or len(loc) % 2 or not re.match(r"^[A-R]{2}([0-9]{2}([A-X]{2}([0-9]{2}([A-X]{2})?)?)?)?$", loc):
+        return None
+    lon, lat, w, h = -180.0, -90.0, 20.0, 10.0
+    lon += (ord(loc[0]) - 65) * w
+    lat += (ord(loc[1]) - 65) * h
+    for i in range(2, len(loc), 2):
+        n = 10 if i % 4 == 2 else 24  # digits split by 10, letters by 24
+        w, h = w / n, h / n
+        a, b = loc[i], loc[i + 1]
+        lon += (int(a) if a.isdigit() else ord(a) - 65) * w
+        lat += (int(b) if b.isdigit() else ord(b) - 65) * h
+    return lat + h / 2, lon + w / 2
+
+
+def km(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(min(1.0, math.sqrt(h)))
 
 
 def same_slot(idx, band, call, t):
@@ -113,23 +141,39 @@ def freq_offset(idx, band, decs, dial):
     for slot, f0, text in decs:
         call = sender(text)
         if call:
-            near = [ff - (dial + f0) for _, ff, _ in same_slot(idx, band, call, slot_t(slot)) if abs(ff - dial - f0) < 400]
+            near = [ff - (dial + f0) for _, ff, *_ in same_slot(idx, band, call, slot_t(slot)) if abs(ff - dial - f0) < 400]
             if near:
                 deltas.append(min(near, key=abs))
     deltas.sort()
     return deltas[len(deltas) // 2] if len(deltas) >= 5 else 0.0
 
 
-def classify(idx, band, call, t, f_hz):
+_LOC = {}
+
+
+def is_near(rl, rx, near_km):
+    """Reporter locator within near_km of the receiver (lat, lon). No locator, or no receiver location: far."""
+    if not near_km or not rx:
+        return False
+    if rl not in _LOC:
+        _LOC[rl] = locator_latlon(rl)
+    p = _LOC[rl]
+    return p is not None and km(p, rx) <= near_km
+
+
+def classify(idx, band, call, t, f_hz, rx=None, near_km=0):
+    """-> (tier, n, near_only): near_only is True when only reporters within near_km matched the slot."""
     lst = idx.get((band, call))
     if not lst:
-        return "unconf", 0
+        return "unconf", 0, False
     lo, hi = bisect_left(lst, (t - T_TOL,)), bisect_right(lst, (t + T_TOL, float("inf")))
-    hits = {r for tt, ff, r in lst[lo:hi] if abs(ff - f_hz) <= FREQ_TOL}
+    matched = [(r, rl) for tt, ff, r, rl in lst[lo:hi] if abs(ff - f_hz) <= FREQ_TOL]
+    hits = {r for r, rl in matched if not is_near(rl, rx, near_km)}
     if hits:
-        return "slot", len(hits)
+        return "slot", len(hits), False
+    near_only = bool(matched)
     lo, hi = bisect_left(lst, (t - ACTIVE_WIN,)), bisect_right(lst, (t + ACTIVE_WIN, float("inf")))
-    return ("active", hi - lo) if hi > lo else ("unconf", 0)
+    return ("active", hi - lo, near_only) if hi > lo else ("unconf", 0, near_only)
 
 
 def main():
@@ -139,6 +183,8 @@ def main():
     ap.add_argument("--decodes", help="root holding <station>/decodes_<tag>.txt (default: recordings, jt9)")
     ap.add_argument("--tag", default="jt9")
     ap.add_argument("--list", action="store_true", help="print unconfirmed decodes")
+    ap.add_argument("--near-km", type=float, default=NEAR_KM,
+                    help=f"reporters this close don't confirm `slot` (default {NEAR_KM}; 0 = any reporter)")
     a = ap.parse_args()
 
     stations = sorted(d for d in os.listdir(a.recordings) if os.path.isdir(os.path.join(a.recordings, d)))
@@ -149,7 +195,7 @@ def main():
 
     tiers = ["slot", "active", "repeat", "unconf", "n/a"]
     print(f"\n{'station':42s} {'band':>4s} {'dec':>5s} " + " ".join(f"{t:>7s}" for t in tiers) + "  conf%")
-    grand, unconf_list, offsets = Counter(), [], {}
+    grand, unconf_list, offsets, near_only = Counter(), [], {}, 0
     for s in stations:
         m = metas[s]
         droot = a.decodes or a.recordings
@@ -158,6 +204,9 @@ def main():
             print(f"{s:42s} (no {os.path.relpath(path, ROOT)})")
             continue
         decs = parse_decodes(path)
+        rx = (m["lat"], m["lon"]) if m.get("lat") is not None and m.get("lon") is not None else None
+        if a.near_km and not rx:
+            print(f"{s:42s} (no lat/lon in meta.json: the {a.near_km:g} km rule is off for it)")
         dial = m["freq_khz"] * 1000
         off = freq_offset(idx, m["band"], decs, dial)
         dial += off
@@ -173,7 +222,9 @@ def main():
                 continue
             seen.add((slot, text))
             call = sender(text)
-            tier, n = ("n/a", 0) if not call else classify(idx, m["band"], call, slot_t(slot), dial + f0)
+            tier, n, near = ("n/a", 0, False) if not call else classify(idx, m["band"], call, slot_t(slot),
+                                                                          dial + f0, rx, a.near_km)
+            near_only += near
             if tier == "unconf" and len(slots_by_call[call]) >= 2:
                 tier, n = "repeat", len(slots_by_call[call])
             cnt[tier] += 1
@@ -193,6 +244,8 @@ def main():
           + f"  {(chk - grand['unconf']) / max(chk, 1):5.1%}")
     print(f"\nof checkable decodes: slot-confirmed {grand['slot'] / max(chk, 1):.1%}, "
           f"active-only {grand['active'] / max(chk, 1):.1%}, repeat-only {grand['repeat'] / max(chk, 1):.1%}, unconfirmed {grand['unconf'] / max(chk, 1):.1%}")
+    if a.near_km:
+        print(f"slot matches only from reporters within {a.near_km:g} km (not counted as `slot`): {near_only}")
     print("per-receiver freq offset vs spots (Hz): " + ", ".join(f"{k[:2]}={v:+.0f}" for k, v in offsets.items()))
     if a.list:
         print("\nunconfirmed:")

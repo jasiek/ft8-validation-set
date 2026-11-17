@@ -16,7 +16,7 @@ Status at hand-off: **2026-11-17**. Phase 0 and **Phase 1 are done**: OpenWebRX 
 real-time confirmers (2 Hz / 0.1 s agreement with a Kiwi; 88 % of a Kiwi's non-CQ decodes confirmed by ≥ 1 of
 14 instances in the 1g test), and `val.py record` runs them next to the Kiwis. Found on the way: Kiwi DT drifts
 with the Kiwi's audio clock (fixed in `kiwi.py`; 2b-strict must allow for it in runs 1–4). Python is 3.14.2t.
-Next: Phase 2 (2a). Nothing is committed since `77884a7`.
+2a is done (50 km rule in `verify.py`). Next: 2b (`xconf`). Phase 1 is committed (`ac5d3c4`).
 
 ## Decisions (user)
 
@@ -278,12 +278,20 @@ while the run is live.**
 
 ## Phase 2: scoring tooling (`verify.py`)
 
-- [ ] **2a. The 50 km rule for `slot`**: ignore reporters within 50 km of the receiver, using their `rl`;
+- [x] **2a. The 50 km rule for `slot`**: ignore reporters within 50 km of the receiver, using their `rl`;
   reporters with no locator count as far away.
   - *Done when* runs 1–4 lose exactly the 64 confirmations measured in Phase 0. That measurement used
     `verify.py`'s own matching (`freq_offset`, `same_slot`, `FREQ_TOL`). It counted a `slot` decode as
     "near only" when every matching reporter had an `rl` locator whose centre was ≤ 50 km from the receiver's
     `meta.json` lat/lon. Reporters with no locator counted as far away.
+  - **Done 2026-11-17.** `verify.py --near-km` (default 50; `0` = any reporter, the old behaviour). A reporter's
+    position is its `rl` locator's centre (2–10 characters; 99 % of run 4's spots have 6–10); no or invalid
+    locator = far. A `slot` match only from near reporters falls through to `active`/`unconf`, and the count
+    is printed.
+    - Runs 1–4: **64 lose `slot`** (run 1: 27, run 2: 5, run 3: 6, run 4: 26), exactly the Phase 0 number.
+      All 64 become `active`; none `unconf`.
+    - `--near-km 0` reproduces every stored `verified_jt9.tsv` of runs 1–4 byte for byte.
+    - `slot` rates with the rule: run 1 78.2 %, run 2 75.1 %, run 3 77.3 %, run 4 74.7 %.
 - [ ] **2b. The `xconf` tier**, as defined in `CLAUDE.md`:
   - same band, ≥ 50 km apart, ±50 Hz after both offsets, similar DT, same normalised text
   - no a-priori confirmer, nothing addressed to an OpenWebRX instance's own callsign or `K1ABC`
