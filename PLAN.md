@@ -12,14 +12,16 @@ their measured reasons are in `CLAUDE.md`, under "Design of the new validation s
 - If a measurement contradicts a rule in `CLAUDE.md`, update the rule *and* its reason, and say so here.
 - Branch: `new-validation-set-rules`. Don't touch runs 1–4 or `main`.
 
-Status at hand-off: **2026-11-17**. **Phases 0–2 are done**, except 2e's decoder runs, which belong on the mini.
+Status at hand-off: **2026-11-17**. **Phases 0–3 are done**, except 2e's decoder runs, which belong on the mini.
 - Phase 1: OpenWebRX decode streams are live, real-time confirmers (2 Hz / 0.1 s agreement with a Kiwi), and
   `val.py record` runs them next to the Kiwis. Python is 3.14.2t.
 - Phase 2: `verify.py` has the 50 km rule, `xconf`, `xconf-strict` / `unconfirmable` (`--others`), `--set` and
   `--pool-tags`, with unit tests in `tests/`. `kiwi.py` times slots with the Kiwi's real sample rate and
   zero-fills dropped packets (Kiwi DT drifted up to ~2 s in runs 3–4).
 - r02 15 m and 17 m pass the acceptance rules on their Kiwis alone (2f): the campaign's first 2 bands.
-- Next: Phase 3 (3a). All work up to 2d is committed; `runs/` stays untracked (3c).
+- Phase 3: `scheduled_run2.sh` plans, records, decodes and scores a run unattended. r07 (Europe, 40 m + 80 m,
+  24 OpenWebRX confirmers) passed the dry run (3d, 3e). r06 (North America) found only one band with 3 Kiwis.
+- Next: Phase 4 (decisions 9–11). `runs/` stays untracked (3c).
 
 ## Decisions (user)
 
@@ -44,6 +46,13 @@ Status at hand-off: **2026-11-17**. **Phases 0–2 are done**, except 2e's decod
 7. **Exclude runs 1–4's receiver sites from the new set** (2026-11-17), the same as training-set sites: ft8-nn
    was tuned against runs 2–4, so their sites aren't unseen (step 3a).
 8. **Python 3.14 is asdf's free-threaded `3.14.2t`** (2026-11-17; step 1g). No separate 3.14 install.
+9. **The dry runs r06 and r07 count towards the campaign** (2026-11-17). r05 is decided in Phase 5.
+10. **`unconf` acceptance is judged per slot**, not as a share of decodes (2026-11-17). A run passes if:
+    - its jt9 false decodes per receiver-slot are comparable to runs 2–4 (0.014);
+    - its `unconf` texts are visibly random, i.e. no real station is missing from the spots.
+    Sparse bands make the per-decode share rise on their own (r06: 0.24 % of decodes, 0.025 per slot).
+11. **Phase 4 runs may be scheduled unattended, overnight included** (2026-11-17). Continents too thin for
+    3-Kiwi groups (AS, OC, SA, AF) get `RELAX_REGION` groups of 1–2 Kiwis, confirmed by spots and OpenWebRX only.
 
 ---
 
@@ -338,6 +347,15 @@ while the run is live.**
       Estimate Kiwi DT offsets **per block or as a linear fit over the run**, not one per receiver.
     - Flag OpenWebRX instances whose `queue_overflow` rose during the session (1g: one rose by 317 and had
       ΔDT p90 0.6 s); drop them or widen their DT tolerance.
+    - **r07 (2026-11-17), 69 Kiwi–instance pairs, 58,762 matched non-CQ messages** (pair median Δf, 6-min median
+      ΔDT, as for Kiwi pairs; scratch script, not a tool):
+      - |Δf| p50/p90/p99: 0/1/2 Hz; 99.9 % within 4 Hz.
+      - |ΔDT| p90/p95/p99: 0.1/0.2/0.4 s; 98.1 % within 0.2 s. The tail is mostly one instance: `sdr.22dx.ru` has
+        34.8 % beyond 0.2 s, the next ones 4.2 % (the two `maarssen.nl` instances), and 16 of 24 have none.
+      - So **the Kiwi-pair tolerances (4 Hz, 0.2 s) suit OpenWebRX streams too**. A jittery instance just confirms
+        less, which errs the safe way.
+      - `queue_overflow` rose on 9 of 24 instances (by 5 to 2,153), and none of those is a jittery one. So it isn't
+        a DT-quality flag: no instance is dropped for it.
   - Then implement `xconf-strict` in `verify.py`. Use it for decodes no other decoder found on our receiver, and
     add the `unconfirmable` bucket (`CLAUDE.md` tiers 4 and 6).
   - *Done when* the tolerances are written down and the tier runs on runs 1–4. jt9 has few exclusives, so check
@@ -506,7 +524,7 @@ while the run is live.**
     `CLAUDE.md` ("Record a run of the new set"). Storage (Git LFS or elsewhere) is still the user's call:
     nothing under `runs/` is added to Git.
   - The never-started scheduler logs `runs/r05–r07.log` were renamed `*.never-started.log`.
-- [ ] **3e. OpenWebRX decode streams as spot-only confirmers**: during each run, open one decode session on every
+- [x] **3e. OpenWebRX decode streams as spot-only confirmers**: during each run, open one decode session on every
   suitable OpenWebRX instance (FT8 on the run's bands, real time per 1c, the free-client rule) that isn't one
   of the run's audio receivers. Audio sessions keep priority. Save each instance's decodes with its callsign,
   location and session time.
@@ -514,8 +532,21 @@ while the run is live.**
     those bands (aim ≥ 10), and `xconf-strict` uses them.
   - 2026-11-17 (1g): `val.py probe-owrx` and `record` do the selection and the sessions; the 1g test had 14 on
     20 m at 13 UTC. Left: excluding audio receivers' own instances if wanted, and 3d.
-- [ ] **3d. A dry run**: one 30-minute run with 2 bands × 3 receivers. *Done when* it passes the acceptance
-  rules in `CLAUDE.md` (jt9 `unconf` ≤ ~0.1 %, `slot` ≥ ~70 %, confirmed ≥ ~85 % on 3+ receiver bands).
+  - **Done 2026-11-17 (r07)**: the scan found 32 live (instance, band) pairs on 40/80 m. 27 were opened, and 24
+    streamed decodes (4 of those stopped when their operator moved the SDR). 63,517 confirming decodes in all.
+    - The 3 that didn't stream:
+      - two had no SDR on the band when we connected (`sdrs_tried`: 21 MHz + 144.5 MHz; one RTL at 6.6 MHz whose
+        edge, under `EDGE = 0.45`, stops 8 kHz short of the 40 m passband);
+      - `sdr.pajadam.me` refused the WebSocket with a 302, now refused once and not retried.
+    - **`xconf-strict` uses them.** With a stand-in `--others` decoder that finds nothing, every jt9 decode counts
+      as exclusive. Then:
+      - Kiwis alone: 81.1 % `xconf-strict` (5,108 `unconfirmable`).
+      - With the 24 streams: **91.1 %** (2,409 `unconfirmable`).
+      - None of the 17 `unconf` decodes gained a match.
+    - Audio receivers' own OpenWebRX instances: none of r07's Kiwi sites has one, so nothing is excluded yet.
+- [x] **3d. A dry run**: one 30-minute run with 2 bands × 3 receivers. *Done when* it passes the acceptance
+  rules in `CLAUDE.md` (jt9 `unconf` ≤ ~0.1 % — per slot since decision 10 —, `slot` ≥ ~70 %, confirmed ≥ ~85 %
+  on 3+ receiver bands).
   - **r05, 2026-11-17 16:08–16:38 UTC, Europe, 40 m + 20 m × 3 Kiwis** (`scheduled_run2.sh r05 now`, 3.14t):
     every Kiwi 120/120 slots; 33 OpenWebRX confirmers (29 stayed on band; 5 stopped when their SDR was moved,
     as designed); 446,553 spots. Whole run: `slot` **59.2 %**, confirmed 96.2 %, `unconf` 0.13 % → **fails**.
@@ -530,6 +561,44 @@ while the run is live.**
       for the whole run; it's now final. 5xx still retries (`bn-rx`: 502).
     - r05 is kept as recorded (untracked). Its last 10 min lack spots: decide in Phase 5 whether its blocks
       count (they're still cross-confirmed: 92.4 %).
+  - **r06, 2026-11-17 17:04–17:34 UTC, North America, 10 m × 3 Kiwis** (Elmira NY, Sutton MA, Duryea PA; `BANDS=20m,17m,15m,10m
+    REGION=NA`): only **one band** qualified. 20 m and 17 m had 2 Kiwis each with ≥ 5 decodes; 15 m had 4, but in
+    NY, CA, CO and TN, so no three within 1,500 km. North America had 44 fresh Kiwis (Europe 89).
+    - Every Kiwi 120/120 slots, no dropped packets; reported rates 11998.88–11999.02 Hz (−81 to −94 ppm).
+    - Spots: 171,387; the feed ran 8.8–10.5 min late, and the adaptive tail kept capturing until 17:55:32 UTC.
+      `slot` by 5-min block: 73, 69, 63, 71, 67, 69 %. **It's flat, so the tail fix works.**
+    - `slot` **69.0 %**, confirmed **88.3 %**, `unconf` **0.24 %** (9 of 3,712).
+      - All 9 are visibly random (`O57ZWB BK7NIU R 549 4863`, `CQ KQO/8O3EABT`), 6 of them from KF2DA. So the
+        ground truth is sound: no real station is missing from the spots.
+      - The rate is high per decode because 10 m here is sparse: 10.7 decodes per slot.
+      - Per slot it's 0.025 (runs 2–4: 62 in 4,302 slots, 0.014).
+      - **The `unconf` ≤ 0.1 % rule measures density as much as false decodes.** For the ground-truth check, read
+        the `unconf` texts instead (Phase 4 needs the user's call: keep the rule, or judge per slot).
+    - Confirmers: the scan found 4 live on 10 m, but only `ea8ee` (Canaries) worked: 1,038 decodes.
+      - `laradiocb` and `3.websdr.jestok` had no SDR on 10 m when we connected, though their FT8 10 m counter had
+        risen during the scan (a background decoder on an SDR we can't attach to?). `openwebrx.py` now logs every
+        SDR it tried (`sdrs_tried`) to settle that.
+      - `websdr.frogden.org:8443` refused the WebSocket with a 301.
+    - So r06 doesn't meet 3d's 2 × 3 or 3e's ≥ 10 confirmers. Next: **r07**, Europe, 80/40/30 m, from 18:01 UTC.
+  - **r07, 2026-11-17 18:06–18:36 UTC, Europe, 40 m + 80 m × 3 Kiwis: passes.**
+    - Command: `BANDS=80m,40m,30m REGION=EU N_BANDS=2 PER_BAND_RX=4`.
+    - 40 m: Kefikon CH, Saalfeld DE, Kamen DE (161 probe decodes per slot). 80 m: HA2NA and HG5ACZ in Hungary,
+      Markt Allhau AT (93). 30 m had 1 Kiwi.
+    - Slots: 120/120 on four Kiwis, 118 on x26, 104 on hg5acz (timeouts 18:24–18:28, reconnected).
+      - No dropped packets.
+      - Reported rates 11998.90–11999.01 Hz.
+    - 410,654 spots; the feed ran 1.8 min late, against 9–23 min earlier in the day.
+    - Acceptance:
+
+      | | Decodes | `slot` | confirmed | `unconf` |
+      |---|---|---|---|---|
+      | 40 m | 15,090 | 75.9 % | 98.1 % | 0.07 % |
+      | 80 m | 11,999 | 63.2 % | 98.3 % | 0.05 % |
+      | Whole run | 27,564 | **70.3 %** | **98.2 %** | **0.063 %** (17) |
+
+      The 17 `unconf` decodes are random texts, plus one `71/K1ABC 23` that val.py's `~  K1ABC ` filter misses
+      (verify.py drops anything containing `K1ABC` from the pool, so it can't confirm anything).
+    - 24 OpenWebRX confirmers streamed (3e); cross-confirmed 91.5 %.
 
 ## Phase 4: recording campaign (5–6 runs)
 
@@ -540,10 +609,12 @@ every continent, and day, dawn/dusk and night. r02's two Kiwi bands count if the
 | # | UTC start | Bands | Regions | Receivers | Slots | Passed? |
 |---|---|---|---|---|---|---|
 | r02 | 2026-11-15 ~11:52 | 15 m, 17 m (Kiwi only) | EU | 3 + 3 Kiwis | | [ ] (2f) |
+| r06 | 2026-11-17 17:04 | 10 m | NA | 3 Kiwis, 1 OpenWebRX | 360 | [x] (`unconf` 0.025/slot, random texts) |
+| r07 | 2026-11-17 18:06 | 40 m, 80 m | EU | 3 + 3 Kiwis, 24 OpenWebRX | 702 | [x] |
 | 1 | ~00:00 | | | | | [ ] |
 | 2 | ~06:00 | | | | | [ ] |
 | 3 | ~12:00 | | | | | [ ] |
-| 4 | ~18:00 | | | | | [ ] |
+| 4 | ~18:00 | (r07, above) | | | | [x] |
 | 5 | another day | | | | | [ ] |
 | 6 | another day (if slots < 4,000) | | | | | [ ] |
 
@@ -589,4 +660,5 @@ every continent, and day, dawn/dusk and night. r02's two Kiwi bands count if the
 
 ## Open questions for the user
 
-- None open (decisions 7 and 8 answered the last two on 2026-11-17).
+- Answered 2026-11-17: decisions 9–11 (dry runs count, `unconf` per slot, unattended runs with `RELAX_REGION`).
+- Storage for `runs/` (3c) is still open.

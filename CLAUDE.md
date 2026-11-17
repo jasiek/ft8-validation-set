@@ -287,6 +287,9 @@ dropped. Dates refer to when they were measured.
      - **Measured tolerances** (runs 1–4, jt9 pairs; `PLAN.md` 2b-strict): **4 Hz** around the pair's median
        frequency difference and **0.2 s** around its 6-min median DT difference, both the 99th percentile.
        Spot-based frequency offsets are only good to 10–30 Hz.
+     - **OpenWebRX streams fit the same tolerances** (r07, 2026-11-17: 58,762 Kiwi–instance matches, `PLAN.md`
+       2b): |Δf| p99 2 Hz; 98.1 % within 0.2 s, the misses mostly from one jittery instance.
+       In r07 the streams raised jt9's `xconf-strict` share from 81 % (Kiwis alone) to 91 %.
    - **Where the precision comes from**:
      - **OpenWebRX decode streams give `dt` to 0.1 s and an absolute frequency in Hz**, from jt9 on the
        instance. Their DT also carries the server's clock error and DSP latency, so remove a per-instance DT
@@ -358,7 +361,9 @@ Why (runs 1–4, measured 2026-11-15):
 - **Spot capture as today**: every band being recorded, until 12 min after the last slot, keeping `t_tx` and
   `rx_t`. `MINUTES` stays 30.
 - **Acceptance for each run**, on its own jt9 baseline:
-  - jt9 `unconf` ≤ ~0.1 % (runs 1–4: 0.05–0.08 %).
+  - jt9 `unconf` about as rare **per receiver-slot** as in runs 2–4 (0.014; 62 in 4,302 slots), and its texts
+    visibly random, so no real station is missing from the spots (decided 2026-11-17). As a share of decodes
+    it rises on sparse bands by itself (runs 1–4: 0.05–0.08 %; r06's 10 m: 0.24 %, 0.025 per slot).
   - `slot` ≥ ~70 % (runs 1–4: 75–78 %).
   - For a band with 3–4 receivers, confirmed ≥ ~85 %.
 
@@ -474,7 +479,11 @@ decodes identically but has no bot ban. Paths below are in OpenWebRX+. **Checked
   - Jobs share one queue (default 2 workers, 10 deep). If it's full, the slot is **dropped**, with only a server
     log line (`owrx/audio/wav.py:119`). A missing slot isn't proof that it was empty. `/metrics.json`
     `decoding.queue.overflow.count` counts these drops; `openwebrx.py` logs it at each session start and end.
-    In 1f one slot went missing this way while the instance's latency climbed to 30 s.
+    In 1f one slot went missing this way while the instance's latency climbed to 30 s. In r07 it rose on 9 of 24
+    instances, none of them the jittery one, so **it isn't a DT-quality flag**.
+  - **A rising FT8 counter doesn't promise a session on the band.** In r06–r07, 4 of 31 scanned instances had no
+    attachable SDR on the band by the time we connected; `owrx_session.jsonl` logs the SDRs tried
+    (`sdrs_tried`).
 - **Reconnecting** (1f): a dropped session is reopened 15 s later (doubling to 120 s); FT8 ran again 24 s after
   the drop. A new session has a new decoder, so the slots whose decodes were still due are lost (3 in 1f).
 - **Streams contain `K1ABC …` decodes too** (2 in 1f): the `K1ABC` exclusion applies to them.

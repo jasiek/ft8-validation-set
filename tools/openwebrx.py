@@ -262,6 +262,7 @@ def _session(url, band, outdir, end, log, ev, first, on_session=None):
         if s.clients is not None and mc is not None and mc - s.clients < MIN_FREE - 1:
             raise Busy(f"{s.clients} clients incl. us, max {mc}")
         tried = {s.config.get("sdr_id")}
+        seen = [[s.config.get(k) for k in ("sdr_id", "center_freq", "samp_rate")]]
         if not s.on_band(dial):
             # attach to the instance's other SDRs at their current profile; never select a profile
             for sid in dict.fromkeys(p["id"].split("|")[0] for p in s.profiles):
@@ -273,11 +274,12 @@ def _session(url, band, outdir, end, log, ev, first, on_session=None):
                 s.send({"type": "setsdr", "params": {"sdr": sid}})
                 s.drain(10, until=lambda: s.config.get("center_freq"))
                 s.drain(1)
+                seen.append([sid, s.config.get("center_freq"), s.config.get("samp_rate")])
                 if s.on_band(dial):
                     break
         if not s.on_band(dial):
             ev("refused", reason="no SDR on band", center_freq=s.config.get("center_freq"),
-               samp_rate=s.config.get("samp_rate"))
+               samp_rate=s.config.get("samp_rate"), sdrs_tried=seen)
             raise Refused(f"no SDR currently on {band} (center {s.config.get('center_freq')})")
 
         cf = s.config["center_freq"]
