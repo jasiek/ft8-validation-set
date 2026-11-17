@@ -97,7 +97,8 @@ class KiwiError(Exception):
 
 
 def kiwi_stream(url, freq_khz, lo=200, hi=3000, timeout=10, info=None):
-    """Generator yielding (arrival_time, samples_bytes_bigendian_int16, rssi_dbm)."""
+    """Generator yielding (arrival_time, samples_bytes_bigendian_int16, rssi_dbm, seq). `seq` is the SND packet
+    sequence number, which rises by 1 per packet: a jump means the Kiwi dropped audio."""
     u = urlparse(url)
     host, secure = u.hostname, u.scheme == "https"
     port = u.port or (443 if secure else 80)
@@ -158,7 +159,7 @@ def kiwi_stream(url, freq_khz, lo=200, hi=3000, timeout=10, info=None):
                 if flags & 0x10:
                     raise KiwiError("server sent compressed audio")
                 rssi = 0.1 * struct.unpack(">H", msg[8:10])[0] - 127
-                yield now, msg[10:], rssi
+                yield now, msg[10:], rssi, struct.unpack("<I", msg[4:8])[0]
     finally:
         ws.close()
 
@@ -185,7 +186,10 @@ def record_slots(url, freq_khz, outdir, until, log=print, max_slots=None, info=N
     Reconnects on failure. Returns list of written filenames.
     Slot boundaries are timed with the Kiwi's reported `sample_rate` (e.g. 11998.97 Hz), not the nominal
     12000: counting at 12000 drifts ~0.05 s per 10 min on a Kiwi 86 ppm off (PLAN.md 1e). The WAVs are
-    still labelled 12000 Hz (an 86 ppm pitch error is ~0.1 Hz at 1.5 kHz)."""
+    still labelled 12000 Hz (an 86 ppm pitch error is ~0.1 Hz at 1.5 kHz).
+    Dropped packets (a jump in the SND sequence number) are zero-filled, so later slots keep their timing;
+    each fill is logged in info["gaps"] as [arrival time, samples]. Runs 1-4 predate this: a Kiwi dropping
+    packets there drifted up to ~2 s in 30 min (PLAN.md 2b-strict)."""
     os.makedirs(outdir, exist_ok=True)
     info = {} if info is None else info
     written = []
@@ -196,8 +200,14 @@ def record_slots(url, freq_khz, outdir, until, log=print, max_slots=None, info=N
             t0 = None
             n = 0
             cur_slot, buf = None, bytearray()
-            for arrival, data, rssi in kiwi_stream(url, freq_khz, info=info):
+            last_seq = None
+            for arrival, data, rssi, seq in kiwi_stream(url, freq_khz, info=info):
                 pcm = be_to_le(data)
+                if last_seq is not None and 1 < seq - last_seq <= 1000:  # up to ~40 s of lost packets
+                    fill = (seq - last_seq - 1) * (len(pcm) // 2)
+                    info.setdefault("gaps", []).append([round(arrival, 3), fill])
+                    pcm = b"\0" * (2 * fill) + pcm
+                last_seq = seq
                 ns = len(pcm) // 2
                 if t0 is None:
                     rate = info.get("sample_rate") or RATE  # the Kiwi sends it before any audio

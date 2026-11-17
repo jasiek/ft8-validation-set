@@ -234,7 +234,7 @@ dropped. Dates refer to when they were measured.
    default since 2026-11-17 (`--xconf on|off`, `--xconf-from RUN_DIR`; `PLAN.md` 2b). The rule:
    - The other receiver is on the same band and **≥ 50 km away**.
    - Frequencies agree within ±50 Hz, after removing both receivers' offsets; DT is similar (`verify.py`: within
-     0.5 s of that receiver pair's median DT difference).
+     0.5 s of that receiver pair's median DT difference over a 6-min window).
    - The texts are the same once normalised. If the sender's call is hashed (`<...>`), match on the sender only
      (`verify.py`: a resolved `<CALL>` is `CALL`, and an unresolved `<...>` matches any word in its place).
    - The confirming decode didn't use a-priori information: no jt9 `a1`–`a7`/`?` marker, and none of ft8-nn's
@@ -253,10 +253,16 @@ dropped. Dates refer to when they were measured.
      - Set the tolerances from the measured spread of cross-receiver pairs (`PLAN.md` 2b), not by guessing.
      - Remove each receiver's frequency offset first, **and its DT offset**: Kiwi timing is estimated from
        packet arrival.
-     - **Kiwi DT drifts within a run** when the Kiwi's audio clock is off: one reported
-       `sample_rate=11998.97` (−86 ppm), and counting samples at 12,000 Hz moved its DT ~0.2 s in 35 min
-       (`PLAN.md` 1e, 1f; predicted 0.18 s). Runs 1–4 have this drift baked in, so fit the DT offset per block or as a slope, not
-       one per receiver. `kiwi.py` now times slots with the reported rate.
+     - **Kiwi DT drifts within a run**, two ways (`PLAN.md` 1e, 1f, 2b-strict):
+       - the Kiwi's audio clock is off: one reported `sample_rate=11998.97` (−86 ppm), and counting samples at
+         12,000 Hz moved its DT ~0.2 s in 35 min;
+       - the Kiwi drops audio packets, and counting samples never notices: two Kiwis in runs 3–4 moved ~2 s.
+       Runs 1–4 have both baked in, so take DT offsets per 6-min window, not one per receiver (`verify.py`
+       does). `kiwi.py` now times slots with the reported rate and zero-fills dropped packets from the SND
+       sequence number (logged in `kiwi_info.json` `gaps`).
+     - **Measured tolerances** (runs 1–4, jt9 pairs; `PLAN.md` 2b-strict): **4 Hz** around the pair's median
+       frequency difference and **0.2 s** around its 6-min median DT difference, both the 99th percentile.
+       Spot-based frequency offsets are only good to 10–30 Hz.
    - **Where the precision comes from**:
      - **OpenWebRX decode streams give `dt` to 0.1 s and an absolute frequency in Hz**, from jt9 on the
        instance. Their DT also carries the server's clock error and DSP latency, so remove a per-instance DT
@@ -266,7 +272,12 @@ dropped. Dates refer to when they were measured.
    - **Any decoder can confirm**, ft8-nn included: running ft8-nn on the other recorded SDRs is what can confirm
      ft8-nn's weak exclusive decodes. The no-a-priori rule still applies.
    - **Exclude zero-filled gaps.** Two receivers with zero-filled gaps feed a decoder identical input, so a
-     deterministic false decode could repeat. Check each decoder on all-zero input.
+     deterministic false decode could repeat. Check each decoder on all-zero input. (`verify.py` skips strict
+     matches in slots listed in either receiver's `kiwi_info.json` `gaps`.)
+   - **`verify.py --others TAG[,TAG]`** implements it (2026-11-17): exclusive = none of those decoders found the
+     message on this receiver; tier `xconf-strict` or `unconfirmable`, the normal tier kept in `base_tier`.
+     On runs 1–4, jt9 against ft8_lib: 63 % of jt9's exclusives in shared slots were `xconf-strict`, and none
+     of the 75 exclusive `unconf` ones.
    - **An exclusive decode no SDR confirms is `unconfirmable`**, not proven false. Report it separately, and
      estimate its false-decode rate from the noise-only set (`ft8-nn` `data/bench/noise`) and from the
      `unconf` rate compared with jt9.

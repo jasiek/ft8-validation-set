@@ -16,7 +16,7 @@ Status at hand-off: **2026-11-17**. Phase 0 and **Phase 1 are done**: OpenWebRX 
 real-time confirmers (2 Hz / 0.1 s agreement with a Kiwi; 88 % of a Kiwi's non-CQ decodes confirmed by ≥ 1 of
 14 instances in the 1g test), and `val.py record` runs them next to the Kiwis. Found on the way: Kiwi DT drifts
 with the Kiwi's audio clock (fixed in `kiwi.py`; 2b-strict must allow for it in runs 1–4). Python is 3.14.2t.
-2a and 2b are done (50 km rule and `xconf` in `verify.py`). Next: 2b-strict. Phase 1 is committed (`ac5d3c4`).
+2a, 2b and 2b-strict are done (50 km rule, `xconf`, `xconf-strict` in `verify.py`; `kiwi.py` zero-fills dropped packets). Next: 2c. Phase 1 is committed (`ac5d3c4`).
 
 ## Decisions (user)
 
@@ -311,17 +311,18 @@ while the run is live.**
     - **Text**: normalised; a resolved `<CALL>` is `CALL`; an unresolved `<...>` matches any word in its place.
     - **Runs 1+2, 3 and 4** (in slots where a receiver ≥ 50 km away on the same band was listening):
       **95,068 checkable decodes, exactly Phase 0's count**; `slot` 76.7 % (Phase 0: 76.7 %);
-      **cross-confirmed 67.9 %** (Phase 0, slot + sender only: 70 %); **confirmed 91.6 %** (Phase 0: 92.0 %);
-      **0 `unconf` cross-confirmed**. Per run: 81.9 / 72.7 / 75.9 / 51.1 % cross-confirmed, 96.1 / 92.1 /
-      93.8 / 86.8 % confirmed (run 4's 10 m pair is the weak spot, as in Phase 0).
-    - The stricter matching (full text, ±50 Hz, DT, ≥ 50 km, no a-priori) costs ~3.5 points on run 4: relaxing
-      all four gives 54.6 % instead of 51.1 %. DT is the largest single part (2.6 points).
+      **cross-confirmed 69.1 %** (Phase 0, slot + sender only: 70 %); **confirmed 91.9 %** (Phase 0: 92.0 %);
+      **0 `unconf` cross-confirmed**. Per run: 81.9 / 72.7 / 77.2 / 53.7 % cross-confirmed, 96.1 / 92.1 /
+      94.1 / 87.6 % confirmed (run 4's 10 m pair is the weak spot, as in Phase 0).
+    - DT is compared with the pair's median **over a 6-minute window** (2b-strict found Kiwis drifting up to
+      2 s in a run). With one median per pair over the whole run it was 67.9 % / 91.6 %; on run 4, relaxing
+      every matching rule gave only 54.6 % against the windowed 53.7 %.
     - `--near-km 0 --xconf off` still reproduces every stored `verified_jt9.tsv` of runs 1–4 byte for byte.
     - Not implemented: "one confirmer per station" (an OpenWebRX instance's stream and its own PSK Reporter
       uploads). We can't link them, because the upload callsign isn't public; it only matters for counting
       confirmers, not for the tier. "Addressed to the instance's own callsign" is moot: OpenWebRX runs jt9
       without a MyCall.
-- [ ] **2b-strict. Measure the tolerances for `xconf-strict`** on runs 1+2, 3 and 4, from jt9 pairs of the same
+- [x] **2b-strict. Measure the tolerances for `xconf-strict`** on runs 1+2, 3 and 4, from jt9 pairs of the same
   message in the same slot on two receivers ≥ 50 km apart.
   - Measure the spread of Δf (after both receivers' frequency offsets) and ΔDT (after each receiver's median
     DT offset; estimate that the same way as `freq_offset`).
@@ -338,6 +339,40 @@ while the run is live.**
     add the `unconfirmable` bucket (`CLAUDE.md` tiers 4 and 6).
   - *Done when* the tolerances are written down and the tier runs on runs 1–4. jt9 has few exclusives, so check
     with JTDX/ft8-nn outputs if available (ft8-nn `data/val/`, probably only on the mini).
+  - **Done 2026-11-17.** Pairs: jt9 decodes of the same message in the same slot, on two receivers ≥ 50 km apart,
+    within ±50 Hz (runs 1+2: 12 pairs, 23,978 matches; run 3: 8, 10,836; run 4: 11, 10,346):
+
+    | | runs 1+2 | run 3 | run 4 |
+    |---|---|---|---|
+    | \|Δf\| after both spot-based offsets, p90 / p99 | 17 / 18 Hz | 30 / 34 Hz | 9 / 12 Hz |
+    | \|Δf\| after the pair's median, p99 / p99.9 / max | 2 / 3 / 6 Hz | 2 / 3 / 4 Hz | 4 / 4 / 5 Hz |
+    | \|ΔDT\| after the pair's median, p90 / p99 / max | 0.1 / 0.2 / 0.2 s | 0.1 / 0.6 / 1.6 s | 0.4 / 0.9 / 1.4 s |
+    | \|ΔDT\| after 2-min block medians, p99 / p99.9 / max | 0.1 / 0.2 / 0.2 s | 0.2 / 0.3 / 1.6 s | 0.2 / 0.4 / 0.5 s |
+    | \|ΔDT\| after a linear fit, p99 / max | 0.10 / 0.14 s | 0.15 / 1.63 s | 0.33 / 0.48 s |
+
+    - **Frequency**: spot-based offsets are only good to ~10–30 Hz (fine for ±50 Hz, useless for strict); a
+      per-pair offset brings 99 % within 2–4 Hz. **`STRICT_F_TOL` = 4 Hz** around the (decoder, confirmer)
+      pair's median.
+    - **DT drifts, and in steps**: 2-min blocks beat a linear fit. Two Kiwis moved ~2 s in a run (run 4
+      n9azz, ~0.2 s per 2 min in steps; run 3 hirokinet, 2.2 s in 10 min). That's lost audio packets:
+      `kiwi.py` counted samples and never noticed a dropped packet (a healthy Kiwi's SND sequence number rises
+      by exactly 1 per 512-sample packet: dg0jbd, 4,206 packets in 179 s, no gaps). **`STRICT_DT_TOL` =
+      0.2 s** around the pair's median over a 6-min window (blocks b−1..b+1; whole run if < 5 matches).
+    - **`kiwi.py` now zero-fills dropped packets** from the sequence number and logs each fill in
+      `kiwi_info.json` `gaps`; tested offline with packets dropped at known points (14/14 slots aligned).
+      `verify.py` skips strict matches in slots with zero-filled gaps on either side.
+    - **Implemented**: `verify.py --others TAG[,TAG]` marks a decode *exclusive* when none of those decoders
+      on the same receiver has the same message in the slot; an exclusive decode is `xconf-strict` or
+      `unconfirmable` (its normal tier in `base_tier`). The loose `xconf` DT check now uses the same 6-min
+      window, so strict ⊂ loose.
+    - **Check with two real decoders** (ft8_lib `9fec6ca`, built in the scratchpad; ft8-nn and JTDX outputs
+      aren't on the M1):
+      - jt9 scored, `--others ft8lib`: 48,341 jt9 exclusives; in slots with a partner listening, **63 %
+        xconf-strict** (75.7 / 62.8 / 68.4 / 43.4 % per run). **All 75 exclusive `unconf` decodes stayed
+        `unconfirmable`.** Strict drops 46 of ~5,800 loose-`xconf` exclusives (0.8 %).
+      - ft8_lib scored, `--others jt9`: 164 exclusives, 69 `xconf-strict`, 95 `unconfirmable`, all of them
+        `slot` or `active` underneath; none `unconf`.
+    - To do in 2e: repeat with ft8-nn and JTDX outputs (on the mini), the decoders with the most exclusives.
 - [ ] **2c. `--set sets/<name>.txt`**: score only the listed blocks; lead-in slots are decoded but not scored.
 - [ ] **2d. Unit tests** for the tier logic on small hand-made inputs: same text, hashed calls, two messages
   from one sender in a slot, a-priori markers, the 50 km boundary, the `xconf-strict` tolerance edges, an
