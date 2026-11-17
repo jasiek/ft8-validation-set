@@ -150,6 +150,9 @@ tab format. Then run `python3 tools/verify.py --recordings runN/recordings --spo
 Runs 1 and 2 were recorded at the same time: add `--xconf-from run2` when scoring run 1 (and `--xconf-from .`
 for run 2), so their receivers confirm each other.
 
+**Test the tier logic**: `python3 -m unittest discover tests` (`tests/test_verify.py`, hand-made runs, < 1 s).
+Run it after any change to `verify.py`.
+
 **Re-derive the outputs.** Each of these is exact on the machine that made the run (the mini, for runs 1–4);
 all were checked against runs 3 and 4 on 2026-11-14. On the M1 (2026-11-17), restore, tiers and manifest match
 except those two jt9 files (see Environment).
@@ -276,8 +279,8 @@ dropped. Dates refer to when they were measured.
      matches in slots listed in either receiver's `kiwi_info.json` `gaps`.)
    - **`verify.py --others TAG[,TAG]`** implements it (2026-11-17): exclusive = none of those decoders found the
      message on this receiver; tier `xconf-strict` or `unconfirmable`, the normal tier kept in `base_tier`.
-     On runs 1–4, jt9 against ft8_lib: 63 % of jt9's exclusives in shared slots were `xconf-strict`, and none
-     of the 75 exclusive `unconf` ones.
+     On runs 1–4, jt9 against ft8_lib: 60.2 % of jt9's exclusives in shared slots were `xconf-strict`, and
+     none of the 75 exclusive `unconf` ones.
    - **An exclusive decode no SDR confirms is `unconfirmable`**, not proven false. Report it separately, and
      estimate its false-decode rate from the noise-only set (`ft8-nn` `data/bench/noise`) and from the
      `unconf` rate compared with jt9.

@@ -16,7 +16,7 @@ Status at hand-off: **2026-11-17**. Phase 0 and **Phase 1 are done**: OpenWebRX 
 real-time confirmers (2 Hz / 0.1 s agreement with a Kiwi; 88 % of a Kiwi's non-CQ decodes confirmed by ≥ 1 of
 14 instances in the 1g test), and `val.py record` runs them next to the Kiwis. Found on the way: Kiwi DT drifts
 with the Kiwi's audio clock (fixed in `kiwi.py`; 2b-strict must allow for it in runs 1–4). Python is 3.14.2t.
-2a, 2b and 2b-strict are done (50 km rule, `xconf`, `xconf-strict` in `verify.py`; `kiwi.py` zero-fills dropped packets). 2c is done (`--set`). Next: 2d (unit tests). Phase 1 is committed (`ac5d3c4`).
+2a, 2b and 2b-strict are done (50 km rule, `xconf`, `xconf-strict` in `verify.py`; `kiwi.py` zero-fills dropped packets). 2c and 2d are done (`--set`, `tests/test_verify.py`). Next: 2e. Phase 1 is committed (`ac5d3c4`).
 
 ## Decisions (user)
 
@@ -367,9 +367,10 @@ while the run is live.**
       window, so strict ⊂ loose.
     - **Check with two real decoders** (ft8_lib `9fec6ca`, built in the scratchpad; ft8-nn and JTDX outputs
       aren't on the M1):
-      - jt9 scored, `--others ft8lib`: 48,341 jt9 exclusives; in slots with a partner listening, **63 %
-        xconf-strict** (75.7 / 62.8 / 68.4 / 43.4 % per run). **All 75 exclusive `unconf` decodes stayed
-        `unconfirmable`.** Strict drops 46 of ~5,800 loose-`xconf` exclusives (0.8 %).
+      - jt9 scored, `--others ft8lib`: 48,341 jt9 exclusives; in slots with a partner listening, **25,366 of
+        42,131 (60.2 %) xconf-strict** (75.7 / 62.8 / 68.7 / 43.5 % per run). **All 75 exclusive `unconf`
+        decodes stayed `unconfirmable`.** Strict drops 41 of ~5,800 loose-`xconf` exclusives (0.7 %).
+        (Numbers after 2d's float fix; before it, 60.1 %.)
       - ft8_lib scored, `--others jt9`: 164 exclusives, 69 `xconf-strict`, 95 `unconfirmable`, all of them
         `slot` or `active` underneath; none `unconf`.
     - To do in 2e: repeat with ft8-nn and JTDX outputs (on the mini), the decoders with the most exclusives.
@@ -384,9 +385,22 @@ while the run is live.**
       never recorded (a block past the end of the run).
     - Check: a 4-block set on run 4 (one block at the run's first slot, plus a run 3 line that's ignored)
       gives 921 rows, **identical to the full run's rows for those slots**.
-- [ ] **2d. Unit tests** for the tier logic on small hand-made inputs: same text, hashed calls, two messages
+- [x] **2d. Unit tests** for the tier logic on small hand-made inputs: same text, hashed calls, two messages
   from one sender in a slot, a-priori markers, the 50 km boundary, the `xconf-strict` tolerance edges, an
   OpenWebRX instance counted once across its stream and its PSK Reporter uploads.
+  - **Done 2026-11-17.** `tests/test_verify.py` (stdlib `unittest`; `python3 -m unittest discover tests`,
+    0.07 s): 25 tests on hand-made runs (receivers, decodes, spots, OpenWebRX streams in a temp folder). Locator
+    centres, distances, senders, a-priori markers (`a1`, `?`, `? a1`), hashed calls, two messages from one
+    sender, the 50 km boundary (49.9 / 50.1 km), no-locator reporters, `--near-km 0`, ±50 Hz and DT 0.5 s
+    edges, a-priori and `K1ABC` confirmers, OpenWebRX never confirming CQ, `--xconf-from`, strict 4 Hz /
+    0.2 s edges, `slot` not rescuing an exclusive, zero-filled gap slots, the 6-min window following drift,
+    `--set` lead-in and bad lines.
+    - **Bug found**: DT differences on a tolerance edge were decided by float rounding (0.8 − 0.5 =
+      0.30000000000000004 > 0.1 + 0.2). The `xconf` and `xconf-strict` comparisons now allow 1e-6; the legacy
+      `slot` comparison is unchanged, so runs 1–4 still reproduce. Effect on runs 1–4: +2 `xconf`, +27
+      `xconf-strict` (2b-strict numbers updated).
+    - Skipped, with the reason in the test: "an OpenWebRX instance counted once across its stream and its
+      PSK Reporter uploads" (not implemented, 2b).
 - [ ] **2e. Decode every recorded SDR with all four decoders**, ft8-nn included. Other receivers' ft8-nn
   decodes are what can confirm ft8-nn's weak exclusive decodes.
   - Also run each decoder on an **all-zero slot**. If it produces any decode, that decode could repeat across

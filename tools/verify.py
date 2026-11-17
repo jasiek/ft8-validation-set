@@ -107,7 +107,9 @@ def load_spots(path, bands):
     """index[(band, call)] -> sorted list of (t_tx, f_hz, reporter, reporter locator)"""
     idx = defaultdict(list)
     reporters = defaultdict(set)
-    for line in open(path):
+    with open(path) as fh:
+        lines = fh.readlines()
+    for line in lines:
         try:
             d = json.loads(line)
         except ValueError:
@@ -133,6 +135,7 @@ XCONF_DT_TOL = 0.5  # s around the pair's median DT difference ("DT is similar";
 STRICT_F_TOL = 4    # Hz around the (decoder, confirmer) pair's median frequency difference (p99 of jt9 pairs)
 STRICT_DT_TOL = 0.2  # s around that pair's median DT difference in a 6-min window (p99 of jt9 pairs, 2-min blocks)
 BLOCK_S = 120       # the set's block: 8 slots
+EPS = 1e-6          # DT comes in 0.1 s steps: 0.8 - 0.5 is 0.30000000000000004, which must still be "0.3"
 BLOCK_SLOTS, LEAD_IN = 8, 2  # scored slots per block; slots before it that are decoded but not scored
 
 
@@ -151,6 +154,11 @@ def locator_latlon(loc):
         lon += (int(a) if a.isdigit() else ord(a) - 65) * w
         lat += (int(b) if b.isdigit() else ord(b) - 65) * h
     return lat + h / 2, lon + w / 2
+
+
+def _jload(path):
+    with open(path) as f:
+        return json.load(f)
 
 
 def km(a, b):
@@ -209,7 +217,9 @@ def parse_full(path):
     """Like parse_decodes, plus DT and the a-priori flag: [(slot, f0, dt, text, ap)]. ft8nn lines: ap unknown
     (False); only jt9 decodes.txt and OpenWebRX streams are used as confirmers."""
     out = []
-    for line in open(path):
+    with open(path) as fh:
+        lines = fh.readlines()
+    for line in lines:
         line = line.rstrip("\n")
         if not line.strip():
             continue
@@ -257,7 +267,7 @@ def load_pool(run_dirs, idx_by_run, log=print):
             mp, dp = os.path.join(rec, st, "meta.json"), os.path.join(rec, st, "decodes.txt")
             if not (os.path.exists(mp) and os.path.exists(dp)):
                 continue
-            m = json.load(open(mp))
+            m = _jload(mp)
             ll = (m["lat"], m["lon"]) if m.get("lat") is not None else None
             decs = parse_full(dp)
             dial = m["freq_khz"] * 1000
@@ -265,7 +275,7 @@ def load_pool(run_dirs, idx_by_run, log=print):
             site = os.path.relpath(os.path.join(rec, st), ROOT)
             sites[site] = (m["band"], ll)
             ki = os.path.join(rec, st, "kiwi_info.json")
-            for arrival, fill in (json.load(open(ki)).get("gaps") or []) if os.path.exists(ki) else []:
+            for arrival, fill in (_jload(ki).get("gaps") or []) if os.path.exists(ki) else []:
                 for t in range(int((arrival - fill / 12000.0 - 1) // 15) * 15, int(arrival) + 1, 15):
                     gap_slots[site].add(datetime.fromtimestamp(t, timezone.utc).strftime("%y%m%d_%H%M%S"))
             for sl, f0, dt, t, ap in decs:
@@ -277,10 +287,11 @@ def load_pool(run_dirs, idx_by_run, log=print):
             mp, dp = os.path.join(conf, st, "meta.json"), os.path.join(conf, st, "owrx_decodes.jsonl")
             if not (os.path.exists(mp) and os.path.exists(dp)):
                 continue
-            m = json.load(open(mp))
+            m = _jload(mp)
             g = m.get("lat_lon") or {}
             ll = (g["lat"], g["lon"]) if g.get("lat") is not None else None
-            recs = [json.loads(l) for l in open(dp)]
+            with open(dp) as fh:
+                recs = [json.loads(l) for l in fh]
             recs = [r for r in recs if r.get("slot") and r.get("freq") and r.get("msg")]
             dial = m["dial_hz"]
             off = freq_offset(idx, m["band"], [(r["slot"], r["freq"] - dial, norm_text(r["msg"])) for r in recs], dial)
@@ -305,7 +316,7 @@ def strict_counts(pool, band, me, rx, decs, dial, excl, gap_slots):
             continue
         mt = match_text(text)
         for site, ll, f_abs, cdt, ct in pool.get(band, {}).get(slot, ()):
-            if site == me or abs(f_abs - (dial + f0)) > FREQ_TOL or not same_message(mt, ct):
+            if site == me or abs(f_abs - (dial + f0)) > FREQ_TOL + EPS or not same_message(mt, ct):
                 continue
             if not rx or not ll or km(rx, ll) < XCONF_KM:
                 continue
@@ -327,7 +338,7 @@ def strict_counts(pool, band, me, rx, decs, dial, excl, gap_slots):
         slot = decs[i][0]
         if not excl[i] or slot in gap_slots.get(me, ()) or slot in gap_slots.get(site, ()):
             continue
-        if abs(df - fmed[site]) <= STRICT_F_TOL and abs(ddt - dt_ref(site, b)) <= STRICT_DT_TOL:
+        if abs(df - fmed[site]) <= STRICT_F_TOL + EPS and abs(ddt - dt_ref(site, b)) <= STRICT_DT_TOL + EPS:
             out[i].add(site)
     return [len(x) for x in out]
 
@@ -350,7 +361,7 @@ def xconf_candidates(pool, band, me, rx, decs, dial):
         if "K1ABC" not in text:
             mt = match_text(text)
             for site, ll, f_abs, cdt, ct in pool.get(band, {}).get(slot, ()):
-                if site == me or abs(f_abs - (dial + f0)) > FREQ_TOL or not same_message(mt, ct):
+                if site == me or abs(f_abs - (dial + f0)) > FREQ_TOL + EPS or not same_message(mt, ct):
                     continue
                 if not rx or not ll or km(rx, ll) < XCONF_KM:
                     continue  # unknown or too close: could be the same antenna, or the same audio
@@ -374,7 +385,7 @@ def xconf_counts(cands):
     for hits in cands:
         for site, d, b in hits:
             by[site][b].append(d)
-    return [len({site for site, d, b in hits if abs(d - window_median(by[site], b)) <= XCONF_DT_TOL})
+    return [len({site for site, d, b in hits if abs(d - window_median(by[site], b)) <= XCONF_DT_TOL + EPS})
             for hits in cands]
 
 
@@ -437,7 +448,7 @@ def main():
         set_name = os.path.splitext(os.path.basename(a.set))[0]
         print(f"set {set_name}: {sum(len(v) for v in scored.values()) // BLOCK_SLOTS} blocks in run {run_name} "
               f"({len(stations)} receivers; {sum(len(v) for v in blocks.values()) // BLOCK_SLOTS} in the whole set)")
-    metas = {s: json.load(open(os.path.join(a.recordings, s, "meta.json"))) for s in stations}
+    metas = {s: _jload(os.path.join(a.recordings, s, "meta.json")) for s in stations}
     idx, reporters = load_spots(a.spots, {m["band"] for m in metas.values()})
     print(f"spots indexed: {sum(map(len, idx.values()))} for {len(idx)} (band, call) pairs; "
           f"reporters per band: " + ", ".join(f"{b}={len(r)}" for b, r in sorted(reporters.items())))
@@ -447,13 +458,13 @@ def main():
         runs = [own] + [os.path.abspath(r) for r in a.xconf_from if os.path.abspath(r) != own]
         idx_by_run = {own: idx}
         for r in runs[1:]:
-            rm = [json.load(open(os.path.join(r, "recordings", d, "meta.json")))
+            rm = [_jload(os.path.join(r, "recordings", d, "meta.json"))
                   for d in os.listdir(os.path.join(r, "recordings")) if os.path.exists(os.path.join(r, "recordings", d, "meta.json"))]
-            cm = [json.load(open(os.path.join(r, "confirmers", d, "meta.json")))
+            cm = [_jload(os.path.join(r, "confirmers", d, "meta.json"))
                   for d in (os.listdir(os.path.join(r, "confirmers")) if os.path.isdir(os.path.join(r, "confirmers")) else [])
                   if os.path.exists(os.path.join(r, "confirmers", d, "meta.json"))]
             idx_by_run[r] = load_spots(os.path.join(r, "pskr_spots.jsonl"), {m["band"] for m in rm + cm})[0]
-        cm = [json.load(open(os.path.join(own, "confirmers", d, "meta.json")))
+        cm = [_jload(os.path.join(own, "confirmers", d, "meta.json"))
               for d in (os.listdir(os.path.join(own, "confirmers")) if os.path.isdir(os.path.join(own, "confirmers")) else [])
               if os.path.exists(os.path.join(own, "confirmers", d, "meta.json"))]
         if {m["band"] for m in cm} - {m["band"] for m in metas.values()}:
