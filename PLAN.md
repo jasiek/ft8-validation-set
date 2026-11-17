@@ -465,7 +465,7 @@ while the run is live.**
 
 ## Phase 3: recording tooling
 
-- [ ] **3a. Pick receivers in groups per band** in `val.py`: N = 3–4 audio receivers per band (Kiwis, plus
+- [x] **3a. Pick receivers in groups per band** in `val.py`: N = 3–4 audio receivers per band (Kiwis, plus
   OpenWebRX if 1d allows), each ≥ 50 km apart, within about 1,500 km, with a known location (≥ 2 decimals,
   checked against `grid=`/`rl`, ignoring `RF82CI`). An OpenWebRX instance and a Kiwi within 50 km count as one
   site.
@@ -474,17 +474,38 @@ while the run is live.**
     `kiwi_info.json`.
   - r04 found only 1–3 Kiwi candidates per band in Asia/Oceania. Check the OpenWebRX counts from 1a there
     before planning runs for those regions.
-- [ ] **3b. A receiverbook snapshot tool** (the flatten recipe is in `CLAUDE.md`), keeping KiwiSDR and OpenWebRX
+  - **Done 2026-11-17.** The planner that made r01–r04 was on branch `backup/new-set-attempt-1` (`7328ce8`),
+    not lost: ported into `val.py` without UberSDR as `snapshot` + `plan` (Kiwi-only groups; `best_group`
+    keeps every pair 50–1,500 km apart; `location_ok` needs ≥ 2 decimals and the Kiwi inside its own `grid=`
+    square + 10 km; `RF82CI` rejected; one probe slot per Kiwi on a band suited to local time; `REGION`,
+    `RELAX_REGION`). `plan` then adds the live OpenWebRX confirmers on the chosen bands (as `probe-owrx`).
+    - Exclusions: `tools/excluded_sites.py` (restored) rebuilds `excluded_sites.json` byte-identical to the
+      backup's: 63 sites (training 11 incl. run 1's, runs 2–4 9/12/15, ft8-nn val5 16). `val.py` adds every
+      `runs/rNN/selection.json` at run time, so new runs don't reuse each other's sites either.
+    - `tests/test_val.py`: location check (decimals, `RF82CI`, square edges), grouping distances, exclusion
+      matching, continents (36 tests in all).
+    - Dry run r05 planned 2 × 3 Kiwis (40 m: OE3AKB, DX.CZ, Ixworth; 20 m: IW2KPL, Eckrot, DL0073SWL) from
+      89 fresh Kiwis that passed status and location checks (of 238 European sites; 40 probed), and 33
+      confirmers, in 3 min (3d).
+- [x] **3b. A receiverbook snapshot tool** (the flatten recipe is in `CLAUDE.md`), keeping KiwiSDR and OpenWebRX
   entries. Save the snapshot with the run.
   - 2026-11-16: `tools/receiverbook.py OUT.json [--types KiwiSDR,OpenWebRX]` exists (used for 1a). Still to do:
     call it from `val.py` and save the snapshot in the run folder.
-- [ ] **3c. Where the new set lives**: recorded into `runs/rNN/`, with their own manifests, next to runs 1–4
+  - **Done 2026-11-17**: `val.py snapshot` writes `<run>/receivers.json` (KiwiSDR + OpenWebRX) through it;
+    `plan` and the confirmer scan read that file, and it's in the run's manifest.
+- [x] **3c. Where the new set lives**: recorded into `runs/rNN/`, with their own manifests, next to runs 1–4
   until 6c. **Ask before `git add`/pushing any `runs/rNN` data**: storage may move off Git LFS (user,
   2026-11-15).
   - `val.py probe-fresh` only excludes `run<digits>/` folders, so teach it the `runs/rNN/` pattern too.
+    **Done 2026-11-17**: `probe-fresh` and `plan` share `excluded_sites()` (both patterns + `excluded_sites.json`).
   - The manifest recipe in `CLAUDE.md` only lists `recordings/`; new runs also need `confirmers/` (and
     `kiwi_info.json` is already under `recordings/`). `datarepo.py pack` already xz-compresses the confirmers'
     `.jsonl` files and `unpack` restores them (checked 2026-11-17).
+  - **Done 2026-11-17**: `tools/scheduled_run2.sh` (restored and ported) writes the new-run manifest (`recordings/`,
+    `confirmers/`, `pskr_spots.jsonl`, `selection.json`, `session.json`, `receivers.json`); the recipe is in
+    `CLAUDE.md` ("Record a run of the new set"). Storage (Git LFS or elsewhere) is still the user's call:
+    nothing under `runs/` is added to Git.
+  - The never-started scheduler logs `runs/r05–r07.log` were renamed `*.never-started.log`.
 - [ ] **3e. OpenWebRX decode streams as spot-only confirmers**: during each run, open one decode session on every
   suitable OpenWebRX instance (FT8 on the run's bands, real time per 1c, the free-client rule) that isn't one
   of the run's audio receivers. Audio sessions keep priority. Save each instance's decodes with its callsign,
@@ -495,6 +516,20 @@ while the run is live.**
     20 m at 13 UTC. Left: excluding audio receivers' own instances if wanted, and 3d.
 - [ ] **3d. A dry run**: one 30-minute run with 2 bands × 3 receivers. *Done when* it passes the acceptance
   rules in `CLAUDE.md` (jt9 `unconf` ≤ ~0.1 %, `slot` ≥ ~70 %, confirmed ≥ ~85 % on 3+ receiver bands).
+  - **r05, 2026-11-17 16:08–16:38 UTC, Europe, 40 m + 20 m × 3 Kiwis** (`scheduled_run2.sh r05 now`, 3.14t):
+    every Kiwi 120/120 slots; 33 OpenWebRX confirmers (29 stayed on band; 5 stopped when their SDR was moved,
+    as designed); 446,553 spots. Whole run: `slot` **59.2 %**, confirmed 96.2 %, `unconf` 0.13 % → **fails**.
+    - Cause: **PSK Reporter's MQTT feed ran 17–23 min late** for the whole session (p10 17 min; runs 1–4: median
+      43–62 s), so the fixed 12-min tail stopped before the last 10 min of slots had any spots. By slot time:
+      0–10 min `slot` 77.2 %, 10–20 min 76.8 %, 20–30 min 22.4 %. **First 20 min: `slot` 77.0 %, confirmed
+      98.1 %, `unconf` 0.06 %** (passes). Those spots are gone (the feed is live only).
+    - Fix: `pskr.capture` measures the feed's delay (running median of `rx_t − t_tx − 15`) and keeps going to
+      last slot + 12 min + that delay (cap 1 h); `session.json` records `pskr_feed_delay_s` and
+      `pskr_capture_end_utc`. Tests in `tests/test_pskr.py`.
+    - Also fixed: an OpenWebRX handshake refused with 3xx/4xx (`sdr.pajadam.me`: 302) was retried every 2 min
+      for the whole run; it's now final. 5xx still retries (`bn-rx`: 502).
+    - r05 is kept as recorded (untracked). Its last 10 min lack spots: decide in Phase 5 whether its blocks
+      count (they're still cross-confirmed: 92.4 %).
 
 ## Phase 4: recording campaign (5–6 runs)
 

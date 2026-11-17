@@ -102,6 +102,9 @@ Stored vs. derived:
 | `scheduled_run.sh` | One full run started at a set UTC time (made run 4; macOS only, uses BSD `date -j -f`) |
 | `openwebrx.py` | `probe` and `scan` (session-free), and `decodes`: an OpenWebRX instance's real-time FT8 decodes, never changing its profile, reconnecting after drops |
 | `receiverbook.py` | Snapshot of receiverbook.de, flattened to one entry per receiver (`--types KiwiSDR,OpenWebRX`) |
+| `scheduled_run2.sh` | **One run of the new set** at a set UTC time or `now`: `val.py snapshot`, `plan`, `record`, `decode`, `verify.py`, manifest (macOS only) |
+| `excluded_sites.py` | Rebuilds `excluded_sites.json`: training set, runs 1–4 and ft8-nn's val5 (decision 7). `val.py` also excludes every `runs/rNN/` |
+| `sets.py` | Builds `sets/{small,third,full}.txt` from the new runs (`PLAN.md` 5a; restored from the first attempt, not yet run) |
 
 ### The ft8-nn copies
 
@@ -190,6 +193,24 @@ What the steps choose:
   - USB 200–3000 Hz, AGC on, no compression.
   - Keeps a slot only if it starts within 0.2 s and is ≥ 90 % complete.
   - Spots are captured until 12 min after the last slot.
+
+**Record a run of the new set** (about an hour, machine kept awake; `PLAN.md` Phases 3–4):
+
+```sh
+BANDS=20m,40m REGION=EU N_BANDS=2 PER_BAND_RX=4 nohup caffeinate -dims tools/scheduled_run2.sh r06 "YYYY-MM-DD HH:MM:SS" \
+    > runs/r06.log 2>&1 &
+```
+
+- `snapshot` saves `receivers.json` (receiverbook, KiwiSDR + OpenWebRX). `plan` takes fresh Kiwi sites
+  (`excluded_sites.json` + earlier `runs/rNN/`), one per 0.1° cell, checks `/status` (≥ 2 free channels) and the
+  location against the Kiwi's own `grid=`, probes one slot on bands that suit local time, and picks N_BANDS
+  groups of 3–PER_BAND_RX Kiwis 50–1,500 km apart. Then it adds every OpenWebRX instance live on those bands
+  as a confirmer (session-free scan).
+- `record` opens the confirmers 30 s before the first slot and keeps them 70 s past the last; Kiwis connect
+  10 s before it. `verify.py` scores with the new rules (the confirmers are found in `confirmers/`).
+- **Manifest of a new run**: as runs 1–4, plus `confirmers/` and `receivers.json`:
+  `find recordings confirmers -type f ! -name 'decodes_*' ! -name 'verified_*' ! -name 'markers_*' ! -name '.DS_Store' ! -name '*.flac'`
+  plus `pskr_spots.jsonl selection.json session.json receivers.json`, sorted, `shasum -a 256`.
 
 **Publish a run:**
 

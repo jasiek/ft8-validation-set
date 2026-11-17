@@ -24,8 +24,10 @@ Protocol and etiquette: CLAUDE.md, "OpenWebRX (real-time confirmers)".
 """
 import json
 import os
+import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
@@ -239,7 +241,13 @@ def _session(url, band, outdir, end, log, ev, first, on_session=None):
     if not pre["band_profiles"]:
         raise Refused(f"no profile covers {band}")
 
-    s = Session(url)
+    try:
+        s = Session(url)
+    except ConnectionError as e:
+        m = re.search(r"HTTP/1\.[01] (\d{3})", str(e))
+        if m and int(m.group(1)) < 500:  # redirect, auth, not found: it won't change in this run
+            raise Refused(f"WebSocket handshake refused: HTTP {m.group(1)}") from e
+        raise
     try:
         if on_session:
             on_session(s)
@@ -353,6 +361,18 @@ def decodes(url, band, outdir, seconds, log=print, on_session=None):
                 ev("stop", reason=str(e))
                 log(f"{url}: {e}; stopping")
                 break
+            except urllib.error.HTTPError as e:
+                if e.code < 500:  # status/metrics page refused: final, as a refused handshake
+                    if started == 0:
+                        raise Refused(f"HTTP {e.code} from the status pages") from e
+                    ev("stop", reason=f"HTTP {e.code}")
+                    log(f"{url}: HTTP {e.code}; stopping")
+                    break
+                if time.time() - t0 > 60:
+                    backoff = RETRY_MIN
+                ev("disconnect", error=repr(e)[:200], retry_in=backoff)
+                log(f"{url}: {e!r}; reconnecting in {backoff} s")
+                wait, backoff = backoff, min(backoff * 2, RETRY_MAX)
             except (OSError, ConnectionError, ValueError) as e:  # socket.timeout and ssl errors are OSErrors
                 if time.time() - t0 > 60:
                     backoff = RETRY_MIN  # the session was up for a while: start the backoff again

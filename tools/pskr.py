@@ -84,11 +84,27 @@ class MQTT:
                 yield topic, data[pos:]
 
 
-def capture(out_path, seconds, topics=("pskr/filter/v2/+/FT8/#",), log=print):
+REPORT_S = 60  # s between progress lines (and updates of the feed delay)
+
+
+def capture(out_path, seconds, topics=("pskr/filter/v2/+/FT8/#",), log=print, last_slot_end=None, tail=None,
+            max_wait=3600, stats=None):
+    """Append spots to out_path for `seconds`. With last_slot_end and tail (epoch s, s): keep going until
+    last_slot_end + tail + the feed's current delay (running median of rx_t - t_tx - 15 s over the last 2,000
+    spots), at most last_slot_end + max_wait. On 2026-11-17 the feed ran 17-23 min behind for hours, and a
+    fixed 12-min tail lost every spot of the last 10 min of a run (PLAN.md 3d). stats (dict) gets the delay."""
+    from collections import deque
     until = time.time() + seconds
+    lat, med = deque(maxlen=2000), 0.0
     n, backoff = 0, 5
+
+    def stop_at():
+        if last_slot_end is None:
+            return until
+        return max(until, min(last_slot_end + (tail or 0) + med, last_slot_end + max_wait))
+
     with open(out_path, "a") as fh:
-        while time.time() < until:
+        while time.time() < stop_at():
             try:
                 m = MQTT()
                 m.subscribe(list(topics))
@@ -103,17 +119,24 @@ def capture(out_path, seconds, topics=("pskr/filter/v2/+/FT8/#",), log=print):
                     d["rx_t"] = round(time.time(), 2)
                     fh.write(json.dumps(d, separators=(",", ":")) + "\n")
                     n += 1
-                    if time.time() - last_report > 60:
+                    if d.get("t_tx"):
+                        lat.append(d["rx_t"] - d["t_tx"] - 15)
+                    if time.time() - last_report > REPORT_S:
                         fh.flush()
-                        log(f"[pskr] {n} spots so far")
+                        if lat:
+                            med = sorted(lat)[len(lat) // 2]
+                        log(f"[pskr] {n} spots so far; feed delay {med / 60:.1f} min; stopping at "
+                            f"{time.strftime('%H:%M:%S', time.gmtime(stop_at()))}Z")
                         last_report = time.time()
-                    if time.time() >= until:
+                    if time.time() >= stop_at():
                         break
             except Exception as e:
                 log(f"[pskr] {e!r}; reconnecting in {backoff}s")
                 time.sleep(backoff)
                 backoff = min(backoff * 2, 60)
-    log(f"[pskr] done: {n} spots -> {out_path}")
+    if stats is not None:
+        stats.update(feed_delay_s=round(med, 1), capture_end_utc=round(time.time(), 1), spots=n)
+    log(f"[pskr] done: {n} spots -> {out_path} (feed delay {med / 60:.1f} min)")
     return n
 
 

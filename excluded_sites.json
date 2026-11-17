@@ -1,0 +1,637 @@
+{
+ "note": "Receiver sites excluded from the new validation set (training set + validation runs 1-5). Match by url or by lat/lon rounded to 0.1 deg. Built by tools/excluded_sites.py.",
+ "sites": [
+  {
+   "url": "http://22343.proxy.kiwisdr.com:8073/",
+   "lat": 44.53,
+   "lon": -89.79,
+   "station": "0-30 MHz SDR | Rudolph, Wisconsin",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://22552.proxy.kiwisdr.com:8073/",
+   "lat": 41.45,
+   "lon": -80.4,
+   "station": "KE3JP | Greenville Pa.",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://76.23.193.13:8073/",
+   "lat": 44.41,
+   "lon": -73.18,
+   "station": "0-30 MHz SDR @ W1XIV, Shelburne, VT USA",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://aardvarq.ddns.net:8073/",
+   "lat": 37.23,
+   "lon": -121.84,
+   "station": "0-30 MHz SDR - AE6RQ | San Jose, CA USA",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://dl1bajkiwisdr.ddns.net:8074/",
+   "lat": 53.6307,
+   "lon": 8.0263,
+   "station": "0-30 MHz SDR, DL1BAJ | Hooksiel, Germany",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://ei2hh.proxy.kiwisdr.com:8073/",
+   "lat": 38.31,
+   "lon": -0.9,
+   "station": "EA5JGN | Hondon Valley SDR | Spain",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://grupodiexistamx-sdr.proxy.kiwisdr.com:8073/",
+   "lat": 20.3888,
+   "lon": -99.9964,
+   "station": "0-30 MHz San Juan del Rio | Grupo Diexista Mexico SDR",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://hjf2014.ddns.net:8073/",
+   "lat": 40.2119,
+   "lon": -8.4266,
+   "station": "0-30 MHz SDR | Coimbra, Portugal",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://julussdalen1.proxy.kiwisdr.com:8073/",
+   "lat": 61.0376,
+   "lon": 11.6892,
+   "station": "0-30 MHz KiwiSDR,Julussdalen#1, Elverum - Norway",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://kb1vwc.ddns.net:8073/",
+   "lat": 41.57,
+   "lon": -70.55,
+   "station": "0-62 MHz SDR, KB1VWC, East Falmouth USA",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://kiwisdr.birdsnest.name:8073/",
+   "lat": 52.43,
+   "lon": 7.34,
+   "station": "Birdy (SWL) | Emsb\u00fcren, Germany",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://kiwisdr.g0dub.uk:8073/",
+   "lat": 53.1762,
+   "lon": -2.8153,
+   "station": "0-30 MHz SDR, G0DUB, IO83oe | Chester, UK",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://listener2.proxy.kiwisdr.com:8073/",
+   "lat": 41.62,
+   "lon": -73.64,
+   "station": "0-30 MHz SDR #2 | West Mountain, Dutchess County, NY, USA",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://sdr.hfunderground.com:8076/",
+   "lat": 39.704,
+   "lon": -76.974,
+   "station": "W3HFU - Westminster, MD, USA - 500 ft Northeast Beverage to Europe",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://xorrox.de:8073/",
+   "lat": 52.5536,
+   "lon": 13.3757,
+   "station": "0-32 MHz SDR | Berlin, Germany",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://zl2j.proxy.kiwisdr.com:8073/",
+   "lat": -40.9455,
+   "lon": 175.5725,
+   "station": "######ZL2J 0-30 MHz SDR antenna 400m Doublet  \\\"NEW ANTENNA\\\"#####",
+   "sources": [
+    "ft8-nn:val5"
+   ]
+  },
+  {
+   "url": "http://123.255.47.67:8073/",
+   "lat": -41.1504,
+   "lon": 175.1435,
+   "station": "0-30 MHz SDR, ZL2VH Branch 63 New Zealand | Mount Climie, Upper Hutt NZ",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://149.154.30.42:8073/",
+   "lat": 41.2824,
+   "lon": -96.1797,
+   "station": "0-30 MHz SDR | Omaha, Nebraska",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://203.129.16.92:8073/",
+   "lat": -33.68,
+   "lon": 151.2312,
+   "station": "VK2MB: Manly-Warringah Radio Society KiwiSDR | Sydney, New South Wales, Australi",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://22178.proxy.kiwisdr.com:8073/",
+   "lat": 39.0497,
+   "lon": -79.3826,
+   "station": "K8MLM 0-30 MHz SDR | Timberline, Mountain, WV, USA FM19hb",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://22485.proxy.kiwisdr.com:8073/",
+   "lat": 37.02,
+   "lon": -120.06,
+   "station": "0-30 MHz SDR at N6LED | Madera, California, USA",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://82.65.236.171:8073/",
+   "lat": 48.8224,
+   "lon": 2.253,
+   "station": "0-30 MHz SDR || F5NKP || nr Paris,  France",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://k7abj.proxy.kiwisdr.com:8073/",
+   "lat": 47.85,
+   "lon": -119.87,
+   "station": "Lake Chelan LCARC McNiel ",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://kiwi-kuo.aprs.fi:8073/",
+   "lat": 63.075,
+   "lon": 27.275,
+   "station": "0-30 MHz KiwiSDR \u2022 Bonito Megaloop FX \u2022 aprs.fi, Kuopio, Finland, Europe",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://oh3aa.dy.fi:18073/",
+   "lat": 60.9506,
+   "lon": 24.4832,
+   "station": "OH3AA Hameenlinnan Radioamatoorit KiwiSDR 0-30 MHz | H\u00e4meenlinna, Finland",
+   "sources": [
+    "run2",
+    "ft8-nn:val2"
+   ]
+  },
+  {
+   "url": "http://22378.proxy.kiwisdr.com:8073/",
+   "lat": -34.621,
+   "lon": 117.5791,
+   "station": "VK6BL Vk6HL HF | Mt Barker, Western Australia",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://cb1jwd.dynu.net:8074/",
+   "lat": 53.3164,
+   "lon": 6.8961,
+   "station": "NL12894 KiwiSDR Delfzijl Netherlands with PA0FRI shielded activeloop",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://df6dbf.ddns.net:8073/",
+   "lat": 51.346,
+   "lon": 7.5088,
+   "station": "DF6DBF 0-30 MHz SDR | Hagen, Germany",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://dl8las.proxy.kiwisdr.com:8073/",
+   "lat": 54.206,
+   "lon": 10.3645,
+   "station": "DL8LAS Trent, 0-30 MHz SDR",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://kiwisdr.hirokinet.com:8074/",
+   "lat": 35.7725,
+   "lon": 139.8037,
+   "station": "0-30 MHZ SDR#1, JH1PGF, TOKYO, JAPAN. Up to Sixteen users can listen simultaneou",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://ktm.twrmon.net:8073/",
+   "lat": 27.73,
+   "lon": 85.3011,
+   "station": "GRMS KTM | Kathmandu, Nepal",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://midskiwi.ddns.net:8073/",
+   "lat": 25.2854,
+   "lon": 51.531,
+   "station": "0-30 MHz SDR | Doha, Qatar",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://ok1kki.vebik.cz:8073/",
+   "lat": 49.1429,
+   "lon": 15.0069,
+   "station": "0-30 MHz SDR, OK1CPR-OK6IK, Czech Republic",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://rick-kiwi.ddns.net:8073/",
+   "lat": 10.7235,
+   "lon": 122.9733,
+   "station": "0-30 MHz SDR, DX6RAN, Negros Occidental, Philippines",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://sk5sm-at-sk6ww.proxy.kiwisdr.com:8073/",
+   "lat": 58.54,
+   "lon": 14.44,
+   "station": "Lake Wettern DX Group - SK6WW Karlsborg | Sweden",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://vk2atz.proxy.kiwisdr.com:8073/",
+   "lat": -32.9624,
+   "lon": 151.6072,
+   "station": "KiwiSDR - VK2ATZ | Teralba, New South Wales. AUSTRALIA.",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://w7pua-2.ddns.net:8073/",
+   "lat": 44.6767,
+   "lon": -123.2273,
+   "station": "0.3-30 MHz 8-Channel SDR, W7PUA  | Adair Village, Oregon, USA",
+   "sources": [
+    "run3",
+    "ft8-nn:val3"
+   ]
+  },
+  {
+   "url": "http://22052.proxy.kiwisdr.com:8073/",
+   "lat": 34.5778,
+   "lon": 133.8847,
+   "station": "0-30 MHz SDR AT JA4YUF | OKAYAMA,JAPAN",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://22372.proxy.kiwisdr.com:8073/",
+   "lat": 50.4061,
+   "lon": 9.1957,
+   "station": "KiwiSDR - 0-30 MHz  | Gedern, Hessen, Germany",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://80.218.128.11:8073/",
+   "lat": 47.3582,
+   "lon": 8.4939,
+   "station": "Zuerich",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://82.64.206.44:8073/",
+   "lat": 47.9339,
+   "lon": 3.591,
+   "station": "0-30 MHz SDR Auxerre France",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://94.212.77.133:8073/",
+   "lat": 53.08,
+   "lon": 6.8,
+   "station": "PE1OPQ | Netherlands",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://95.88.77.200:8073/",
+   "lat": 49.35,
+   "lon": 8.16,
+   "station": "0-30 MHz, DL2BQA, Neustadt, Rheinland-Pfalz, Germany",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://dupont.proxy.kiwisdr.com:8073/",
+   "lat": 38.9103,
+   "lon": -77.0467,
+   "station": "WB2SRI / Georgetown / 0-30 MHz SDR | Washington, DC, USA",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://f4joy.ddns.net:8073/",
+   "lat": 45.2697,
+   "lon": 2.9241,
+   "station": "ENJOY BY F4JOY | PRADIERS DEP 15 JN15LG, FRANCE",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://gw0kax.proxy.kiwisdr.com:8073/",
+   "lat": 51.5353,
+   "lon": -3.5839,
+   "station": "North Bridgend SDR 0-30MHz",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://kiwieriz.7355.ch:8073/",
+   "lat": 46.792,
+   "lon": 7.7412,
+   "station": "Eriz - Berner Oberland - Schweiz  \ud83c\udde8\ud83c\udded\ud83c\udde8\ud83c\udded\ud83c\udde8\ud83c\udded",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://n9azz.proxy.kiwisdr.com:8073/",
+   "lat": 37.768,
+   "lon": -89.1186,
+   "station": "N9AZZ 0-30 MHz SDR | Carterville, IL. USA",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://ohioswl.com:8073/",
+   "lat": 40.1251,
+   "lon": -82.9315,
+   "station": "0-30 mHz KiwiSDR & Wellbrook ALA1530LNP NA in Westerville Ohio, USA",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://s57bit.proxy.kiwisdr.com:8073/",
+   "lat": 46.17,
+   "lon": 14.3,
+   "station": "0-32 MHz SDR, S5/S57BIT, Slovenia",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://thalheim-3.proxy.kiwisdr.com:8073/",
+   "lat": 47.4388,
+   "lon": 8.1052,
+   "station": "0-30 MHz SDR, Thalheim, Schenkenberg, Switzerland",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://ve6hfd.proxy.kiwisdr.com:8073/",
+   "lat": 51.63,
+   "lon": -111.99,
+   "station": "0-30 MHz SDR, VE6HFD Hanna, Alberta",
+   "sources": [
+    "run4",
+    "ft8-nn:val4"
+   ]
+  },
+  {
+   "url": "http://178.115.248.93:8073/",
+   "lat": 48.2033,
+   "lon": 13.4425,
+   "station": "OE5SLN Web-SDR | Mehrnbach, Upper Austria, Austria",
+   "sources": [
+    "training",
+    "ft8-nn:train"
+   ]
+  },
+  {
+   "url": "http://88.81.100.130:8073/",
+   "lat": 53.84,
+   "lon": -9.37,
+   "station": "EI6IZ SDR #1 KiwiSDR V2  | Castlebar, Co Mayo, Ireland",
+   "sources": [
+    "training",
+    "ft8-nn:train"
+   ]
+  },
+  {
+   "url": "http://kiwisdr.dynpc.net:8073/",
+   "lat": 53.43,
+   "lon": 9.77,
+   "station": "Hamburg Metropol south | Germany",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  },
+  {
+   "url": "http://kiwisdr.itfais.com:8073/",
+   "lat": 36.39,
+   "lon": -81.3,
+   "station": "KT4RS 0-30 MHz KiwiSDR | Laurel Springs, North Carolina, USA",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  },
+  {
+   "url": "http://kiwisdr.k1ra.us:8073/",
+   "lat": 38.7424,
+   "lon": -77.7979,
+   "station": "0-30 MHz SDR, K1RA/KW4VA Virginia, USA",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  },
+  {
+   "url": "http://kk6pr.ddns.net:8077/",
+   "lat": 44.4263,
+   "lon": -121.2623,
+   "station": "0-30 MHz SDR, KK6PR Crooked River Ranch, OR - USA",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  },
+  {
+   "url": "http://kx4az2.proxy.kiwisdr.com:8073/",
+   "lat": 33.9437,
+   "lon": -83.4123,
+   "station": "0-30 MHz SDR | Athens, Georgia (USA)",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  },
+  {
+   "url": "http://sigmasdr.ddns.net:8075/",
+   "lat": 42.0339,
+   "lon": -72.1405,
+   "station": "N1NTE-3 - MA/CT Border, USA",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  },
+  {
+   "url": "http://wartli.proxy.kiwisdr.com:8073/",
+   "lat": -32.521,
+   "lon": 138.314,
+   "station": "0-30 MHz SDR | Hammond, South Australia",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  },
+  {
+   "url": "http://zl2tpq.proxy.kiwisdr.com:8073/",
+   "lat": -39.6457,
+   "lon": 176.8237,
+   "station": "KiwiSDR2 ZL2TPQ Hastings New Zealand",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  },
+  {
+   "url": "https://listen.sadarc.org/",
+   "lat": -36.8526,
+   "lon": 145.7384,
+   "station": "VK3SOL-Strathbogie Rx.3 Victoria, Australia. [LW,MW,HF]",
+   "sources": [
+    "training",
+    "run1",
+    "ft8-nn:train",
+    "ft8-nn:val1"
+   ]
+  }
+ ]
+}
