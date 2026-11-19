@@ -352,27 +352,36 @@ def cmd_plan():
         if ok:
             kpool.append(dict(r, type="KiwiSDR", grid=s.get("grid"), gps_good=s.get("gps_good"), loc_check=why))
     log(f"{len(kpool)} fresh Kiwis pass status and location checks (of {len(pool)} sites)")
-    # --- probes: one slot of jt9 on a band suited to local time, at most kiwi_probes per band
-    # (Kiwis in a relaxed region get their own budget: they are few and would rarely be drawn from a mixed pool)
-    jobs, taken = [], set()
-    for sub in ([r for r in kpool if continent(r["lat"], r["lon"]) not in relax],
-                [r for r in kpool if continent(r["lat"], r["lon"]) in relax]):
-        for band in allowed:
-            n = 0
-            for r in sub:
-                if r["url"] not in taken and band in candidate_bands(r["lon"], wide=True):
-                    taken.add(r["url"])
-                    jobs.append((r, band))
-                    n += 1
-                    if n >= kiwi_probes:
-                        break
-    log(f"probing {len(jobs)} (Kiwi, band) pairs")
+    # --- probes: one slot of jt9 on a band suited to local time, at most kiwi_probes per band. Kiwis in a relaxed
+    # region get their own budget (they are few and would rarely be drawn from a mixed pool) and are probed on
+    # every allowed band that suits them, one band after another (never two probes on one Kiwi at once)
+    jobs, taken = [], set()  # (Kiwi, [bands])
+    for band in allowed:
+        n = 0
+        for r in kpool:
+            if (continent(r["lat"], r["lon"]) not in relax and r["url"] not in taken
+                    and band in candidate_bands(r["lon"], wide=True)):
+                taken.add(r["url"])
+                jobs.append((r, [band]))
+                n += 1
+                if n >= kiwi_probes:
+                    break
+    rel = [r for r in kpool if continent(r["lat"], r["lon"]) in relax]
+    for r in rel[:kiwi_probes]:
+        bands = [b for b in allowed if b in candidate_bands(r["lon"], wide=True)]
+        if bands:
+            jobs.append((r, bands))
+    log(f"probing {sum(len(b) for _, b in jobs)} (Kiwi, band) pairs on {len(jobs)} Kiwis"
+        + (f" ({len(rel)} in {'/'.join(sorted(relax))}, every suitable band)" if relax else ""))
     with cf.ThreadPoolExecutor(max(len(jobs), 1)) as ex:
-        kres = list(ex.map(lambda j: probe_once(*j), jobs))
+        kres = list(ex.map(lambda j: [probe_once(j[0], b) for b in j[1]], jobs))
     per_band = {b: [] for b in allowed}
-    for (r, band), (n, smp) in zip(jobs, kres):
-        if n >= 5:
-            per_band[band].append((n, dict(r, band=band, probe_decodes=n, probe_sample=smp)))
+    for (r, bands), res in zip(jobs, kres):
+        for band, (n, smp) in zip(bands, res):
+            if relax and continent(r["lat"], r["lon"]) in relax:
+                log(f"  {r['station'][:40]} ({continent(r['lat'], r['lon'])}) {band}: {n} decodes")
+            if n >= 5:
+                per_band[band].append((n, dict(r, band=band, probe_decodes=n, probe_sample=smp)))
     for band, cands in per_band.items():
         if cands:
             log(f"band {band}: {len(cands)} Kiwis with >= 5 decodes/slot: "

@@ -21,7 +21,8 @@ Status at hand-off: **2026-11-17**. **Phases 0–3 are done**, except 2e's decod
 - r02 15 m and 17 m pass the acceptance rules on their Kiwis alone (2f): the campaign's first 2 bands.
 - Phase 3: `scheduled_run2.sh` plans, records, decodes and scores a run unattended. r07 (Europe, 40 m + 80 m,
   24 OpenWebRX confirmers) passed the dry run (3d, 3e). r06 (North America) found only one band with 3 Kiwis.
-- Next: Phase 4 (decisions 9–11). `runs/` stays untracked (3c).
+- Phase 4 (2026-11-18/19): r06–r12 passed, 4,894 slots, every continent (Africa via Fuerteventura), 160–10 m
+  except 60 m and 12 m, which r13 records. `runs/` stays untracked (3c).
 
 ## Decisions (user)
 
@@ -611,12 +612,25 @@ every continent, and day, dawn/dusk and night. r02's two Kiwi bands count if the
 | r02 | 2026-11-15 ~11:52 | 15 m, 17 m (Kiwi only) | EU | 3 + 3 Kiwis | | [ ] (2f) |
 | r06 | 2026-11-17 17:04 | 10 m | NA | 3 Kiwis, 1 OpenWebRX | 360 | [x] (`unconf` 0.025/slot, random texts) |
 | r07 | 2026-11-17 18:06 | 40 m, 80 m | EU | 3 + 3 Kiwis, 24 OpenWebRX | 702 | [x] |
-| 1 | ~00:00 | | | | | [ ] |
-| 2 | ~06:00 | | | | | [ ] |
-| 3 | ~12:00 | | | | | [ ] |
-| 4 | ~18:00 | (r07, above) | | | | [x] |
-| 5 | another day | | | | | [ ] |
-| 6 | another day (if slots < 4,000) | | | | | [ ] |
+| r08 | 2026-11-18 00:04 | 20 m, 30 m | NA + relaxed SA (Brazil, 20 m) | 3 + 4 Kiwis + 1 (Brazil), 8 OpenWebRX | 960 | [x] (`slot` 76.0 %, confirmed 96.3 %, `unconf` 0.017/slot) |
+| r09 | 2026-11-18 06:03 | 20 m (+ 30 m NZ) | EU + relaxed OC | 3 + 1 Kiwis, 15 OpenWebRX | 477 | [x] (75.5 %, 91.8 %, 5 `unconf`); one EU band only |
+| r10 | 2026-11-18 12:04 | 20 m, 17 m | EU + relaxed AS (Thailand, 20 m) | 4 + 4 Kiwis + 1 (Thailand), 13 OpenWebRX | 1,080 | [x] (79.7 %, 98.2 %, 11 `unconf`) |
+| r11 | 2026-11-18 19:01 | 160 m, 80 m | EU (AF probed, none passed) | 3 + 4 Kiwis, 11 OpenWebRX | 840 | [x] (75.0 %, 99.0 %, 0.013/slot) |
+| r12 | 2026-11-18 19:59 | 30 m (+ 40 m Fuerteventura) | EU + relaxed AF | 3 + 1 Kiwis, 18 OpenWebRX | 475 | [x] (78.5 %, 95.1 %, 0.025/slot) |
+| r13 | 2026-11-19 ~15:30 | 12 m, 60 m | NA (12 m, day) + EU (60 m, dusk) | | | [ ] |
+
+- r08–r12 `unconf` texts read 2026-11-19: all random (`GG6MAU BR0JYK 549 6951`, `CQ T75YUI KD95`), none a real call
+  missing from the spots.
+- **Africa** (2026-11-18/19): receiverbook and rx-tx.info (`table-sdr-points`, crawled) list only three African
+  Kiwi sites: Johannesburg (full 7/7 both times), Gqeberha (6/7, too busy) and Fuerteventura (`ea8bfk`; `il38` is
+  the same site, 4 km away). The `JJ00` Kiwis are Russian with `gps=(0,0)`, so country is from the Kiwi's own
+  `/status`, not its locator or a proxy's IP. African OpenWebRX instances (Cape Town, Tenerife, Réunion) can
+  confirm. r11 failed to place Fuerteventura because each Kiwi was probed on one band (it drew 160 m): since r12,
+  `plan` probes each relaxed-region Kiwi on every allowed band that suits its local time, one after another.
+- `sets.continent` fixed 2026-11-18: the Levant, Arabia and Cyprus were AF and Algiers/Tunis EU; Africa is now
+  bounded by the Maghreb coast and the Suez–Bab-el-Mandeb line (`tests/test_val.py`).
+- Tally after r12: r06–r12 4,894 slots (+ r02); every continent; 160, 80, 40, 30, 20, 17, 15, 10 m. Missing 60 m
+  and 12 m: r13.
 
 - [ ] **4a.** The total is ≥ 4,000 slots, and every band 160–10 m and every continent appears at least once.
 

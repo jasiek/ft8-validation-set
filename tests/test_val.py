@@ -82,6 +82,16 @@ class Continent(unittest.TestCase):
                                  ((28.1, -15.4), "AF")):
             self.assertEqual(continent(lat, lon), want, (lat, lon))
 
+    def test_mediterranean_and_red_sea_edges(self):
+        for (lat, lon), want in (((36.75, 3.06), "AF"), ((36.8, 10.18), "AF"), ((35.78, -5.81), "AF"),  # Algiers, Tunis, Tangier
+                                 ((31.2, 29.9), "AF"), ((30.04, 31.24), "AF"), ((19.6, 37.2), "AF"),    # Alexandria, Cairo, Port Sudan
+                                 ((15.6, 39.45), "AF"), ((11.6, 43.15), "AF"),                         # Massawa, Djibouti
+                                 ((36.72, -4.42), "EU"), ((36.14, -5.35), "EU"), ((37.6, -0.98), "EU"),  # Malaga, Gibraltar, Cartagena
+                                 ((35.9, 14.5), "EU"), ((35.5, 12.6), "EU"),                           # Malta, Lampedusa
+                                 ((31.97, 34.79), "AS"), ((34.76, 32.53), "AS"), ((21.5, 39.2), "AS"),  # Israel, Cyprus, Jeddah
+                                 ((15.35, 44.2), "AS"), ((25.29, 51.53), "AS"), ((33.34, 44.39), "AS")):  # Sanaa, Doha, Baghdad
+            self.assertEqual(continent(lat, lon), want, (lat, lon))
+
 
 if __name__ == "__main__":
     unittest.main()

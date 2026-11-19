@@ -33,7 +33,11 @@ def continent(lat, lon):
         return "OC"
     if lon < -30:
         return "SA" if lat < 12 else "NA"
-    if lat < 35 and -20 <= lon <= 52:
+    # Africa: south of the Mediterranean (the Maghreb coast reaches 37.3 N between Oran and Bizerte; Spain and
+    # Gibraltar stay EU), and west of the Red Sea / Suez line, so Sinai, the Levant, Arabia and Cyprus are AS
+    maghreb = lat < 35 or (lat < 37.4 and -1.0 <= lon <= 11.5) or (lat < 35.95 and -18 <= lon < -1.0)
+    red_sea = 32.5 + (30 - lat) * (43.3 - 32.5) / (30 - 12.6)  # Suez (30 N, 32.5 E) to Bab-el-Mandeb
+    if maghreb and -20 <= lon <= 52 and (lat <= 12.5 or lon < red_sea):
         return "AF"
     if lon < 40 and lat >= 35:
         return "EU"
