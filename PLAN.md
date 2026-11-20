@@ -21,8 +21,8 @@ Status at hand-off: **2026-11-17**. **Phases 0–3 are done**, except 2e's decod
 - r02 15 m and 17 m pass the acceptance rules on their Kiwis alone (2f): the campaign's first 2 bands.
 - Phase 3: `scheduled_run2.sh` plans, records, decodes and scores a run unattended. r07 (Europe, 40 m + 80 m,
   24 OpenWebRX confirmers) passed the dry run (3d, 3e). r06 (North America) found only one band with 3 Kiwis.
-- Phase 4 (2026-11-18/19): r06–r12 passed, 4,894 slots, every continent (Africa via Fuerteventura), 160–10 m
-  except 60 m and 12 m, which r13 records. `runs/` stays untracked (3c).
+- Phase 4 done (2026-11-20, 4a): r06–r14 passed, 5,733 slots, every band 160–10 m and every continent (Africa via
+  Fuerteventura). Next: Phase 5. `runs/` stays untracked (3c).
 
 ## Decisions (user)
 
@@ -617,7 +617,12 @@ every continent, and day, dawn/dusk and night. r02's two Kiwi bands count if the
 | r10 | 2026-11-18 12:04 | 20 m, 17 m | EU + relaxed AS (Thailand, 20 m) | 4 + 4 Kiwis + 1 (Thailand), 13 OpenWebRX | 1,080 | [x] (79.7 %, 98.2 %, 11 `unconf`) |
 | r11 | 2026-11-18 19:01 | 160 m, 80 m | EU (AF probed, none passed) | 3 + 4 Kiwis, 11 OpenWebRX | 840 | [x] (75.0 %, 99.0 %, 0.013/slot) |
 | r12 | 2026-11-18 19:59 | 30 m (+ 40 m Fuerteventura) | EU + relaxed AF | 3 + 1 Kiwis, 18 OpenWebRX | 475 | [x] (78.5 %, 95.1 %, 0.025/slot) |
-| r13 | 2026-11-19 ~15:30 | 12 m, 60 m | NA (12 m, day) + EU (60 m, dusk) | | | [ ] |
+| r13 | 2026-11-19 15:32 | 12 m | NA (day); 60 m probed on 24 EU dusk Kiwis, none ≥ 5 decodes | 3 Kiwis, 2 OpenWebRX (France, 0 decodes) | 359 | [x] (`slot` 68.5 %, confirmed 89.4 %, `unconf` 0.019/slot, random) |
+| r14 | 2026-11-20 06:20 | 60 m | EU (dawn) | 4 Kiwis (NL, DE, CH, FR), 2 OpenWebRX | 480 | [x] (`slot` 71.3 %, confirmed 98.5 %, `unconf` 0.010/slot, random) |
+
+- 60 m in NA dusk failed three times on 2026-11-19 (`runs/r14-failed{,2,3}`): 22:00 UTC, 3 of 24 probed Kiwis had ≥ 5
+  decodes (Florida, New York, Wisconsin; 1,600–2,150 km apart); 22:02, 3 of 31 (North Carolina, New York, Wisconsin;
+  NC–WI ~1,600 km); 23:00, 1 of 36. Only ~1 in 10 eligible Kiwis passes on 60 m, and they rarely sit within 1,500 km.
 
 - r08–r12 `unconf` texts read 2026-11-19: all random (`GG6MAU BR0JYK 549 6951`, `CQ T75YUI KD95`), none a real call
   missing from the spots.
@@ -631,8 +636,14 @@ every continent, and day, dawn/dusk and night. r02's two Kiwi bands count if the
   bounded by the Maghreb coast and the Suez–Bab-el-Mandeb line (`tests/test_val.py`).
 - Tally after r12: r06–r12 4,894 slots (+ r02); every continent; 160, 80, 40, 30, 20, 17, 15, 10 m. Missing 60 m
   and 12 m: r13.
+- r13 (2026-11-19): 12 m is busy in NA daytime (15 jt9 decodes/slot), but `slot` is 68.5 %, a little under ~70 %
+  (per Kiwi 66.5–69.5 %; the Louisiana Kiwi has 15 % `active`). Counted as passed: confirmed 89.4 %, `unconf`
+  random. Tally 5,253 slots; only 60 m is missing (r14).
 
-- [ ] **4a.** The total is ≥ 4,000 slots, and every band 160–10 m and every continent appears at least once.
+- [x] **4a.** The total is ≥ 4,000 slots, and every band 160–10 m and every continent appears at least once.
+  Done 2026-11-20: r06–r14 5,733 slots (+ r02's 15/17 m), all ten bands 160–10 m, all six continents (AF, SA, OC, AS
+  as single relaxed Kiwis), times 00, 06, 12, 15:30 and 17–20 UTC. 60 m needed Europe at dawn: 7 of 48 Kiwis qualified there,
+  against 1–3 per try at NA dusk.
 
 ## Phase 5: build the sets
 

@@ -203,9 +203,8 @@ BANDS=20m,40m REGION=EU N_BANDS=2 PER_BAND_RX=4 nohup caffeinate -dims tools/sch
 
 - `snapshot` saves `receivers.json` (receiverbook, KiwiSDR + OpenWebRX). `plan` takes fresh Kiwi sites
   (`excluded_sites.json` + earlier `runs/rNN/`), one per 0.1° cell, checks `/status` (≥ 2 free channels) and the
-  location against the Kiwi's own `grid=`, probes one slot on bands that suit local time (a `RELAX_REGION` Kiwi on every such band, one after
-  another), and picks N_BANDS
-  groups of 3–PER_BAND_RX Kiwis 50–1,500 km apart. Then it adds every OpenWebRX instance live on those bands
+  location against the Kiwi's own `grid=`, probes one slot on bands that suit local time (a `RELAX_REGION` Kiwi
+  on every such band, one after another), and picks N_BANDS groups of 3–PER_BAND_RX Kiwis 50–1,500 km apart. Then it adds every OpenWebRX instance live on those bands
   as a confirmer (session-free scan).
 - `record` opens the confirmers 30 s before the first slot and keeps them 70 s past the last; Kiwis connect
   10 s before it. `verify.py` scores with the new rules (the confirmers are found in `confirmers/`).
