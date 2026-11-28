@@ -68,6 +68,16 @@ Every run folder has the same files:
 
 `receivers.json` (root) is the receiverbook.de/map snapshot from 2026-11-04 17:27 that runs 2–4 were drawn from.
 
+**The new set** (Phase 4, 2026-11-15 to 11-20; in Git LFS since 2026-11-28) is in `runs/`: r02 (15/17 m Kiwis
+only) and r05–r14, 7,172 slots. Each `runs/rNN/` has the files above, plus `receivers.json` (that run's
+receiverbook snapshot) and `plan.log`. r05–r14 also have `confirmers/<NN_band_host>/` (OpenWebRX decode
+streams: `meta.json`, `owrx_decodes.jsonl.xz`, `owrx_session.jsonl.xz`) and a `kiwi_info.json` per receiver. The runs, with their
+results, are listed in `PLAN.md` Phase 4. `sets/{small,third,full}.txt` are the block lists built from them
+(`PLAN.md` 5a).
+
+Kept locally, gitignored, never published: `runs/r01`, `r03` (fewer than 3 Kiwis per band), `r04` and the
+failed plans `runs/*-failed*/` (no audio), `runs/*/excluded-ubersdr/` and the scheduler logs `runs/*.log`.
+
 Stored vs. derived:
 
 - **In Git LFS** (`.gitattributes`): `*.flac` (slot audio, `flac -8`, lossless) and `*.jsonl.xz` (spots, `xz -9`).
@@ -205,8 +215,8 @@ BANDS=20m,40m REGION=EU N_BANDS=2 PER_BAND_RX=4 nohup caffeinate -dims tools/sch
 - `snapshot` saves `receivers.json` (receiverbook, KiwiSDR + OpenWebRX). `plan` takes fresh Kiwi sites
   (`excluded_sites.json` + earlier `runs/rNN/`), one per 0.1° cell, checks `/status` (≥ 2 free channels) and the
   location against the Kiwi's own `grid=`, probes one slot on bands that suit local time (a `RELAX_REGION` Kiwi
-  on every such band, one after another), and picks N_BANDS groups of 3–PER_BAND_RX Kiwis 50–1,500 km apart. Then it adds every OpenWebRX instance live on those bands
-  as a confirmer (session-free scan).
+  on every such band, one after another), and picks N_BANDS groups of 3–PER_BAND_RX Kiwis 50–1,500 km apart.
+  Then it adds every OpenWebRX instance live on those bands as a confirmer (session-free scan).
 - `record` opens the confirmers 30 s before the first slot and keeps them 70 s past the last; Kiwis connect
   10 s before it. `verify.py` scores with the new rules (the confirmers are found in `confirmers/`).
 - **Manifest of a new run**: as runs 1–4, plus `confirmers/` and `receivers.json`:
@@ -383,7 +393,7 @@ Why (runs 1–4, measured 2026-11-15):
 
 | Set | Size | Run time for ft8-nn, ft8_lib, jt9 and JTDX (defaults) | What it can tell you |
 |---|---|---|---|
-| **small** | 16 blocks (128 scored + 32 lead-in) | ~7 min on the M4 mini (8 workers); M1 (6 workers) measured 2026-11-28: jt9 + ft8_lib + ft8-nn 6.8 min, ~9 min with JTDX's estimate | Recall, regressions and ranking. **Not false-decode rates** (jt9 expects about 2 `unconf` decodes, 0–6). |
+| **small** | 16 blocks (128 scored + 32 lead-in) | ~7 min on the M4 mini (8 workers); M1 (6 workers) measured 2026-11-28: **9.1 min** (ft8-nn 4.9, JTDX 2.3, jt9 1.9, ft8_lib < 0.1) | Recall, regressions and ranking. **Not false-decode rates** (jt9 expects about 2 `unconf` decodes, 0–6). |
 | **third** | Every 3rd block of every receiver, with a random offset per receiver | ~1/3 of full | 43 jt9 `unconf` decodes (2026-11-21), enough to see a 2× jump in false decodes. |
 | **full** | Every block, ≥ 4,000 slots (807 blocks, 6,456 scored slots) | ~3.8 h on the M4 for 5,000 slots | False-decode rates per band and region. |
 
