@@ -647,8 +647,26 @@ every continent, and day, dawn/dusk and night. r02's two Kiwi bands count if the
 
 ## Phase 5: build the sets
 
-- [ ] **5a. A set builder** writing `sets/small.txt`, `sets/third.txt` and `sets/full.txt`, with the seed and
+- [x] **5a. A set builder** writing `sets/small.txt`, `sets/third.txt` and `sets/full.txt`, with the seed and
   commit at the top, using the selection rules in `CLAUDE.md`.
+  - **Built 2026-11-21** (`tools/sets.py`, seed 1909704937) from r02 (15/17 m) and r05–r14. **r05 counts up to
+    16:28:15 UTC only** (`--until runs/r05=261117_162815`, its first 20 min; 3d): its spots stop early. New
+    `--until` and `blocks_of` tests in `tests/test_val.py`.
+  - Sizes: **full 807 blocks** (6,456 scored slots + lead-in), **third 265**, **small 16**. Small covers all 10
+    bands, all 6 continents and day/twilight/night; density 5 low, 5 mid, 5 high, 1 nearly empty (the only block
+    under 2 decodes/slot in the data: the planner records Kiwis with ≥ 5 probe decodes, so empty blocks are
+    rare). 5 of small's 16 blocks are single relaxed-region Kiwis (BR, AF, OC, AS × 2), which have no own
+    `xconf`.
+  - jt9 on each set (`verify.py --set`, every run):
+
+    | Set | Decodes | `slot` | confirmed | `unconf` |
+    |---|---|---|---|---|
+    | small | 2,789 | 77.0 % | 96.1 % | 2 |
+    | third | 53,322 | 75.4 % | 96.6 % | 43 |
+    | full | 161,349 | 75.4 % | 96.8 % | 109 (0.017/slot) |
+
+    Third has about twice the 20 `unconf` that `CLAUDE.md` planned for, so a 2× jump in false decodes shows more
+    clearly.
 - [ ] **5b. Time the small set** with ft8-nn (`bench/run_real.py`), ft8_lib, jt9 and JTDX (defaults) on the M4
   mini (8 workers) and the M1 (6 workers). *Done when* it's ≤ 10 min on both. Check `pmset -g log` for sleep
   first.

@@ -1,10 +1,13 @@
 """Build the small / third / full block lists of the new validation set (CLAUDE.md "Three sizes, built from blocks").
 
-  python3 tools/sets.py --run runs/r01 --run runs/r02 ... [--seed N] [--out sets] [--suffix -v2]
+  python3 tools/sets.py --run runs/r01 --run runs/r02 ... [--until RUN=YYMMDD_HHMMSS] [--seed N] [--out sets]
+                        [--suffix -v2]
 
 A block is 8 consecutive slots (2 min) of one receiver, preceded by 2 lead-in slots that are decoded but not
 scored; all 10 must be recorded. Blocks are cut from each receiver's first recorded slot + 2, back to back (a
 block's lead-in is the previous block's last 2 slots), skipping blocks that would cross a missing slot.
+--until cuts a run short: only blocks whose scored slots all start before that slot (for a run whose spots stop
+early, e.g. r05; the cut is written into each file's header).
 
   full   every block
   third  every 3rd block of every receiver, from a random offset per receiver
@@ -56,7 +59,7 @@ def density(per_slot):
     return "empty" if per_slot < 2 else "low" if per_slot < 10 else "mid" if per_slot <= 28 else "high"
 
 
-def blocks_of(run, folder):
+def blocks_of(run, folder, until=None):
     d = os.path.join(run, "recordings", folder)
     meta = json.load(open(os.path.join(d, "meta.json")))
     slots = sorted(f[:13] for f in os.listdir(os.path.join(d, "slots")) if f.endswith((".wav", ".flac")))
@@ -68,7 +71,8 @@ def blocks_of(run, folder):
     if not ts:
         return meta, out
     t = ts[0] + LEAD * 15
-    while t + (BLOCK - 1) * 15 <= ts[-1]:
+    last = ts[-1] if until is None else min(ts[-1], until - 15)
+    while t + (BLOCK - 1) * 15 <= last:
         span = [t + 15 * k for k in range(-LEAD, BLOCK)]
         if all(x in have for x in span):
             first = datetime.fromtimestamp(t, timezone.utc).strftime("%y%m%d_%H%M%S")
@@ -126,6 +130,8 @@ def write(path, header, blocks):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", action="append", required=True)
+    ap.add_argument("--until", action="append", default=[], metavar="RUN=YYMMDD_HHMMSS",
+                    help="score only slots of RUN that start before this slot (repeatable)")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--out", default=os.path.join(ROOT, "sets"))
     ap.add_argument("--suffix", default="")
@@ -136,12 +142,19 @@ def main():
         commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     except OSError:
         commit = "?"
+    rel = lambda r: os.path.relpath(os.path.abspath(r), ROOT)
+    until = {}
+    for u in a.until:
+        r, _, s = u.partition("=")
+        if rel(r) not in map(rel, a.run) or not s:
+            raise SystemExit(f"--until {u!r}: expected RUN=YYMMDD_HHMMSS for one of the --run folders")
+        until[rel(r)] = int(slot_t(s))
     blocks, per_rx, rx_per_band = [], defaultdict(list), Counter()
     for run in a.run:
         for folder in sorted(os.listdir(os.path.join(run, "recordings"))):
             if not os.path.isdir(os.path.join(run, "recordings", folder, "slots")):
                 continue
-            meta, bl = blocks_of(run, folder)
+            meta, bl = blocks_of(run, folder, until.get(rel(run)))
             rx_per_band[(os.path.relpath(os.path.abspath(run), ROOT), meta["band"])] += 1
             blocks += bl
             per_rx[(run, folder)] = bl
@@ -154,7 +167,9 @@ def main():
     small, missing = pick_small(blocks, rx_per_band, rng)
     os.makedirs(a.out, exist_ok=True)
     base = [f"seed {seed}", f"commit {commit}", f"runs {' '.join(os.path.relpath(os.path.abspath(r), ROOT) for r in a.run)}",
-            f"block = {BLOCK} scored slots after {LEAD} lead-in slots; line = run folder first_scored_slot"]
+            f"block = {BLOCK} scored slots after {LEAD} lead-in slots; line = run folder first_scored_slot"] + \
+           [f"{r}: only slots before {datetime.fromtimestamp(u, timezone.utc).strftime('%y%m%d_%H%M%S')}"
+            for r, u in sorted(until.items())]
     write(os.path.join(a.out, f"full{a.suffix}.txt"), base + [f"full: every block ({len(blocks)})"], blocks)
     write(os.path.join(a.out, f"third{a.suffix}.txt"), base + [f"third: every 3rd block per receiver, random offset ({len(third)})"], third)
     write(os.path.join(a.out, f"small{a.suffix}.txt"),

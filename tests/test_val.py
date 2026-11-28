@@ -6,6 +6,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import val as V  # noqa: E402
 import verify  # noqa: E402
+import sets  # noqa: E402
 from sets import continent  # noqa: E402
 
 KM_PER_DEG_LAT = V.km((0.0, 0.0), (1.0, 0.0))
@@ -91,6 +92,41 @@ class Continent(unittest.TestCase):
                                  ((31.97, 34.79), "AS"), ((34.76, 32.53), "AS"), ((21.5, 39.2), "AS"),  # Israel, Cyprus, Jeddah
                                  ((15.35, 44.2), "AS"), ((25.29, 51.53), "AS"), ((33.34, 44.39), "AS")):  # Sanaa, Doha, Baghdad
             self.assertEqual(continent(lat, lon), want, (lat, lon))
+
+
+class Blocks(unittest.TestCase):
+    """sets.blocks_of: 2 lead-in + 8 scored slots, back to back, skipping gaps; --until cuts a run short."""
+    def make(self, d, n_slots, missing=()):
+        import json, tempfile
+        run = tempfile.mkdtemp(dir=d)
+        sd = os.path.join(run, "recordings", "00_20m_x", "slots")
+        os.makedirs(sd)
+        json.dump({"band": "20m", "lat": 52.5, "lon": 13.4}, open(os.path.join(sd, "..", "meta.json"), "w"))
+        t0 = verify.slot_t("261117_160000")
+        for k in range(n_slots):
+            if k not in missing:
+                name = sets.datetime.fromtimestamp(t0 + 15 * k, sets.timezone.utc).strftime("%y%m%d_%H%M%S")
+                open(os.path.join(sd, name + ".flac"), "w").close()
+        return run, t0
+
+    def test_cut(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            run, t0 = self.make(d, 120)
+            _, bl = sets.blocks_of(run, "00_20m_x")
+            self.assertEqual(len(bl), 14)  # (120 - 2) // 8
+            self.assertEqual(bl[0]["first"], "261117_160030")
+            self.assertEqual(bl[1]["t"] - bl[0]["t"], 8 * 15)
+            # a gap at slot 20 kills block 2 (slots 18-27 with lead-in); the next starts at 21 + 2
+            run, t0 = self.make(d, 120, missing={20})
+            _, bl = sets.blocks_of(run, "00_20m_x")
+            self.assertNotIn(t0 + 18 * 15, [b["t"] for b in bl])
+            self.assertIn(t0 + 23 * 15, [b["t"] for b in bl])
+            # only slots before 16:20:00 (slot 80): blocks end at slot 79 at the latest
+            run, t0 = self.make(d, 120)
+            _, bl = sets.blocks_of(run, "00_20m_x", until=t0 + 80 * 15)
+            self.assertEqual(len(bl), 9)  # scored 2-9, ..., 66-73; 74-81 would cross the cut
+            self.assertLess(bl[-1]["t"] + 7 * 15, t0 + 80 * 15)
 
 
 if __name__ == "__main__":

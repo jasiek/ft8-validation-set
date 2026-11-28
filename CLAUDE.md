@@ -104,7 +104,7 @@ Stored vs. derived:
 | `receiverbook.py` | Snapshot of receiverbook.de, flattened to one entry per receiver (`--types KiwiSDR,OpenWebRX`) |
 | `scheduled_run2.sh` | **One run of the new set** at a set UTC time or `now`: `val.py snapshot`, `plan`, `record`, `decode`, `verify.py`, manifest (macOS only) |
 | `excluded_sites.py` | Rebuilds `excluded_sites.json`: training set, runs 1–4 and ft8-nn's val5 (decision 7). `val.py` also excludes every `runs/rNN/` |
-| `sets.py` | Builds `sets/{small,third,full}.txt` from the new runs (`PLAN.md` 5a; restored from the first attempt, not yet run) |
+| `sets.py` | Builds `sets/{small,third,full}.txt` from the new runs (`PLAN.md` 5a, built 2026-11-21; `--until RUN=SLOT` cuts a run short, as r05) |
 
 ### The ft8-nn copies
 
@@ -383,8 +383,8 @@ Why (runs 1–4, measured 2026-11-15):
 | Set | Size | Run time for ft8-nn, ft8_lib, jt9 and JTDX (defaults) | What it can tell you |
 |---|---|---|---|
 | **small** | 16 blocks (128 scored + 32 lead-in) | ~7 min on the M4 mini (8 workers); ~9–10 min on the 8-core M1 (6 workers) | Recall, regressions and ranking. **Not false-decode rates** (jt9 expects about 2 `unconf` decodes, 0–6). |
-| **third** | Every 3rd block of every receiver, with a random offset per receiver | ~1/3 of full | About 20 jt9 `unconf` decodes, enough to see a 2× jump in false decodes. |
-| **full** | Every block, ≥ 4,000 slots | ~3.8 h on the M4 for 5,000 slots | False-decode rates per band and region. |
+| **third** | Every 3rd block of every receiver, with a random offset per receiver | ~1/3 of full | 43 jt9 `unconf` decodes (2026-11-21), enough to see a 2× jump in false decodes. |
+| **full** | Every block, ≥ 4,000 slots (807 blocks, 6,456 scored slots) | ~3.8 h on the M4 for 5,000 slots | False-decode rates per band and region. |
 
 - **small is chosen greedily**: every band, region and time of day at least once, spread evenly over three
   density levels (< 10, 10–28, > 28 jt9 decodes per slot), plus 1–2 nearly empty blocks. Prefer bands with
