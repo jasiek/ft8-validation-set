@@ -670,6 +670,24 @@ every continent, and day, dawn/dusk and night. r02's two Kiwi bands count if the
 - [ ] **5b. Time the small set** with ft8-nn (`bench/run_real.py`), ft8_lib, jt9 and JTDX (defaults) on the M4
   mini (8 workers) and the M1 (6 workers). *Done when* it's ≤ 10 min on both. Check `pmset -g log` for sleep
   first.
+  - **M1, 2026-11-28** (8-core Apple M1, AC power, `caffeinate -dims`; not idle: load 1.5–1.8 from other
+    sessions). `tools/blocks.py` runs each block as its own job, lead-in first, scored slots only written;
+    ft8-nn via `bench/run_real.py` on the blocks laid out as station folders (symlinks), one block per worker.
+
+    | Decoder | Workers | Wall | Per slot per core | Scored decodes | `slot` | confirmed | `unconf` |
+    |---|---|---|---|---|---|---|---|
+    | jt9 3.0.2 | 6 | 1.93 min | 3.53 s | 2,789 | 77.0 % | 96.1 % | 2 |
+    | ft8_lib `9fec6ca` | 6 | 0.02 min | 0.04 s | 1,545 | 75.8 % | 97.1 % | 0 |
+    | ft8-nn `models/v4` (`--also-classical`, ft8-nn `9ffe3ce`) | 6 | 4.89 min | 9.5 s | 3,396 | 76.4 % | 94.3 % | 0 |
+    | JTDX | – | not built on the M1 | | | | | |
+
+    - **6.8 min for three decoders.** JTDX at its runs 2–4 rate on the M1 (58 min for 4,302 slots, 6 workers:
+      ~4.9 s per slot per core) adds ~2.2 min, so **~9 min in all: inside 10 min, just**. Measure JTDX on the mini.
+    - jt9's block output equals `decodes.txt` line for line in all 16 blocks, so the runner cuts blocks exactly.
+    - jt9 costs 3.5 s per slot with 6 in parallel, not the 2.4 s measured one at a time (CLAUDE.md).
+    - The slowest jt9 block is the busiest (r08 Brazil 20 m, 149 decodes, 51 s); ft8-nn's busiest block is
+      r12 Fuerteventura 40 m (905 decodes incl. lead-in).
+  - Left: JTDX, and all four on the M4 mini (8 workers), after `pmset -g log` shows no sleep.
 - [ ] **5c. Check the sets agree**: run the four decoders on small and third. Write down whether they rank
   the decoders the same way, and measure how much the *differences* between decoders vary on small (not yet
   measured).

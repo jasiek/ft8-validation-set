@@ -105,6 +105,7 @@ Stored vs. derived:
 | `scheduled_run2.sh` | **One run of the new set** at a set UTC time or `now`: `val.py snapshot`, `plan`, `record`, `decode`, `verify.py`, manifest (macOS only) |
 | `excluded_sites.py` | Rebuilds `excluded_sites.json`: training set, runs 1–4 and ft8-nn's val5 (decision 7). `val.py` also excludes every `runs/rNN/` |
 | `sets.py` | Builds `sets/{small,third,full}.txt` from the new runs (`PLAN.md` 5a, built 2026-11-21; `--until RUN=SLOT` cuts a run short, as r05) |
+| `blocks.py` | Decodes a set's blocks with jt9 or ft8_lib (`--set sets/small.txt --decoder jt9 --out ROOT`), each block its own job, lead-in first; writes the scored slots' `decodes_<tag>.txt` and `timing_<tag>_<set>.json` (`PLAN.md` 5b) |
 
 ### The ft8-nn copies
 
@@ -382,7 +383,7 @@ Why (runs 1–4, measured 2026-11-15):
 
 | Set | Size | Run time for ft8-nn, ft8_lib, jt9 and JTDX (defaults) | What it can tell you |
 |---|---|---|---|
-| **small** | 16 blocks (128 scored + 32 lead-in) | ~7 min on the M4 mini (8 workers); ~9–10 min on the 8-core M1 (6 workers) | Recall, regressions and ranking. **Not false-decode rates** (jt9 expects about 2 `unconf` decodes, 0–6). |
+| **small** | 16 blocks (128 scored + 32 lead-in) | ~7 min on the M4 mini (8 workers); M1 (6 workers) measured 2026-11-28: jt9 + ft8_lib + ft8-nn 6.8 min, ~9 min with JTDX's estimate | Recall, regressions and ranking. **Not false-decode rates** (jt9 expects about 2 `unconf` decodes, 0–6). |
 | **third** | Every 3rd block of every receiver, with a random offset per receiver | ~1/3 of full | 43 jt9 `unconf` decodes (2026-11-21), enough to see a 2× jump in false decodes. |
 | **full** | Every block, ≥ 4,000 slots (807 blocks, 6,456 scored slots) | ~3.8 h on the M4 for 5,000 slots | False-decode rates per band and region. |
 
