@@ -1,0 +1,15 @@
+9 audio receivers, 195 spot feeds; 504912 PSK Reporter spots
+
+receiver                                       band   dec    slot   xconf  active  repeat  unconf     n/a xconf-s unconfi  conf%
+r02/00_15m_f1jeksdr1-ddns-net-8073              15m  5115    3953    1022      14       0       2     124       0       0  99.7%
+r02/01_15m_shtsf-ddns-net-8073                  15m  5121    3897    1043      22       0       3     156       0       0  99.5%
+r02/02_15m_gm0udl-tunnel-ubersdr-org            15m  5389    4033    1137      52       4       0     163       0       0  98.9%
+r02/03_15m_hb9re-ddns-net-8081                  15m  3970    3015     821       9       0       0     125       0       0  99.8%
+r02/04_17m_gm0udl-1-tunnel-ubersdr-org          17m  4387    3294    1016      14       0       2      61       0       0  99.6%
+r02/05_17m_sdr-autreradioautreculture-com-8074  17m  4418    3302    1071      12       0       1      32       0       0  99.7%
+r02/06_17m_5-10-166-25-8073                     17m  3630    2725     855       1       0       1      48       0       0  99.9%
+r02/07_17m_kiwisdr56-ddns-net-8073              17m  3480    2616     831       7       0       5      21       0       0  99.7%
+r02/08_10m_ea8-df4ue-tunnel-ubersdr-org         10m  7948    5521    1635     723       6       2      61       0       0  90.7%
+TOTAL                                               43458   32356    9431     854      10      16     791       0       0
+
+of checkable decodes (jt9): slot 75.8%, xconf 22.1%, confirmed 97.9%, active 2.0%, repeat 0.0%, unconf 0.04%

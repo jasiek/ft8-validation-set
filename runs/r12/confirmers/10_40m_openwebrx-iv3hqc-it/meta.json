@@ -1,0 +1,29 @@
+{
+ "url": "https://openwebrx.iv3hqc.it/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.127",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.127",
+ "sdr_id": "a774da0b-1a75-4a7e-9309-1dd4c5123590",
+ "profile_id": "3d931e83-7e04-4faf-9f30-02b68b74b2da",
+ "center_freq": 6900000,
+ "samp_rate": 2400000,
+ "audio_compression": "adpcm",
+ "max_clients": 7,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 46.2368,
+  "lon": 13.2434
+ },
+ "asl": 720,
+ "location": "Tarcento - FVG",
+ "locator": "JN66of",
+ "session_timeout": 3600,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795031965.985897,
+ "t_end_planned": 1795033856.001261
+}

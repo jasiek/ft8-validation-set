@@ -1,0 +1,23 @@
+{
+ "station": "20 kHz - 30 MHz Roelof Bakker , pa0rdt [ACTIVE!] | Middelburg, Netherlands",
+ "lat": 51.5005,
+ "lon": 3.60069,
+ "label": "20 kHz - 30 MHz Roelof Bakker , pa0rdt [ACTIVE!] | Middelburg, Netherlands",
+ "version": "1.902.0",
+ "url": "http://62.45.55.124:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO11tm",
+ "gps_good": "0",
+ "loc_check": "3 km from JO11tm centre (limit 14)",
+ "band": "60m",
+ "probe_decodes": 7,
+ "probe_sample": [
+  "061530   1  0.1 1459 ~  DL1UDO EA5HEU R-03",
+  "061530  -2  0.1 1652 ~  IK4MTF OH3JF RR73",
+  "061530  16 -0.2  292 ~  KB9ZM OE8PIT RR73",
+  "061530  -3  0.1 1096 ~  CQ IS0AFM JM49",
+  "061530 -17  0.3 1237 ~  KR4HRC F5GN JN13"
+ ],
+ "freq_khz": 5357.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r14/recordings/00_60m_62-45-55-124-8073"
+}

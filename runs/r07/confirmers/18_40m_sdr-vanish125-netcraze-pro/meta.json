@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr.vanish125.netcraze.pro/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.126",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.126",
+ "sdr_id": "sdrplay",
+ "profile_id": "40m",
+ "center_freq": 7150000,
+ "samp_rate": 500000,
+ "audio_compression": "adpcm",
+ "max_clients": 4,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 55.70267067829901,
+  "lon": 38.9587778063207
+ },
+ "asl": 200,
+ "location": "East MO, Russia",
+ "locator": "KO95lq",
+ "session_timeout": 10800,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938677.684447,
+ "t_end_planned": 1794940571.000142
+}

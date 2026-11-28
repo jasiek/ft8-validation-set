@@ -1,0 +1,32 @@
+spots indexed: 298022 for 1737 (band, call) pairs; reporters per band: 17m=814, 20m=1781
+xconf pool: 20 receivers in 1 run folder(s), 35005 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_20m_dl2sba-ddns-net-8073                 20m  3453    2748     553      31       0       2     119  99.9%
+01_20m_37-251-31-182-8073                   20m  3471    2720     566      48       0       2     135  99.9%
+02_20m_81-13-254-159-8073                   20m  3385    2651     553      34       0       1     146  100.0%
+03_20m_alfaromeo170-myqnapcloud-com-8073    20m  2395    1923     386      13       0       1      72  100.0%
+04_17m_malinheadkiwi-hopto-org-8073         17m  2725    2061     544      67       0       1      52  100.0%
+05_17m_82-69-125-202-8073                   17m  3687    2756     722     102       0       1     106  100.0%
+06_17m_kiwi-dl0hgn-ipv64-net                17m  3099    2305     628      70       0       2      94  99.9%
+07_17m_213-10-4-86-8073                     17m   417     313      90       2       0       0      12  100.0%
+08_20m_la6lukiwisdrth-ddns-net-8073         20m   356     238      83      22       0       1      12  99.7%
+TOTAL                                           22988   17715    4125     389       0      11     748  100.0%
+
+of checkable decodes: slot-confirmed 79.7%, xconf-only 18.5%, active-only 1.7%, repeat-only 0.0%, unconfirmed 0.0%
+in slots shared with a receiver >= 50 km away: 22988 decodes, cross-confirmed 21046 (91.6%); of 22240 checkable: slot 17715 (79.7%), confirmed (slot or xconf) 21840 (98.2%)
+slot matches only from reporters within 50 km (not counted as `slot`): 21
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+0, 02=+0, 03=+32, 04=+85, 05=+0, 06=+0, 07=+9, 08=+0
+
+unconfirmed:
+  00_20m_dl2sba-ddns-net-8073    261118_121315  2770.0  CQ MSFK 83UPH/
+  00_20m_dl2sba-ddns-net-8073    261118_121700   640.0  OO4LZG/P ED1ZVI/P R BD92
+  01_20m_37-251-31-182-8073      261118_120800  1068.0  CQ JV7OB KM41
+  01_20m_37-251-31-182-8073      261118_121445  2125.0  <...> T69EIE IR67
+  02_20m_81-13-254-159-8073      261118_122830  2307.0  5C1M/P OD0PPF R QM98
+  03_20m_alfaromeo170-myqnapclou 261118_122445  2480.0  EU7MBM/P YX0RLH/P HR94
+  04_17m_malinheadkiwi-hopto-org 261118_122900   485.0  PS8BWT/P 2U6RVN/P DQ98
+  05_17m_82-69-125-202-8073      261118_121545   899.0  0S4YS D80HJF KH21
+  06_17m_kiwi-dl0hgn-ipv64-net   261118_123215  2985.0  QA3H J9I7A <...>
+  06_17m_kiwi-dl0hgn-ipv64-net   261118_123315  1482.0  7X6TP H96CNG 599 7244
+  08_20m_la6lukiwisdrth-ddns-net 261118_122145  1888.0  FP7DSB 9F5XHC NP49

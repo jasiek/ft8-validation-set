@@ -1,0 +1,146 @@
+17:07:33 recording 6 receivers from 16:08:15Z for 30 min; pskr topics ['20m', '40m']
+17:07:33 33 OpenWebRX confirmers
+17:07:45 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 15 s
+17:07:46 [owrx http://raveheart.goip.de:8073/] not used: no SDR currently on 40m (center 11750000)
+17:07:47 [owrx] https://sdr-serpuhov.ru/ 40m: on SDR 159f2e63-2eeb-427c-b793-24aea6713e36/25b1b224-8468-46fb-8da1-ed6bd528dc48 center 7100000, FT8 started
+17:07:47 [owrx] https://sdr.s59ekl.si/ 20m: on SDR eb2cdf9e-8dd3-4dc7-aa0e-6a5d07f0911b/c0096b0a-aadd-4f84-9a90-5b898ef062c5 center 14200000, FT8 started
+17:07:47 [owrx] https://rx.oh6ah.fi/ 20m: on SDR rtlsdr/a4a54ccb-f7f4-47d4-8ac3-2a4a94d44a22 center 14100000, FT8 started
+17:07:48 [owrx] http://owrxbreezand.duckdns.org/ 20m: on SDR rtlsdr/915b04a5-31ff-4630-8f10-9140709d6911 center 13100000, FT8 started
+17:07:48 [owrx] https://ec5m.ddns.net/ 40m: on SDR rtlsdr/d4e23085-b8cb-4f04-ae5f-21ba2c39d317 center 7105000, FT8 started
+17:07:48 [owrx] http://in91np.ddns.net:8073/ 20m: on SDR rtlsdr/df166bf0-d547-4cc4-879e-9a558460bfb2 center 14100000, FT8 started
+17:07:49 [owrx] https://sdr.vanish125.netcraze.pro/ 40m: on SDR sdrplay/40m center 7150000, FT8 started
+17:07:49 [owrx] https://sdr-1.giarel.li/ 40m: on SDR cc295ccc-f1e2-41e1-807b-a2f7d783b0b7/ba73f1ce-7159-4c4a-a8de-25342c4e4309 center 7600000, FT8 started
+17:07:49 [owrx] https://openwebrx.zl3bcj.duckdns.org/ 40m: on SDR rtlsdr/40m center 7500000, FT8 started
+17:07:50 [owrx] https://14alt266.freeboxos.fr/openwebrx/ 20m: on SDR airspy/20m center 14175000, FT8 started
+17:07:50 [owrx] https://ub3aww.ru:8073/ 40m: on SDR 0b9147e1-a0ea-4e96-9372-ae66d2ac4edf/b4aa45c7-7e94-4507-a79c-b7f8ab424603 center 6750000, FT8 started
+17:07:50 [owrx] https://fullerton.w6mfb.com/ 20m: on SDR 5a71346a-fc6a-4711-9afd-c08d04623709/380588a0-3286-4525-8c10-7062aa20ebd5 center 14175000, FT8 started
+17:07:51 [owrx] http://sdr.ukvpn.cloud:91/ 20m: on SDR 19888ef0-cac6-4416-be9d-3f1c9069dadb/c2aa86a1-c3f9-4670-91a1-32984c3cb8c1 center 14175000, FT8 started
+17:07:51 [owrx] http://sv9tnf.ham.gd:8073/ 40m: on SDR c333cbfe-6806-4c0d-9e4e-9852061dffa9/b25756d2-a4e4-4941-a322-0f21054f3d07 center 7000000, FT8 started
+17:07:51 [owrx] https://rx.xv2da.com/ 20m: on SDR rtlsdr/cd2b6d8f-f3a5-41b7-bd6e-1c6c7976fa70 center 14150000, FT8 started
+17:07:52 [owrx] https://owrxp.ng5p.com/ 20m: on SDR rtlsdr-c/8095b15e-9394-4f36-abb4-7fc8e1949b73 center 14175000, FT8 started
+17:07:52 [owrx] https://openwebrx.db0nmb.de/ 20m: on SDR 9b48638e-8159-4ed7-a4d2-7c4277986a6d/758f56e1-3769-483f-8477-86fa14dde66c center 14175000, FT8 started
+17:07:52 [owrx] http://9v1kg.bpmsg.com:8074/ 40m: on SDR airspy/da3899d9-4998-43c8-b685-e2b5afb69a2b center 7150000, FT8 started
+17:07:52 [owrx] https://bn-rx.bluecylabs.com/ 20m: on SDR rtlsdr/20m_ft8 center 14074000, FT8 started
+17:07:52 [owrx] https://openwebrx.iv3hqc.it/ 40m: on SDR a774da0b-1a75-4a7e-9309-1dd4c5123590/3d931e83-7e04-4faf-9f30-02b68b74b2da center 6900000, FT8 started
+17:07:53 [owrx] http://nc-home.tgws.de:8773/ 40m: on SDR 135dea3d-d03c-40ee-849f-5c0abbc3421b/fcbb7b87-c44b-480f-8b7a-4b9c2f2ca920 center 7000000, FT8 started
+17:07:53 [owrx] http://82.67.147.130:8080/ 20m: on SDR sdrplay/5673ff4a-8c76-4cb9-818e-935fc739549f center 14175000, FT8 started
+17:07:54 [owrx] http://radarmaarssen.nl:8073/ 40m: on SDR d1703c19-d23e-463f-a9a4-5296a0a96b61/beae558a-83b4-413e-95fc-23151ffca40f center 7100000, FT8 started
+17:07:54 [owrx] http://sdrmaarssen.nl:8073/ 40m: on SDR d1703c19-d23e-463f-a9a4-5296a0a96b61/beae558a-83b4-413e-95fc-23151ffca40f center 7100000, FT8 started
+17:07:54 [owrx] http://webrx.ddns.net/ 20m: on SDR 4fe8ce77-4dad-457a-92db-516435672e12/2bc927ed-5c0e-4516-8d3c-d5a5ba6996ef center 14175000, FT8 started
+17:07:55 [owrx] https://sdr.henry.lan64.de/ 40m: on SDR 77e1092a-8042-49e2-a7cc-3b72d74303d8/57e96479-4946-4758-888e-a5374e3c602a center 7020000, FT8 started
+17:07:55 [owrx] https://sdr.surrealservers.net/ 20m: on SDR c7fa7980-1e86-49ff-9f39-6dbfefd3b1b3/b08e965e-39e6-452f-bd11-be442c76a4c9 center 14300000, FT8 started
+17:07:56 [owrx] http://sdrkosutnjak.321.rs:8073/ 40m: on SDR 88cd8095-91b7-4509-a044-e6d86e4affe2/d29879ef-9265-43ca-9ada-f9aa85654e11 center 7100000, FT8 started
+17:07:57 [owrx] http://thomas0177.ddns.net:8077/ 40m: on SDR ca921a3e-93e7-4cf3-9cf0-4824b16fbcfe/3aed98f3-91b6-457a-b3f3-ec62b10a601e center 7000000, FT8 started
+17:08:00 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 30 s
+17:08:13 [owrx] https://sdr.wireless-access.de:9078/ 40m: on SDR 89d372a3-2836-43c4-b2bb-4636d5de38be/0da1bc4f-ab9e-47a0-aa19-56d63e95c840 center 7100000, FT8 started
+17:08:15 [owrx] https://3.websdr.jestok.com/ 40m: on SDR a8cc9d7e-67d8-4ca6-bfb6-38d3656b0c07/51129d65-fbf3-4114-bd12-24cf0d44e946 center 6950000, FT8 started
+17:08:29 [pskr] connected, subscribed ['pskr/filter/v2/20m/FT8/#', 'pskr/filter/v2/40m/FT8/#']
+17:08:31 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 60 s
+17:09:21 [owrx] https://rx.xv2da.com/: SDR moved off 20m by someone else; stopping
+17:09:22 [owrx] https://rx.xv2da.com/ 20m: 16 decodes, 1 session(s)
+17:09:27 [owrx] https://sdr-serpuhov.ru/: ConnectionError("server closed: b''"); reconnecting in 15 s
+17:09:31 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:09:45 [owrx] https://sdr-serpuhov.ru/ 40m: on SDR 159f2e63-2eeb-427c-b793-24aea6713e36/25b1b224-8468-46fb-8da1-ed6bd528dc48 center 7100000, FT8 started
+17:09:45 [pskr] 1527 spots so far
+17:09:49 [owrx] http://9v1kg.bpmsg.com:8074/: SDR moved off 40m by someone else; stopping
+17:09:51 [owrx] http://9v1kg.bpmsg.com:8074/ 40m: 10 decodes, 1 session(s)
+17:11:03 [owrx] https://sdr-serpuhov.ru/: ConnectionError('connection closed'); reconnecting in 15 s
+17:11:05 [pskr] 12487 spots so far
+17:11:21 [owrx] https://sdr-serpuhov.ru/ 40m: on SDR 159f2e63-2eeb-427c-b793-24aea6713e36/25b1b224-8468-46fb-8da1-ed6bd528dc48 center 7100000, FT8 started
+17:11:32 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:12:11 [pskr] 25957 spots so far
+17:13:15 [pskr] 38786 spots so far
+17:13:32 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:14:34 [pskr] 52124 spots so far
+17:15:15 [owrx] https://bn-rx.bluecylabs.com/: ConnectionError("server closed: b''"); reconnecting in 15 s
+17:15:32 [owrx] https://bn-rx.bluecylabs.com/: <HTTPError 502: 'Bad Gateway'>; reconnecting in 30 s
+17:15:32 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:15:34 [pskr] 61014 spots so far
+17:16:03 [owrx] https://bn-rx.bluecylabs.com/: <HTTPError 502: 'Bad Gateway'>; reconnecting in 60 s
+17:16:34 [pskr] 70670 spots so far
+17:17:04 [owrx] https://bn-rx.bluecylabs.com/: <HTTPError 502: 'Bad Gateway'>; reconnecting in 120 s
+17:17:10 [owrx] https://14alt266.freeboxos.fr/openwebrx/: SDR moved off 20m by someone else; stopping
+17:17:10 [owrx] https://14alt266.freeboxos.fr/openwebrx/ 20m: 1296 decodes, 1 session(s)
+17:17:33 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:17:35 [pskr] 79570 spots so far
+17:18:45 [pskr] 88338 spots so far
+17:19:05 [owrx] https://bn-rx.bluecylabs.com/: <HTTPError 502: 'Bad Gateway'>; reconnecting in 120 s
+17:19:33 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:19:53 [pskr] 97681 spots so far
+17:20:54 [pskr] 107005 spots so far
+17:21:14 [owrx] https://bn-rx.bluecylabs.com/ 20m: on SDR rtlsdr/20m_ft8 center 14074000, FT8 started
+17:21:34 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:22:04 [pskr] 120885 spots so far
+17:23:23 [pskr] 134535 spots so far
+17:23:34 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:24:39 [pskr] 148534 spots so far
+17:25:35 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:25:43 [pskr] 162537 spots so far
+17:26:52 [pskr] 176542 spots so far
+17:27:35 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:28:01 [pskr] 190313 spots so far
+17:29:35 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:29:38 [pskr] 203688 spots so far
+17:30:57 [pskr] 212967 spots so far
+17:31:36 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:32:14 [pskr] 226633 spots so far
+17:33:21 [owrx] http://82.67.147.130:8080/: SDR moved off 20m by someone else; stopping
+17:33:21 [owrx] http://82.67.147.130:8080/ 20m: 1548 decodes, 1 session(s)
+17:33:23 [pskr] 241840 spots so far
+17:33:36 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:34:30 [pskr] 255799 spots so far
+17:35:33 [pskr] 269666 spots so far
+17:35:37 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:36:37 [pskr] 283305 spots so far
+17:37:37 [owrx] https://sdr.pajadam.me/: ConnectionError("handshake failed: b'HTTP/1.1 302 Moved Temporarily'"); reconnecting in 120 s
+17:37:52 [pskr] 297300 spots so far
+17:38:10 [owrx] http://sv9tnf.ham.gd:8073/: TimeoutError('timed out'); reconnecting in 15 s
+17:38:16 [04 20m] done: 120 slots
+17:38:16 [03 20m] done: 120 slots
+17:38:16 [00 40m] done: 120 slots
+17:38:16 [01 40m] done: 120 slots
+17:38:16 [02 40m] done: 120 slots
+17:38:16 [05 20m] done: 120 slots
+17:38:37 [owrx] http://sv9tnf.ham.gd:8073/: URLError(TimeoutError('timed out')); reconnecting in 30 s
+17:39:06 [pskr] 311311 spots so far
+17:39:19 [owrx] http://sv9tnf.ham.gd:8073/: URLError(TimeoutError('timed out')); reconnecting in 60 s
+17:39:21 [owrx] https://sdr.vanish125.netcraze.pro/: SDR moved off 40m by someone else; stopping
+17:39:23 [owrx] https://sdr.vanish125.netcraze.pro/ 40m: 1002 decodes, 1 session(s)
+17:39:26 [owrx] https://3.websdr.jestok.com/ 40m: 582 decodes, 1 session(s)
+17:39:26 [owrx] http://thomas0177.ddns.net:8077/ 40m: 2353 decodes, 1 session(s)
+17:39:26 [owrx] https://sdr.pajadam.me/ 40m: 0 decodes, 0 session(s)
+17:39:26 [owrx] http://webrx.ddns.net/ 20m: 3081 decodes, 1 session(s)
+17:39:26 [owrx] http://sdrmaarssen.nl:8073/ 40m: 2912 decodes, 1 session(s)
+17:39:26 [owrx] http://radarmaarssen.nl:8073/ 40m: 2914 decodes, 1 session(s)
+17:39:26 [owrx] https://sdr.henry.lan64.de/ 40m: 1951 decodes, 1 session(s)
+17:39:26 [owrx] http://nc-home.tgws.de:8773/ 40m: 1639 decodes, 1 session(s)
+17:39:26 [owrx] http://in91np.ddns.net:8073/ 20m: 3096 decodes, 1 session(s)
+17:39:26 [owrx] https://openwebrx.db0nmb.de/ 20m: 2801 decodes, 1 session(s)
+17:39:26 [owrx] https://sdr.wireless-access.de:9078/ 40m: 2736 decodes, 1 session(s)
+17:39:26 [owrx] https://sdr.s59ekl.si/ 20m: 1140 decodes, 1 session(s)
+17:39:26 [owrx] http://sdrkosutnjak.321.rs:8073/ 40m: 3560 decodes, 1 session(s)
+17:39:26 [owrx] https://ec5m.ddns.net/ 40m: 3327 decodes, 1 session(s)
+17:39:26 [owrx] http://sdr.ukvpn.cloud:91/ 20m: 1593 decodes, 1 session(s)
+17:39:26 [owrx] https://sdr-serpuhov.ru/ 40m: 4175 decodes, 3 session(s)
+17:39:26 [owrx] http://owrxbreezand.duckdns.org/ 20m: 475 decodes, 1 session(s)
+17:39:26 [owrx] https://rx.oh6ah.fi/ 20m: 1722 decodes, 1 session(s)
+17:39:26 [owrx] https://ub3aww.ru:8073/ 40m: 3032 decodes, 1 session(s)
+17:39:27 [owrx] https://sdr-1.giarel.li/ 40m: 4540 decodes, 1 session(s)
+17:39:27 [owrx] https://openwebrx.iv3hqc.it/ 40m: 3958 decodes, 1 session(s)
+17:39:27 [owrx] https://owrxp.ng5p.com/ 20m: 2226 decodes, 1 session(s)
+17:39:27 [owrx] https://sdr.surrealservers.net/ 20m: 2602 decodes, 1 session(s)
+17:39:28 [owrx] https://openwebrx.zl3bcj.duckdns.org/ 40m: 3082 decodes, 1 session(s)
+17:39:28 [owrx] https://fullerton.w6mfb.com/ 20m: 3333 decodes, 1 session(s)
+17:39:28 [owrx] https://bn-rx.bluecylabs.com/ 20m: 201 decodes, 2 session(s)
+17:39:38 [owrx] http://sv9tnf.ham.gd:8073/ 40m: 72 decodes, 1 session(s)
+17:39:38 audio done; waiting 720s more for late PSK Reporter uploads
+17:40:26 [pskr] 325314 spots so far
+17:41:49 [pskr] 339310 spots so far
+17:42:56 [pskr] 353228 spots so far
+17:44:13 [pskr] 371893 spots so far
+17:45:26 [pskr] 385900 spots so far
+17:46:33 [pskr] 399890 spots so far
+17:48:00 [pskr] 413872 spots so far
+17:49:04 [pskr] 427867 spots so far
+17:50:12 [pskr] 441875 spots so far
+17:50:43 [pskr] done: 446553 spots -> /Users/jps/github/ft8-validation-set/runs/r05/pskr_spots.jsonl

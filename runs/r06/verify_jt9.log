@@ -1,0 +1,24 @@
+spots indexed: 171387 for 1186 (band, call) pairs; reporters per band: 10m=1502
+xconf pool: 4 receivers in 1 run folder(s), 4532 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_10m_kf2da-ddns-net-8073                  10m  1677    1128     302     194       0       6      47  99.6%
+01_10m_kiwisdr-njctech-com-8073             10m  1298     914     137     215       0       1      31  99.9%
+02_10m_23-28-39-73-8073                     10m   860     519     276      18       0       2      45  99.8%
+TOTAL                                            3835    2561     715     427       0       9     123  99.8%
+
+of checkable decodes: slot-confirmed 69.0%, xconf-only 19.3%, active-only 11.5%, repeat-only 0.0%, unconfirmed 0.2%
+in slots shared with a receiver >= 50 km away: 3835 decodes, cross-confirmed 2245 (58.5%); of 3712 checkable: slot 2561 (69.0%), confirmed (slot or xconf) 3276 (88.3%)
+slot matches only from reporters within 50 km (not counted as `slot`): 6
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+0, 02=-10
+
+unconfirmed:
+  00_10m_kf2da-ddns-net-8073     261117_170515  2794.0  CE3YSW AD0MQW/P KH90
+  00_10m_kf2da-ddns-net-8073     261117_170545  1501.0  CQ W9XYZ EN37
+  00_10m_kf2da-ddns-net-8073     261117_171030   316.0  O57ZWB BK7NIU R 549 4863
+  00_10m_kf2da-ddns-net-8073     261117_171100   716.0  CQ KQO/8O3EABT
+  00_10m_kf2da-ddns-net-8073     261117_172115   670.0  VI4VRX/I54 43
+  00_10m_kf2da-ddns-net-8073     261117_173330   264.0  NV9VA/P S76SYP/P R NM56
+  01_10m_kiwisdr-njctech-com-807 261117_171400  1046.0  SB8FUW V70DBC RN46
+  02_10m_23-28-39-73-8073        261117_171345  2472.0  S7JVU WN2BKZ NH74
+  02_10m_23-28-39-73-8073        261117_171530   978.0  GK8JBF Y2IFY GO69

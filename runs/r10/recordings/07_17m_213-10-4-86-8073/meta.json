@@ -1,0 +1,23 @@
+{
+ "station": "PA7EY SDR | Almere, Netherlands",
+ "lat": 52.366818,
+ "lon": 5.218023,
+ "label": "PA7EY SDR | Almere, Netherlands",
+ "version": "1.902.0",
+ "url": "http://213.10.4.86:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO22oi",
+ "gps_good": "0",
+ "loc_check": "2 km from JO22oi centre (limit 14)",
+ "band": "17m",
+ "probe_decodes": 8,
+ "probe_sample": [
+  "120100 -11  0.2 1974 ~  <...> HA/G4RCR",
+  "120100 -10  0.2 1526 ~  S55X EA5BM R+13",
+  "120100  -2  0.2  626 ~  RC6OG EA5SW R-01",
+  "120100 -16  0.3 1405 ~  CQ EH5CCE IM99",
+  "120100 -25  0.5 1817 ~  CQ EA4IPN IN80"
+ ],
+ "freq_khz": 18100.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/07_17m_213-10-4-86-8073"
+}

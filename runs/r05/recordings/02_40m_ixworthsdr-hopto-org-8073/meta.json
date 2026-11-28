@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, Welbrook ALA1530N Loop, SWL/JO02jh, United Kingdom | Ixworth, Suffolk, UK",
+ "lat": 52.299693,
+ "lon": 0.833902,
+ "label": "0-30 MHz SDR, Welbrook ALA1530N Loop, SWL/JO02jh, United Kingdom | Ixworth, Suffolk, UK",
+ "version": "1.902.0",
+ "url": "http://ixworthsdr.hopto.org:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO02jh",
+ "gps_good": "0",
+ "loc_check": "3 km from JO02jh centre (limit 14)",
+ "band": "40m",
+ "probe_decodes": 44,
+ "probe_sample": [
+  "160445  19  0.1  830 ~  HB0BB F4IFO JN29",
+  "160445   2  0.1 2581 ~  CQ YO6LM KN25",
+  "160445  22  0.4  397 ~  EW2MS DK9ZC 73",
+  "160445  23 -0.4 2780 ~  YC4PCR F4BYA JN19",
+  "160445  14 -0.2 2459 ~  YC4PCR IU5WQH JN53"
+ ],
+ "freq_khz": 7074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r05/recordings/02_40m_ixworthsdr-hopto-org-8073"
+}

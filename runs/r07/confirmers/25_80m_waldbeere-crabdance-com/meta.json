@@ -1,0 +1,29 @@
+{
+ "url": "https://waldbeere.crabdance.com/",
+ "type": "OpenWebRX",
+ "band": "80m",
+ "dial_hz": 3573000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "sdrplay",
+ "profile_id": "80m",
+ "center_freq": 3650000,
+ "samp_rate": 500000,
+ "audio_compression": "adpcm",
+ "max_clients": 10,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 52.2670602411619,
+  "lon": 13.6547171410772
+ },
+ "asl": 54,
+ "location": "K\u00f6nigs Wusterhausen, Germany",
+ "locator": "JO62tg",
+ "session_timeout": 3600,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938685.5237062,
+ "t_end_planned": 1794940571.017912
+}

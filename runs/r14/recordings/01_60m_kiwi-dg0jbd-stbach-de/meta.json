@@ -1,0 +1,23 @@
+{
+ "station": "DG0JBD Marienberg Germany",
+ "lat": 50.67,
+ "lon": 13.26,
+ "label": "DG0JBD Marienberg Germany",
+ "version": "1.902.0",
+ "url": "https://kiwi-dg0jbd.stbach.de/",
+ "type": "KiwiSDR",
+ "grid": "JO60pq",
+ "gps_good": "3",
+ "loc_check": "3 km from JO60pq centre (limit 14)",
+ "band": "60m",
+ "probe_decodes": 8,
+ "probe_sample": [
+  "061530  12 -0.2  301 ~  KB9ZM OE8PIT RR73",
+  "061530 -11  0.3 1245 ~  KR4HRC F5GN JN13",
+  "061530 -10  0.2 1660 ~  IK4MTF OH3JF RR73",
+  "061530 -19  0.1 1468 ~  DL1UDO EA5HEU R-03",
+  "061530 -12  0.1 1104 ~  CQ IS0AFM JM49"
+ ],
+ "freq_khz": 5357.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r14/recordings/01_60m_kiwi-dg0jbd-stbach-de"
+}

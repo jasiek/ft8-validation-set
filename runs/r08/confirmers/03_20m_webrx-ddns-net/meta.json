@@ -1,0 +1,29 @@
+{
+ "url": "http://webrx.ddns.net/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.123",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.123",
+ "sdr_id": "4fe8ce77-4dad-457a-92db-516435672e12",
+ "profile_id": "2bc927ed-5c0e-4516-8d3c-d5a5ba6996ef",
+ "center_freq": 14175000,
+ "samp_rate": 1000000,
+ "audio_compression": "adpcm",
+ "max_clients": 8,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 45.621818243796696,
+  "lon": 19.54714916298752
+ },
+ "asl": 200,
+ "location": "Kula, Vojvodina , Serbia",
+ "locator": "JN95so",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794960219.8357482,
+ "t_end_planned": 1794962111.0021641
+}

@@ -1,0 +1,25 @@
+01:00:33 39 fresh Kiwis pass status and location checks (of 131 sites)
+01:00:33 probing 39 (Kiwi, band) pairs
+01:01:11 band 20m: 7 Kiwis with >= 5 decodes/slot: KG7PD Kiwi2 SDR | (48,-122), KE3BK 0-30 MHz SDR(38,-122), 0-30 MHz SDR | New(41,-73), KM6CQ Ponderosa SD(39,-120), KU4BY | Elizabeth (36,-76), 0-30 MHz SDR, WPC4(36,-87), 0-30 MHz SDR | Faz(-24,-49)
+01:01:11 band 30m: 7 Kiwis with >= 5 decodes/slot: skip.land #3 | Scr(30,-92), K3GMQ - Bucks Coun(40,-75), 0-30 MHz SDR | Den(40,-105), 0-30 MHz SDR, W3PI(40,-80), KiwiSDR @ VE2RM | (45,-74), 0-30 MHz KiwiSDR C(36,-78), Great Lakes Online(43,-86)
+01:01:11 band 20m: 3 Kiwis, 119 probe decodes/slot
+01:01:11 band 30m: 4 Kiwis, 80 probe decodes/slot
+01:01:11 band 20m: relaxed SA group of 1, 11 probe decodes/slot
+01:01:11 chosen 20m     47  http://50.47.86.85:8073/  KG7PD Kiwi2 SDR | Lynnwood, WA USA
+01:01:11 chosen 20m     45  http://73.66.163.172:8073/  KE3BK 0-30 MHz SDR | Mountain House, CA
+01:01:11 chosen 20m     27  http://km6cq.hopto.org:8073/  KM6CQ Ponderosa SDR .1-30 MHz | Washoe V
+01:01:11 chosen 30m     26  http://108.36.83.213:8073/  K3GMQ - Bucks County, PA USA
+01:01:11 chosen 30m     20  http://w3piesdr.ddns.net:8073/  0-30 MHz SDR, W3PIE Receiver #1, Unionto
+01:01:11 chosen 30m     20  http://74.114.21.161:8073/  KiwiSDR @ VE2RM | Mont-Rigaud, QC, CANAD
+01:01:11 chosen 30m     14  http://75.189.217.152:8073/  0-30 MHz KiwiSDR Central NC KIWI 1
+01:01:11 chosen 20m     11  http://itapeva.websdr.com.br:8973/  0-30 MHz SDR | Fazenda São Francisco - I
+01:03:23 scan: 429 instances, 9 live (instance, band) pairs on ['20m', '30m']
+01:03:23 confirmer 20m  3/20  http://138.118.215.154:8073/
+01:03:23 confirmer 20m  3/20  http://nc-home.tgws.de:8773/
+01:03:23 confirmer 20m  3/20  http://sdr.ukvpn.cloud:91/
+01:03:23 confirmer 20m  0/8  http://webrx.ddns.net/
+01:03:23 confirmer 20m  4/20  http://yu1ado.duckdns.org:443/
+01:03:23 confirmer 20m  0/5  https://rx.xv2da.com/
+01:03:23 confirmer 20m  14/100  https://sdr-serpuhov.ru/
+01:03:23 confirmer 30m  0/20  https://sdr.wireless-access.de:9078/
+01:03:23 8 confirmers on ['20m', '30m']

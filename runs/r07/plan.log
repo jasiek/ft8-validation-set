@@ -1,0 +1,42 @@
+19:01:35 86 fresh Kiwis pass status and location checks (of 233 sites)
+19:01:35 probing 30 (Kiwi, band) pairs
+19:02:13 band 80m: 3 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR, HA2N(48,19), 1.7-30 MHz SDR, HG(48,17), OE4XLC Markt Allha(47,16)
+19:02:13 band 40m: 4 Kiwis with >= 5 decodes/slot: Fenu-Radio Kiwi2-S(48,9), Kiwi 2 DB0SLF (www(51,11), HASENBERG AG 700M (47,8), 0-30 MHZ KIWISDR |(52,8)
+19:02:13 band 30m: 1 Kiwis with >= 5 decodes/slot: emeraldsdr | Carlo(53,-7)
+19:02:13 band 40m: 3 Kiwis, 161 probe decodes/slot
+19:02:13 band 80m: 3 Kiwis, 93 probe decodes/slot
+19:02:13 chosen 40m     67  http://fenuradio-kiwi2.ddns.net:8074/  Fenu-Radio Kiwi2-SDR | Kefikon / Switzer
+19:02:13 chosen 40m     62  https://kiwi.x26.de/  Kiwi 2 DB0SLF (www.x26.de) | Saalfeld/Sa
+19:02:13 chosen 40m     32  http://dl1dam.feste-ip.net:8185/  0-30 MHZ KIWISDR | Kamen, Germany
+19:02:13 chosen 80m     45  http://194.36.182.122:8073/  0-30 MHz SDR, HA2NA - HA2QE (GRANTE Towe
+19:02:13 chosen 80m     39  http://hg5acz.ddns.net:8073/  1.7-30 MHz SDR, HG5ACZ, Hungary, JN87pq,
+19:02:13 chosen 80m      9  http://77.119.233.129:8073/  OE4XLC Markt Allhau, Austria
+19:04:24 scan: 436 instances, 32 live (instance, band) pairs on ['40m', '80m']
+19:04:24 confirmer 40m  3/50  http://laradiocb.ddns.me:8073/
+19:04:24 confirmer 40m  3/20  http://nc-home.tgws.de:8773/
+19:04:24 confirmer 40m  0/6  http://noradio86.ddns.net:8073/
+19:04:24 confirmer 40m  0/20  http://radarmaarssen.nl:8073/
+19:04:24 confirmer 40m  2/20  http://sdr.22dx.ru:8073/
+19:04:24 confirmer 40m  2/20  http://sdr.ukvpn.cloud:91/
+19:04:24 confirmer 40m  5/40  http://sdrkosutnjak.321.rs:8073/
+19:04:24 confirmer 40m  0/20  http://sdrmaarssen.nl:8073/
+19:04:24 confirmer 40m  0/20  https://14alt266.freeboxos.fr/openwebrx/
+19:04:24 confirmer 40m  2/15  https://3.websdr.jestok.com/
+19:04:24 confirmer 40m  1/16  https://ea1rcr.org/
+19:04:24 confirmer 40m  4/12  https://ec5m.ddns.net/
+19:04:24 confirmer 40m  0/7  https://openwebrx.iv3hqc.it/
+19:04:24 confirmer 40m  1/5  https://openwebrx.zl3bcj.duckdns.org/
+19:04:24 confirmer 40m  2/10  https://sdr-1.giarel.li/
+19:04:24 confirmer 40m  25/100  https://sdr-serpuhov.ru/
+19:04:24 confirmer 40m  0/20  https://sdr.henry.lan64.de/
+19:04:24 confirmer 40m  0/10  https://sdr.s59ekl.si/
+19:04:24 confirmer 40m  0/4  https://sdr.vanish125.netcraze.pro/
+19:04:24 confirmer 80m  0/5  http://oh6kk.dy.fi:8073/
+19:04:24 confirmer 80m  1/5  http://thomas0177.ddns.net:8077/
+19:04:24 confirmer 80m  0/10  http://yo2cps.go.ro:8073/
+19:04:24 confirmer 80m  2/32  https://sdr.pajadam.me/
+19:04:24 confirmer 80m  0/20  https://sdr.wireless-access.de:9078/
+19:04:24 confirmer 80m  2/100  https://ub3aww.ru:8073/
+19:04:24 confirmer 80m  0/10  https://waldbeere.crabdance.com/
+19:04:24 confirmer 80m  0/5  https://websdr.dl8ldn.de/
+19:04:24 27 confirmers on ['40m', '80m']

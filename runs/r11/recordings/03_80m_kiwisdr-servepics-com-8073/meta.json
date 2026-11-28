@@ -1,0 +1,23 @@
+{
+ "station": "0-32 MHz SDR | ManuSDR | GERWISCH, GERMANY",
+ "lat": 52.1802,
+ "lon": 11.7325,
+ "label": "0-32 MHz SDR | ManuSDR | GERWISCH, GERMANY",
+ "version": "1.902.0",
+ "url": "http://kiwisdr.servepics.com:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO52ue",
+ "gps_good": "6",
+ "loc_check": "2 km from JO52ue centre (limit 14)",
+ "band": "80m",
+ "probe_decodes": 42,
+ "probe_sample": [
+  "185745  -9 -0.7 1499 ~  CQ SQ4KBF KO13",
+  "185745  10  0.2  938 ~  RX4SA SQ4FDK -20",
+  "185745  -6  0.2 2453 ~  <...> I8OHQ -10",
+  "185745  -8  0.3  323 ~  CQ RA3AV KO94",
+  "185745  -3  0.0 1843 ~  R7DN RA2FCF R+08"
+ ],
+ "freq_khz": 3573.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r11/recordings/03_80m_kiwisdr-servepics-com-8073"
+}

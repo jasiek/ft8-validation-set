@@ -1,0 +1,27 @@
+{
+ "url": "http://hb9re.ddns.net:8081/",
+ "type": "KiwiSDR",
+ "band": "15m",
+ "freq_khz": 21074.0,
+ "station": " Funkclub Schl\u00f6ssli - HB9RE - DMR2282157 | Bodenberg, Switzerland",
+ "lat": 47.154132,
+ "lon": 7.923172,
+ "grid": "JN37XD",
+ "gps_good": "4",
+ "gps_enabled": null,
+ "callsign": null,
+ "probe_decodes": 39,
+ "probe_sample": [
+  "115300  14  0.1 2351 ~  EA3GFA YL2GJX KO26",
+  "115300  14  0.4 2631 ~  PE9JAN EW1MN 73",
+  "115300  16  0.2 2826 ~  F4IRX TA2LE -10",
+  "115300  27 -0.6 2974 ~  9A5ZD UA3QNA -09",
+  "115300   1  0.2 1775 ~  WK2M R2ST -13"
+ ],
+ "loc_check": "3 km from JN37XD centre (limit 14)",
+ "relaxed_group": null,
+ "passband_hz": [
+  200,
+  3000
+ ]
+}

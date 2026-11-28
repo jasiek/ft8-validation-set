@@ -1,0 +1,29 @@
+{
+ "url": "http://138.118.215.154:8073/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.82",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.82",
+ "sdr_id": "eed671ff-39cc-4652-8e4b-ee3a4c9a0719",
+ "profile_id": "19e52617-6137-48f7-8155-41593219bc1a",
+ "center_freq": 14175000,
+ "samp_rate": 1000000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 2,
+ "lat_lon": {
+  "lat": -51.68000987480535,
+  "lon": -69.21657773703642
+ },
+ "asl": 16,
+ "location": "Rio Gallegos, Patagonia, Argentina",
+ "locator": "FD58jh",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795003451.2614138,
+ "t_end_planned": 1795005341.0001
+}

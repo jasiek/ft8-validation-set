@@ -1,0 +1,23 @@
+{
+ "station": "0-32 MHz SDR, HB9TTU, Russikon Switzerland, optimized for 20-30 MHz",
+ "lat": 47.385085,
+ "lon": 8.781054,
+ "label": "0-32 MHz SDR, HB9TTU, Russikon Switzerland, optimized for 20-30 MHz",
+ "version": "1.902.0",
+ "url": "http://hb9ttu.dyndns.org:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN47JJ",
+ "gps_good": "0",
+ "loc_check": "1 km from JN47JJ centre (limit 14)",
+ "band": "60m",
+ "probe_decodes": 6,
+ "probe_sample": [
+  "061530  -5  0.1 1468 ~  DL1UDO EA5HEU R-03",
+  "061530  -1  0.1  394 ~  KB9ZM M0KSE IO83",
+  "061530 -14  0.1 1397 ~  CQ DG4HAD JO54",
+  "061530 -10  0.3 1245 ~  KR4HRC F5GN JN13",
+  "061530 -11  0.1 1104 ~  CQ IS0AFM JM49"
+ ],
+ "freq_khz": 5357.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r14/recordings/02_60m_hb9ttu-dyndns-org-8073"
+}

@@ -1,0 +1,64 @@
+16:30:17 recording 3 receivers from 15:31:00Z for 30 min; pskr topics ['12m']
+16:30:17 2 OpenWebRX confirmers
+16:30:17 [pskr] connected, subscribed ['pskr/filter/v2/12m/FT8/#']
+16:30:40 [owrx https://14alt266.freeboxos.fr/openwebrx/] not used: no SDR currently on 12m (center 21225000)
+16:30:43 [owrx] https://sdr.hosted.top/ 12m: on SDR 0254dcc8-4f1c-4f26-997d-c45ae63039e7/d508e6bc-dda8-4126-a46b-4b665c08a849 center 24840000, FT8 started
+16:31:17 [pskr] 1082 spots so far; feed delay 0.9 min; stopping at 16:13:57Z
+16:32:17 [pskr] 2425 spots so far; feed delay 1.1 min; stopping at 16:14:06Z
+16:33:17 [pskr] 3414 spots so far; feed delay 0.9 min; stopping at 16:13:56Z
+16:34:17 [pskr] 4696 spots so far; feed delay 1.0 min; stopping at 16:13:58Z
+16:35:18 [pskr] 5757 spots so far; feed delay 1.0 min; stopping at 16:14:02Z
+16:36:19 [pskr] 6562 spots so far; feed delay 1.4 min; stopping at 16:14:23Z
+16:37:19 [pskr] 7634 spots so far; feed delay 1.8 min; stopping at 16:14:51Z
+16:38:19 [pskr] 8512 spots so far; feed delay 2.4 min; stopping at 16:15:25Z
+16:39:19 [pskr] 9432 spots so far; feed delay 2.8 min; stopping at 16:15:47Z
+16:40:20 [pskr] 10369 spots so far; feed delay 3.0 min; stopping at 16:15:58Z
+16:41:20 [pskr] 11165 spots so far; feed delay 3.2 min; stopping at 16:16:13Z
+16:42:20 [pskr] 12191 spots so far; feed delay 3.5 min; stopping at 16:16:32Z
+16:43:20 [pskr] 13350 spots so far; feed delay 3.5 min; stopping at 16:16:33Z
+16:44:21 [pskr] 14782 spots so far; feed delay 3.8 min; stopping at 16:16:46Z
+16:45:21 [pskr] 16217 spots so far; feed delay 4.0 min; stopping at 16:17:00Z
+16:46:21 [pskr] 17342 spots so far; feed delay 4.2 min; stopping at 16:17:14Z
+16:47:21 [pskr] 18444 spots so far; feed delay 4.5 min; stopping at 16:17:31Z
+16:48:22 [pskr] 19505 spots so far; feed delay 4.4 min; stopping at 16:17:23Z
+16:49:22 [pskr] 20962 spots so far; feed delay 4.2 min; stopping at 16:17:13Z
+16:50:23 [pskr] 21974 spots so far; feed delay 4.4 min; stopping at 16:17:25Z
+16:51:23 [pskr] 23132 spots so far; feed delay 4.4 min; stopping at 16:17:23Z
+16:52:24 [pskr] 24506 spots so far; feed delay 4.4 min; stopping at 16:17:25Z
+16:53:24 [pskr] 25401 spots so far; feed delay 4.7 min; stopping at 16:17:41Z
+16:54:24 [pskr] 26567 spots so far; feed delay 4.9 min; stopping at 16:17:53Z
+16:55:24 [pskr] 27598 spots so far; feed delay 4.9 min; stopping at 16:17:56Z
+16:56:24 [pskr] 29065 spots so far; feed delay 5.3 min; stopping at 16:18:21Z
+16:57:24 [pskr] 29994 spots so far; feed delay 5.6 min; stopping at 16:18:38Z
+16:58:25 [pskr] 31243 spots so far; feed delay 5.9 min; stopping at 16:18:55Z
+16:59:25 [pskr] 32498 spots so far; feed delay 6.5 min; stopping at 16:19:29Z
+17:00:25 [pskr] 33610 spots so far; feed delay 6.6 min; stopping at 16:19:36Z
+17:01:01 [01 12m] done: 120 slots
+17:01:01 [02 12m] done: 119 slots
+17:01:01 [00 12m] done: 120 slots
+17:01:25 [pskr] 34708 spots so far; feed delay 6.8 min; stopping at 16:19:47Z
+17:02:11 [owrx] https://sdr.hosted.top/ 12m: 117 decodes, 1 session(s)
+17:02:11 audio done; capturing spots for 720s after the last slot, plus the feed's delay
+17:02:25 [pskr] 35770 spots so far; feed delay 7.2 min; stopping at 16:20:15Z
+17:03:25 [pskr] 36627 spots so far; feed delay 7.6 min; stopping at 16:20:37Z
+17:04:26 [pskr] 37877 spots so far; feed delay 7.6 min; stopping at 16:20:39Z
+17:05:26 [pskr] 38742 spots so far; feed delay 7.4 min; stopping at 16:20:24Z
+17:06:28 [pskr] 39520 spots so far; feed delay 7.5 min; stopping at 16:20:29Z
+17:07:28 [pskr] 40454 spots so far; feed delay 7.8 min; stopping at 16:20:49Z
+17:08:29 [pskr] 41323 spots so far; feed delay 8.1 min; stopping at 16:21:05Z
+17:09:29 [pskr] 42247 spots so far; feed delay 8.5 min; stopping at 16:21:33Z
+17:10:29 [pskr] 43108 spots so far; feed delay 8.8 min; stopping at 16:21:49Z
+17:11:29 [pskr] 43943 spots so far; feed delay 9.2 min; stopping at 16:22:11Z
+17:12:30 [pskr] 44942 spots so far; feed delay 9.7 min; stopping at 16:22:42Z
+17:13:30 [pskr] 46000 spots so far; feed delay 10.0 min; stopping at 16:23:00Z
+17:14:31 [pskr] 47013 spots so far; feed delay 10.1 min; stopping at 16:23:06Z
+17:15:31 [pskr] 48007 spots so far; feed delay 10.4 min; stopping at 16:23:27Z
+17:16:31 [pskr] 49543 spots so far; feed delay 11.1 min; stopping at 16:24:05Z
+17:17:31 [pskr] 51173 spots so far; feed delay 11.4 min; stopping at 16:24:22Z
+17:18:31 [pskr] 52255 spots so far; feed delay 10.9 min; stopping at 16:23:53Z
+17:19:31 [pskr] 53183 spots so far; feed delay 10.9 min; stopping at 16:23:56Z
+17:20:31 [pskr] 54528 spots so far; feed delay 10.8 min; stopping at 16:23:49Z
+17:21:31 [pskr] 55804 spots so far; feed delay 11.0 min; stopping at 16:23:59Z
+17:22:31 [pskr] 57099 spots so far; feed delay 11.2 min; stopping at 16:24:12Z
+17:23:31 [pskr] 58005 spots so far; feed delay 11.2 min; stopping at 16:24:15Z
+17:24:15 [pskr] done: 58458 spots -> /Users/jps/github/ft8-validation-set/runs/r13/pskr_spots.jsonl (feed delay 11.2 min)

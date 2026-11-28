@@ -1,0 +1,29 @@
+{
+ "url": "http://sdr.ukvpn.cloud:91/",
+ "type": "OpenWebRX",
+ "band": "17m",
+ "dial_hz": 18100000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "19888ef0-cac6-4416-be9d-3f1c9069dadb",
+ "profile_id": "820b119c-f2f7-4add-8a88-f4a20238c431",
+ "center_freq": 18118000,
+ "samp_rate": 1000000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 53.816701,
+  "lon": -1.723016
+ },
+ "asl": 160,
+ "location": "Bradford, ENGLAND",
+ "locator": "IO93dt",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795003447.668898,
+ "t_end_planned": 1795005341.000065
+}

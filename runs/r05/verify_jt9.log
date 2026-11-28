@@ -1,0 +1,52 @@
+spots indexed: 446353 for 3088 (band, call) pairs; reporters per band: 20m=2156, 40m=1511
+xconf pool: 37 receivers in 1 run folder(s), 73972 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_40m_oe3akb-ddns-net-8073                 40m  5929    3262    2378     146      13       6     124  99.9%
+01_40m_109-164-114-15-8073                  40m  5553    3127    2200      85      19       6     116  99.9%
+02_40m_ixworthsdr-hopto-org-8073            40m  5294    2941    2168      80      14       1      90  100.0%
+03_20m_www-dxcluster-world                  20m  4906    3030    1333     396      50      11      86  99.8%
+04_20m_erserver-ddns-net-8074               20m  3353    2075    1076     106      14       8      74  99.8%
+05_20m_thomas0177-ddns-net-8074             20m   920     629     279       2       0       2       8  99.8%
+TOTAL                                           25955   15064    9434     815     110      34     498  99.9%
+
+of checkable decodes: slot-confirmed 59.2%, xconf-only 37.1%, active-only 3.2%, repeat-only 0.4%, unconfirmed 0.1%
+in slots shared with a receiver >= 50 km away: 25955 decodes, cross-confirmed 23562 (90.8%); of 25457 checkable: slot 15064 (59.2%), confirmed (slot or xconf) 24498 (96.2%)
+slot matches only from reporters within 50 km (not counted as `slot`): 15
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+0, 02=-28, 03=+0, 04=+0, 05=+0
+
+unconfirmed:
+  00_40m_oe3akb-ddns-net-8073    261117_161145  2246.0  <...> HV5ZKY R PI28
+  00_40m_oe3akb-ddns-net-8073    261117_161330  2329.0  WP8MNC/P XF1NJI JF94
+  00_40m_oe3akb-ddns-net-8073    261117_163245  2019.0  CQ YM7KK KN90
+  00_40m_oe3akb-ddns-net-8073    261117_163545  2956.0  CQ S59ZIM NJ69
+  00_40m_oe3akb-ddns-net-8073    261117_163630  2272.0  OI7AX PA3DRQ JO32
+  00_40m_oe3akb-ddns-net-8073    261117_163730  2198.0  R6ACD R1QAV KO79
+  01_40m_109-164-114-15-8073     261117_161345  2314.0  CQ FG7XA HR46
+  01_40m_109-164-114-15-8073     261117_161830  1652.0  4W2RMZ H1YNR R KA96
+  01_40m_109-164-114-15-8073     261117_161845   398.0  3G2NHR U38RIH MQ59
+  01_40m_109-164-114-15-8073     261117_163430  1640.0  CQ UA3TFF LO14
+  01_40m_109-164-114-15-8073     261117_163430  1514.0  <...> UA9UIS NO33
+  01_40m_109-164-114-15-8073     261117_163630   648.0  CQ F4GMB JN25
+  02_40m_ixworthsdr-hopto-org-80 261117_163630  2179.0  MK9WEG 1D1JWG RR13
+  03_20m_www-dxcluster-world     261117_162715  1992.0  E93NE OH5NDY KR48
+  03_20m_www-dxcluster-world     261117_163145  1490.0  CQ 015 AD0BFY OQ69
+  03_20m_www-dxcluster-world     261117_163245  2409.0  CQ LA4ISA JP65
+  03_20m_www-dxcluster-world     261117_163630  1613.0  R3VAG RZ4AT LN28
+  03_20m_www-dxcluster-world     261117_163630  2498.0  CQ SA6DST JO67
+  03_20m_www-dxcluster-world     261117_163645  1067.0  9K2YM YO9GWW KN34
+  03_20m_www-dxcluster-world     261117_163645  2359.0  C8K YO9CX -15
+  03_20m_www-dxcluster-world     261117_163700  1666.0  SP8WB KF4THL +03
+  03_20m_www-dxcluster-world     261117_163700  1938.0  CQ ER3CT KN47
+  03_20m_www-dxcluster-world     261117_163745  1921.0  W8YV YO8TNB KN37
+  03_20m_www-dxcluster-world     261117_163800  2295.0  UR5SD UX5WF KN19
+  04_20m_erserver-ddns-net-8074  261117_160930  1853.0  CQ_FXYL NU4FAT 559 6009
+  04_20m_erserver-ddns-net-8074  261117_161615   400.0  MM4VUJ/P WH6MGB/P LC06
+  04_20m_erserver-ddns-net-8074  261117_162630  2737.0  <...> YU1EEF KN01
+  04_20m_erserver-ddns-net-8074  261117_163145  2351.0  5R8IC HB9CEV JN47
+  04_20m_erserver-ddns-net-8074  261117_163300  1596.0  H84GTM JV5TKX QE89
+  04_20m_erserver-ddns-net-8074  261117_163345   915.0  CQ W3MIK FN20
+  04_20m_erserver-ddns-net-8074  261117_163530  1647.0  DH6BH KF4THL RR73
+  04_20m_erserver-ddns-net-8074  261117_163545  1403.0  CQ F6GXI JN33
+  05_20m_thomas0177-ddns-net-807 261117_161200   789.0  G07QBD/P B41IZA RD82
+  05_20m_thomas0177-ddns-net-807 261117_162515  1006.0  CQ N84RHC OP42

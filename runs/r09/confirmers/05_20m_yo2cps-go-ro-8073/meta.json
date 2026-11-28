@@ -1,0 +1,29 @@
+{
+ "url": "http://yo2cps.go.ro:8073/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.123",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.123",
+ "sdr_id": "299b853f-b39f-4744-ae29-1f4bca21e3aa",
+ "profile_id": "20m",
+ "center_freq": 14200000,
+ "samp_rate": 2048000,
+ "audio_compression": "adpcm",
+ "max_clients": 10,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 45.863523648352725,
+  "lon": 22.89565117516746
+ },
+ "asl": 187,
+ "location": "Deva, Romania",
+ "locator": "KN15ku",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794981805.39418,
+ "t_end_planned": 1794983696.000208
+}

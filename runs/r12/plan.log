@@ -1,0 +1,34 @@
+20:55:28 65 fresh Kiwis pass status and location checks (of 217 sites)
+20:55:28 probing 51 (Kiwi, band) pairs on 49 Kiwis (1 in AF, every suitable band)
+20:56:49   0-30 MHz SDR, EA8BFK, Fuerteventura, Can (AF) 40m: 70 decodes
+20:56:49   0-30 MHz SDR, EA8BFK, Fuerteventura, Can (AF) 30m: 35 decodes
+20:56:49   0-30 MHz SDR, EA8BFK, Fuerteventura, Can (AF) 20m: 53 decodes
+20:56:49 band 40m: 1 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR, EA8B(29,-14)
+20:56:49 band 30m: 4 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR, EA8B(29,-14), emeraldsdr | Carlo(53,-7), 0-30 MHz SDR | Pur(53,5), 0-30 MHz SDR, EA2R(43,-3)
+20:56:49 band 20m: 2 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR, EA8B(29,-14), PD0DH - KiwiSDR - (52,4)
+20:56:49 band 30m: 3 Kiwis, 40 probe decodes/slot
+20:56:49 band 40m: relaxed AF group of 1, 70 probe decodes/slot
+20:56:49 chosen 30m     20  http://emeraldsdr.ddns.net:8073/  emeraldsdr | Carlow, Ireland
+20:56:49 chosen 30m     11  http://92.108.29.14:8073/  0-30 MHz SDR | Purmerend, Netherlands
+20:56:49 chosen 30m      9  http://kiwi.ea2rcf.org:8073/  0-30 MHz SDR, EA2RCF Radioclub Foronda. 
+20:56:49 chosen 40m     70  http://ea8bfk.ddns.net:8073/  0-30 MHz SDR, EA8BFK, Fuerteventura, Can
+20:59:03 scan: 426 instances, 21 live (instance, band) pairs on ['30m', '40m']
+20:59:03 confirmer 30m  0/20  http://sv1cmg.no-ip.org:8073/
+20:59:03 confirmer 30m  2/5  https://openwebrx.zl3bcj.duckdns.org/
+20:59:03 confirmer 40m  0/20  http://176.128.152.202:8073/
+20:59:03 confirmer 40m  0/20  http://nc-home.tgws.de:8773/
+20:59:03 confirmer 40m  4/20  http://sdr.ukvpn.cloud:91/
+20:59:03 confirmer 40m  7/40  http://sdrkosutnjak.321.rs:8073/
+20:59:03 confirmer 40m  1/5  http://thomas0177.ddns.net:8077/
+20:59:03 confirmer 40m  0/20  https://14alt266.freeboxos.fr/openwebrx/
+20:59:03 confirmer 40m  2/15  https://3.websdr.jestok.com/
+20:59:03 confirmer 40m  3/12  https://ec5m.ddns.net/
+20:59:03 confirmer 40m  0/7  https://openwebrx.iv3hqc.it/
+20:59:03 confirmer 40m  2/10  https://sdr-1.giarel.li/
+20:59:03 confirmer 40m  22/100  https://sdr-serpuhov.ru/
+20:59:03 confirmer 40m  0/20  https://sdr.henry.lan64.de/
+20:59:03 confirmer 40m  4/32  https://sdr.pajadam.me/
+20:59:03 confirmer 40m  0/10  https://sdr.s59ekl.si/
+20:59:03 confirmer 40m  0/20  https://sdr.wireless-access.de:9078/
+20:59:03 confirmer 40m  2/100  https://ub3aww.ru:8073/
+20:59:03 18 confirmers on ['30m', '40m']

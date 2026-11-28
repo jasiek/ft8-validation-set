@@ -1,0 +1,29 @@
+{
+ "url": "http://oh6kk.dy.fi:8073/",
+ "type": "OpenWebRX",
+ "band": "80m",
+ "dial_hz": 3573000,
+ "version": "v1.2.101",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.101",
+ "sdr_id": "49835bbc-ca42-420d-8875-52003c7f3103",
+ "profile_id": "c315b365-7c1f-4711-816d-43de9d3d7c9c",
+ "center_freq": 3650000,
+ "samp_rate": 2000000,
+ "audio_compression": "adpcm",
+ "max_clients": 5,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 63.864949,
+  "lon": 23.158584
+ },
+ "asl": 20,
+ "location": "Kokkola, Finland",
+ "locator": "KP13nu",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938674.80917,
+ "t_end_planned": 1794940571.0084627
+}

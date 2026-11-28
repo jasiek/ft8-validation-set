@@ -1,0 +1,29 @@
+{
+ "url": "https://owrxp.ng5p.com/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "rtlsdr-c",
+ "profile_id": "8095b15e-9394-4f36-abb4-7fc8e1949b73",
+ "center_freq": 14175000,
+ "samp_rate": 1024000,
+ "audio_compression": "adpcm",
+ "max_clients": 10,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 34.81,
+  "lon": -92.21
+ },
+ "asl": 166,
+ "location": "Sherwood, Arkansas USA",
+ "locator": "EM34vt",
+ "session_timeout": 28800,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931672.125856,
+ "t_end_planned": 1794933566.001283
+}

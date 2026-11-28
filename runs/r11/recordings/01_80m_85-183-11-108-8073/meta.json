@@ -1,0 +1,23 @@
+{
+ "station": "DF3LZ, KiwiSDR1 | Hamburg, Germany, 33m T2FD ",
+ "lat": 53.452118,
+ "lon": 10.221034,
+ "label": "DF3LZ, KiwiSDR1 | Hamburg, Germany, 33m T2FD ",
+ "version": "1.902.0",
+ "url": "http://85.183.11.108:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO53CK",
+ "gps_good": "5",
+ "loc_check": "2 km from JO53CK centre (limit 14)",
+ "band": "80m",
+ "probe_decodes": 44,
+ "probe_sample": [
+  "185745   9 -0.7 1498 ~  CQ SQ4KBF KO13",
+  "185745  10  0.1  937 ~  RX4SA SQ4FDK -20",
+  "185745   0  0.3  247 ~  CQ RX6AOB KN94",
+  "185745  20  0.1  756 ~  DO9SAM DF7PX RRR",
+  "185745  12  0.2  652 ~  RW3YS SP9EVL JO90"
+ ],
+ "freq_khz": 3573.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r11/recordings/01_80m_85-183-11-108-8073"
+}

@@ -1,0 +1,29 @@
+{
+ "url": "http://sdr.22dx.ru:8073/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "3ad1b0b7-7be9-4a25-9e56-22b154352da6",
+ "profile_id": "9bf8c49e-0294-4720-82b4-dfa2921e9d59",
+ "center_freq": 7182000,
+ "samp_rate": 384000,
+ "audio_compression": "none",
+ "max_clients": 20,
+ "users_before": 2,
+ "lat_lon": {
+  "lat": 53.305591097949566,
+  "lon": 83.62543249158075
+ },
+ "asl": 221,
+ "location": "Barnaul, Russia",
+ "locator": "NO13th",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938680.569619,
+ "t_end_planned": 1794940571.0197098
+}

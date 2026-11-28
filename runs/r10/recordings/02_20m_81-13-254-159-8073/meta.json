@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz Loop 95m , HB9EXC, Switzerland",
+ "lat": 46.1351,
+ "lon": 7.116,
+ "label": "0-30 MHz Loop 95m , HB9EXC, Switzerland",
+ "version": "1.902.0",
+ "url": "http://81.13.254.159:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN36nd",
+ "gps_good": "5",
+ "loc_check": "1 km from JN36nd centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 28,
+ "probe_sample": [
+  "120100  14  1.5 2606 ~  F1CCQ YT3BL -05",
+  "120100   2  0.3  422 ~  CQ 2E1HAT JO01",
+  "120100   6 -0.2 1815 ~  CQ EC3A JN00",
+  "120100   0  0.1 2207 ~  RJ3DC YO8VD -11",
+  "120100  -5  0.1 1996 ~  <...> G4UJS -01"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/02_20m_81-13-254-159-8073"
+}

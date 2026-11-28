@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, W3PIE Receiver #1, Uniontown, Western Pennsylvania, USA",
+ "lat": 39.869629,
+ "lon": -79.63939,
+ "label": "0-30 MHz SDR, W3PIE Receiver #1, Uniontown, Western Pennsylvania, USA",
+ "version": "1.902.0",
+ "url": "http://w3piesdr.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "FM09eu",
+ "gps_good": "1",
+ "loc_check": "2 km from FM09eu centre (limit 14)",
+ "band": "30m",
+ "probe_decodes": 20,
+ "probe_sample": [
+  "000045   8  0.1  832 ~  CQ VO1ANJ GN37",
+  "000045  -9  0.2 1559 ~  IZ5WTV K8NK -18",
+  "000045  -1  0.4 1224 ~  YS1CH F4FTV R-08",
+  "000045   9  0.1  346 ~  KK7ZEQ KE0KKD -17",
+  "000045  -8  0.4 1126 ~  CQ N7ILO DM65"
+ ],
+ "freq_khz": 10136.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r08/recordings/04_30m_w3piesdr-ddns-net-8073"
+}

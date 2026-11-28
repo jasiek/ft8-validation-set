@@ -1,0 +1,29 @@
+{
+ "url": "http://9v1kg.bpmsg.com:8074/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.126",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.126",
+ "sdr_id": "airspy",
+ "profile_id": "da3899d9-4998-43c8-b685-e2b5afb69a2b",
+ "center_freq": 7150000,
+ "samp_rate": 384000,
+ "audio_compression": "adpcm",
+ "max_clients": 5,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 1.3380940152160417,
+  "lon": 103.93432292412575
+ },
+ "asl": 50,
+ "location": "Singapore",
+ "locator": "OJ11xi",
+ "session_timeout": 2700,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931672.3148742,
+ "t_end_planned": 1794933566.0001774
+}

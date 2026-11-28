@@ -1,0 +1,23 @@
+{
+ "station": "KF2DA KiwiSDR 2 | Elmira, NY",
+ "lat": 42.08,
+ "lon": -76.82,
+ "label": "KF2DA KiwiSDR 2 | Elmira, NY",
+ "version": "1.902.0",
+ "url": "http://kf2da.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "FN12ob",
+ "gps_good": "8",
+ "loc_check": "3 km from FN12ob centre (limit 14)",
+ "band": "10m",
+ "probe_decodes": 21,
+ "probe_sample": [
+  "170130  19  0.3 2376 ~  Z21ML K5XI DM52",
+  "170130 -16  0.3 1859 ~  Z21ML W7VA -17",
+  "170130 -11  0.3 1407 ~  CQ CT7AUT IM67",
+  "170130   6  0.6 2520 ~  K5TC <...> -15",
+  "170130 -15  0.4 1692 ~  CQ EA2JE IN92"
+ ],
+ "freq_khz": 28074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r06/recordings/00_10m_kf2da-ddns-net-8073"
+}

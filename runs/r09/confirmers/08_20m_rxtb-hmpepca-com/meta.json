@@ -1,0 +1,29 @@
+{
+ "url": "https://rxtb.hmpepca.com/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "rtlsdr",
+ "profile_id": "20m_ft8",
+ "center_freq": 14074000,
+ "samp_rate": 256000,
+ "audio_compression": "adpcm",
+ "max_clients": 5,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 20.436529753168806,
+  "lon": 106.4561539512476
+ },
+ "asl": 15,
+ "location": "Hung Yen, Vietnam",
+ "locator": "OL30fk",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794981799.5150871,
+ "t_end_planned": 1794983696.002753
+}

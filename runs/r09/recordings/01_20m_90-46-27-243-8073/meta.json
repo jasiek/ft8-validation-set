@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, VICTOR DELTA PARIS FRANCE",
+ "lat": 48.740203,
+ "lon": 2.561324,
+ "label": "0-30 MHz SDR, VICTOR DELTA PARIS FRANCE",
+ "version": "1.902.0",
+ "url": "http://90.46.27.243:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN18gr",
+ "gps_good": "2",
+ "loc_check": "2 km from JN18gr centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 10,
+ "probe_sample": [
+  "060030   1  0.1  768 ~  RA0ZIH R6ML 73",
+  "060030  -6  0.1  429 ~  UB6ZDJ D44JB -21",
+  "060030  -8  0.1 2472 ~  CQ UN0GY MN83",
+  "060030   1 -0.6  632 ~  US5MUW UA6AFS LN05",
+  "060030  15  0.1 2820 ~  F4NBB UZ5CA RR73"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r09/recordings/01_20m_90-46-27-243-8073"
+}

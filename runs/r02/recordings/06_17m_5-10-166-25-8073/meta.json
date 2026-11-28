@@ -1,0 +1,27 @@
+{
+ "url": "http://5.10.166.25:8073/",
+ "type": "KiwiSDR",
+ "band": "17m",
+ "freq_khz": 18100.0,
+ "station": "0,5-30 MHz SDR, Bad M\u00fcnstereifel",
+ "lat": 50.612055,
+ "lon": 6.822181,
+ "grid": "JO30jo",
+ "gps_good": "0",
+ "gps_enabled": null,
+ "callsign": null,
+ "probe_decodes": 32,
+ "probe_sample": [
+  "115300  14  0.3  828 ~  R9FDE R2AL 73",
+  "115300  11  0.3 2551 ~  R9ODK RD3FY 73",
+  "115300  15 -0.1 2301 ~  N1NK SP4AZN R-06",
+  "115300  19  0.1  552 ~  CQ UX7QV KN29",
+  "115300  12  1.4 1179 ~  CQ R3XDT KO84"
+ ],
+ "loc_check": "2 km from JO30jo centre (limit 14)",
+ "relaxed_group": null,
+ "passband_hz": [
+  200,
+  3000
+ ]
+}

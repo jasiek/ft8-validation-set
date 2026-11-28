@@ -1,0 +1,23 @@
+{
+ "station": "Fenu-Radio Kiwi2-SDR | Kefikon / Switzerland",
+ "lat": 47.54825,
+ "lon": 8.830744,
+ "label": "Fenu-Radio Kiwi2-SDR | Kefikon / Switzerland",
+ "version": "1.902.0",
+ "url": "http://fenuradio-kiwi2.ddns.net:8074/",
+ "type": "KiwiSDR",
+ "grid": "JN47jn",
+ "gps_good": "3",
+ "loc_check": "3 km from JN47jn centre (limit 14)",
+ "band": "40m",
+ "probe_decodes": 67,
+ "probe_sample": [
+  "180145  -1  0.1 1501 ~  XV9B RJ3DC KO95",
+  "180145   3  0.1  963 ~  OH3OJ LZ2EW KN13",
+  "180145   5  0.1 1741 ~  LZ1DPP EA1Z -19",
+  "180145  16  0.8 2841 ~  TA4SSK HA5VZ RR73",
+  "180145  13  0.1  697 ~  A65DF OK2YT JN88"
+ ],
+ "freq_khz": 7074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r07/recordings/00_40m_fenuradio-kiwi2-ddns-net-8074"
+}

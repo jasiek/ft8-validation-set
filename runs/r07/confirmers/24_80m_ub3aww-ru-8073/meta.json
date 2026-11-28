@@ -1,0 +1,29 @@
+{
+ "url": "https://ub3aww.ru:8073/",
+ "type": "OpenWebRX",
+ "band": "80m",
+ "dial_hz": 3573000,
+ "version": "v1.2.113",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.113",
+ "sdr_id": "97d3d0ff-02ae-4f0e-951a-59796c4fbd7c",
+ "profile_id": "9dd280b2-fa5b-4e84-b232-185dda833109",
+ "center_freq": 3900000,
+ "samp_rate": 2048000,
+ "audio_compression": "adpcm",
+ "max_clients": 100,
+ "users_before": 2,
+ "lat_lon": {
+  "lat": 55.9462022066859,
+  "lon": 36.50373666149901
+ },
+ "asl": 236,
+ "location": "Pervomayskoe, Moscow Region, Russia",
+ "locator": "KO85gw",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938677.541831,
+ "t_end_planned": 1794940571.000156
+}

@@ -1,0 +1,29 @@
+{
+ "url": "https://bn-rx.bluecylabs.com/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "rtlsdr",
+ "profile_id": "20m_ft8",
+ "center_freq": 14074000,
+ "samp_rate": 250000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 21.0008471,
+  "lon": 106.2047978
+ },
+ "asl": 20,
+ "location": "Bac Ninh, Vietnam",
+ "locator": "OL31ca",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931672.533155,
+ "t_end_planned": 1794933566.0004408
+}

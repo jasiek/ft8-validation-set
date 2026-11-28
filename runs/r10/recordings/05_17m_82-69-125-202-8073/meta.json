@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, G3XOU | Tavistock, Devon, UK",
+ "lat": 50.53,
+ "lon": -4.13,
+ "label": "0-30 MHz SDR, G3XOU | Tavistock, Devon, UK",
+ "version": "1.902.0",
+ "url": "http://82.69.125.202:8073/",
+ "type": "KiwiSDR",
+ "grid": "IO70WM",
+ "gps_good": "5",
+ "loc_check": "1 km from IO70WM centre (limit 14)",
+ "band": "17m",
+ "probe_decodes": 34,
+ "probe_sample": [
+  "120100   1  0.4 2163 ~  CQ K4EM EM83",
+  "120100  16  0.1 1538 ~  S55X EA5BM R+13",
+  "120100  24  0.2  638 ~  RC6OG EA5SW R-01",
+  "120100  -3  0.5  291 ~  G4PMZ OE6AKD RRR",
+  "120100   1  0.1 1987 ~  <...> HA/G4RCR"
+ ],
+ "freq_khz": 18100.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/05_17m_82-69-125-202-8073"
+}

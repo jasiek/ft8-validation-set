@@ -1,0 +1,29 @@
+{
+ "url": "http://sv1cmg.no-ip.org:8073/",
+ "type": "OpenWebRX",
+ "band": "30m",
+ "dial_hz": 10136000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "10d35a7b-cfc5-4282-a5d2-6861330a2a33",
+ "profile_id": "d70269fb-4efb-4b29-8be8-eff7b38e8c6c",
+ "center_freq": 10000000,
+ "samp_rate": 2400000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 38.89609,
+  "lon": 22.47462
+ },
+ "asl": 30,
+ "location": "Lamia, HELLAS",
+ "locator": "KM18fv",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795031979.26316,
+ "t_end_planned": 1795033856.000127
+}

@@ -1,0 +1,27 @@
+{
+ "url": "http://f1jeksdr1.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "band": "15m",
+ "freq_khz": 21074.0,
+ "station": "15 kHz-30 MHz KiwiSDR2 - F1JEK/P - France - DX-500 active antenna.",
+ "lat": 45.79,
+ "lon": 0.65,
+ "grid": "JN05hs",
+ "gps_good": "7",
+ "gps_enabled": null,
+ "callsign": null,
+ "probe_decodes": 52,
+ "probe_sample": [
+  "115300  16  0.1 1872 ~  M8LBY SP9AWP JO90",
+  "115300  17 -0.6 2974 ~  9A5ZD UA3QNA -09",
+  "115300   4 -0.5  869 ~  ON7DE R7AW -15",
+  "115300  18  0.1 2351 ~  EA3GFA YL2GJX KO26",
+  "115300  23  0.2  997 ~  4X5AJ SP6M 73"
+ ],
+ "loc_check": "3 km from JN05hs centre (limit 14)",
+ "relaxed_group": null,
+ "passband_hz": [
+  200,
+  3000
+ ]
+}

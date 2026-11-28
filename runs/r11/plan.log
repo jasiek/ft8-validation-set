@@ -1,0 +1,27 @@
+19:57:35 77 fresh Kiwis pass status and location checks (of 224 sites)
+19:57:35 probing 48 (Kiwi, band) pairs
+19:58:12 band 160m: 3 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR | DL3(54,11), S53A | Polsece Slo(46,14), 0-30 MHz SDR | Jen(51,12)
+19:58:12 band 80m: 6 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR | Wel(48,14), DF3LZ, KiwiSDR1 | (53,10), IZ2442SWL 0.0-30.0(46,9), 0-32 MHz SDR | Man(52,12), HB3YQQ / CHOCO69 \(46,7), F1UBL - JN08 near (49,2)
+19:58:12 band 80m: 4 Kiwis, 177 probe decodes/slot
+19:58:12 band 160m: 3 Kiwis, 31 probe decodes/slot
+19:58:12 no Kiwi in AF passed; no relaxed group
+19:58:12 chosen 80m     48  http://witikiwi.ddns.net:8073/  0-30 MHz SDR | Wels AT
+19:58:12 chosen 80m     44  http://85.183.11.108:8073/  DF3LZ, KiwiSDR1 | Hamburg, Germany, 33m 
+19:58:12 chosen 80m     43  http://internal.croci.it:8073/  IZ2442SWL 0.0-30.0 MHz SDR | Capiago Int
+19:58:12 chosen 80m     42  http://kiwisdr.servepics.com:8073/  0-32 MHz SDR | ManuSDR | GERWISCH, GERMA
+19:58:12 chosen 160m    16  http://pdbh2d76wb7bt5z2.myfritz.net:8073/  0-30 MHz SDR | DL3ZID    Schwerin
+19:58:12 chosen 160m    10  http://89.212.54.101:8073/  S53A | Polsece Slovenia 900m ASL
+19:58:12 chosen 160m     5  http://kiwisdr.ddnss.de:8073/  0-30 MHz SDR | Jena Germany
+20:00:19 scan: 427 instances, 14 live (instance, band) pairs on ['160m', '80m']
+20:00:19 confirmer 160m 1/5  http://oh6kk.dy.fi:8073/
+20:00:19 confirmer 80m  5/20  http://90.187.72.177:8073/
+20:00:19 confirmer 80m  0/20  http://nc-home.tgws.de:8773/
+20:00:19 confirmer 80m  1/5  http://radio.nkpa.co.uk/
+20:00:19 confirmer 80m  0/5  http://thomas0177.ddns.net:8077/
+20:00:19 confirmer 80m  0/10  http://yo2cps.go.ro:8073/
+20:00:19 confirmer 80m  26/100  https://sdr-serpuhov.ru/
+20:00:19 confirmer 80m  3/32  https://sdr.pajadam.me/
+20:00:19 confirmer 80m  0/20  https://sdr.wireless-access.de:9078/
+20:00:19 confirmer 80m  1/100  https://ub3aww.ru:8073/
+20:00:19 confirmer 80m  1/10  https://waldbeere.crabdance.com/
+20:00:19 11 confirmers on ['160m', '80m']

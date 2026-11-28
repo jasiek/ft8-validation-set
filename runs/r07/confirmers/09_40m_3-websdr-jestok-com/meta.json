@@ -1,0 +1,29 @@
+{
+ "url": "https://3.websdr.jestok.com/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "a8cc9d7e-67d8-4ca6-bfb6-38d3656b0c07",
+ "profile_id": "51129d65-fbf3-4114-bd12-24cf0d44e946",
+ "center_freq": 6950000,
+ "samp_rate": 2400000,
+ "audio_compression": "adpcm",
+ "max_clients": 15,
+ "users_before": 2,
+ "lat_lon": {
+  "lat": 54.8350916408096,
+  "lon": 18.3107377988517
+ },
+ "asl": 60,
+ "location": "Jastrz\u0119bia G\u00f3ra",
+ "locator": "JO94du",
+ "session_timeout": 3600,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938701.4048781,
+ "t_end_planned": 1794940571.017645
+}

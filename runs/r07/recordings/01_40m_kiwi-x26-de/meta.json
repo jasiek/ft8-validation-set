@@ -1,0 +1,23 @@
+{
+ "station": "Kiwi 2 DB0SLF (www.x26.de) | Saalfeld/Saale",
+ "lat": 50.65,
+ "lon": 11.31,
+ "label": "Kiwi 2 DB0SLF (www.x26.de) | Saalfeld/Saale",
+ "version": "1.902.0",
+ "url": "https://kiwi.x26.de/",
+ "type": "KiwiSDR",
+ "grid": "JO50qp",
+ "gps_good": "0",
+ "loc_check": "5 km from JO50qp centre (limit 14)",
+ "band": "40m",
+ "probe_decodes": 62,
+ "probe_sample": [
+  "180145   9  0.1  775 ~  TA2EE M7PDJ -16",
+  "180145   9  0.1 1335 ~  S21SDR YO4NT RR73",
+  "180145   5  0.1 2629 ~  CQ EA5EB IM99",
+  "180145  -3  0.0 2124 ~  CQ RW3DDZ KO86",
+  "180145   9  0.1 1045 ~  <...> F4FCE JN06"
+ ],
+ "freq_khz": 7074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r07/recordings/01_40m_kiwi-x26-de"
+}

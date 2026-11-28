@@ -1,0 +1,24 @@
+{
+ "station": "0-30 MHz SDR | Fazenda S\u00e3o Francisco - Itapeva, SP - Brazil",
+ "lat": -23.704044,
+ "lon": -48.889371,
+ "label": "0-30 MHz SDR | Fazenda S\u00e3o Francisco - Itapeva, SP - Brazil",
+ "version": "1.837.0",
+ "url": "http://itapeva.websdr.com.br:8973/",
+ "type": "KiwiSDR",
+ "grid": "GG56NH",
+ "gps_good": "3",
+ "loc_check": "2 km from GG56NH centre (limit 15)",
+ "band": "20m",
+ "probe_decodes": 11,
+ "probe_sample": [
+  "000045   7  0.4 2768 ~  BD4VOJ BH4TVU -11",
+  "000045   3  0.2  997 ~  CQ PY1GB GG98",
+  "000045  12 -0.0  665 ~  CQ LU1DG GF05",
+  "000045   1  0.4 2916 ~  BG7IDX XE1TUZ DL90",
+  "000045   8  0.2  933 ~  LU7YKR W3FOX RR73"
+ ],
+ "freq_khz": 14074.0,
+ "relaxed_group": true,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r08/recordings/07_20m_itapeva-websdr-com-br-8973"
+}

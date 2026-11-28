@@ -1,0 +1,23 @@
+{
+ "station": "IZ2442SWL 0.0-30.0 MHz SDR | Capiago Intimiano, Como, Italy",
+ "lat": 45.77,
+ "lon": 9.13,
+ "label": "IZ2442SWL 0.0-30.0 MHz SDR | Capiago Intimiano, Como, Italy",
+ "version": "1.902.0",
+ "url": "http://internal.croci.it:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN45ns",
+ "gps_good": "6",
+ "loc_check": "0 km from JN45ns centre (limit 14)",
+ "band": "80m",
+ "probe_decodes": 43,
+ "probe_sample": [
+  "185745 -12 -0.8 1498 ~  CQ SQ4KBF KO13",
+  "185745  -1  0.2  653 ~  RW3YS SP9EVL JO90",
+  "185745   8  0.1 1337 ~  UE4DX 9A5BDE JN83",
+  "185745  11  0.1 2454 ~  <...> I8OHQ -10",
+  "185745  -4  0.2  322 ~  CQ RA3AV KO94"
+ ],
+ "freq_khz": 3573.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r11/recordings/02_80m_internal-croci-it-8073"
+}

@@ -1,0 +1,29 @@
+{
+ "url": "http://176.128.152.202:8073/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "sdrplay",
+ "profile_id": "b62bdb63-7fe0-450f-b223-b567bea49de8",
+ "center_freq": 7100000,
+ "samp_rate": 250000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 50.430256942752806,
+  "lon": 2.777194770354572
+ },
+ "asl": 50,
+ "location": "LIEVIN, FRANCE",
+ "locator": "JO10jk",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795031957.6331708,
+ "t_end_planned": 1795033856.0001478
+}

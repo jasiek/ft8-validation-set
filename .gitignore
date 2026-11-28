@@ -2,3 +2,6 @@
 *.wav
 *.jsonl
 __pycache__/
+
+# moved-aside UberSDR data of r01-r03 (PLAN.md 2f): kept locally, not published
+runs/*/excluded-ubersdr/

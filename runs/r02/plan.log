@@ -1,0 +1,45 @@
+12:52:21 94 fresh Kiwis pass status and location checks (of 255 sites)
+12:52:21 24 fresh UberSDR instances pass directory checks; probing their decode feeds
+12:52:54   OE3GBB-1   skimmer receiver_locator fit: 2 km over 249 decodes
+12:52:54   OE6ADD     skimmer fit impossible (0 decodes)
+12:52:54   OE2XZR     skimmer receiver_locator fit: 1 km over 126 decodes
+12:52:54   YO3IVV     skimmer receiver_locator fit: 3 km over 121 decodes
+12:52:54   AIRSDR     skimmer receiver_locator fit: 3 km over 84 decodes
+12:52:54   HB3XDC     skimmer receiver_locator fit: 2 km over 83 decodes
+12:52:54   DK0KK      skimmer receiver_locator fit: 7 km over 103 decodes
+12:52:54   DIG647     skimmer receiver_locator fit: 1 km over 78 decodes
+12:52:54   F4VTQ      skimmer receiver_locator fit: 3 km over 190 decodes
+12:52:54   HEPPEN     skimmer fit impossible (0 decodes)
+12:52:54   ON6URE-BTL skimmer receiver_locator fit: 2 km over 153 decodes
+12:52:54   ON6URE-TEL skimmer receiver_locator fit: 2 km over 200 decodes
+12:52:54   ONL-ODK    skimmer receiver_locator fit: 3 km over 168 decodes
+12:52:54   SV1BTL     skimmer fit impossible (0 decodes)
+12:52:54   M0LTE      skimmer fit impossible (0 decodes)
+12:52:54   MA3265SWL  skimmer receiver_locator fit: 2 km over 133 decodes
+12:52:54   G4KCM      skimmer receiver_locator fit: 2 km over 186 decodes
+12:52:54   M0EYT      skimmer receiver_locator fit: 2 km over 188 decodes
+12:52:54   M9PSY      skimmer fit impossible (0 decodes)
+12:52:54   GM0UDL-1   skimmer receiver_locator fit: 0 km over 189 decodes
+12:52:54   GM0UDL     skimmer receiver_locator fit: 0 km over 299 decodes
+12:52:54   GI3JMC     skimmer receiver_locator fit: 2 km over 113 decodes
+12:52:54   EA8BFK     skimmer receiver_locator fit: 0 km over 462 decodes
+12:52:54   EA8-DF4UE  skimmer receiver_locator fit: 3 km over 525 decodes
+12:52:54 19 UberSDR instances' positions agree with their skimmer's locator within 25 km
+12:52:54 probing 40 (Kiwi, band) pairs
+12:53:31 band 17m: 21 candidates with >= 5 decodes/slot: U:GM0UDL-1(58,-4), U:EA8BFK(29,-14), U:EA8-DF4UE(29,-14), K:AutreRadioAutreCul(45,1), U:OE3GBB-1(48,16), K:0,5-30 MHz SDR, Ba(51,7), K:0-30 MHz SDR | SUL(48,-3), U:ON6URE-TEL(51,3), U:G4KCM(51,-2), U:F4VTQ(49,6), U:M0EYT(51,-2), K:HF Web SDR Halle ((51,12), U:MA3265SWL(52,-1), U:ON6URE-BTL(51,3), U:ONL-ODK(51,3), K:IZ2442SWL 0.0-30.0(46,9), U:DK0KK(51,7), U:GI3JMC(55,-7), U:OE2XZR(48,13), K:DL2SBA | Fildersta(49,9), K:OE4XLC Markt Allha(47,16)
+12:53:31 band 15m: 21 candidates with >= 5 decodes/slot: U:EA8BFK(29,-14), U:EA8-DF4UE(29,-14), K:15 kHz-30 MHz Kiwi(46,1), K:F6KOH SHTSF | Le H(50,0), U:GM0UDL(58,-4), K:1.7-30 MHz SDR, HG(48,17), K: Funkclub Schlössl(47,8), U:OE3GBB-1(48,16), K:0-30 MHz SDR KiwiS(46,10), U:ON6URE-TEL(51,3), U:G4KCM(51,-2), U:YO3IVV(44,26), U:F4VTQ(49,6), U:M0EYT(51,-2), U:ONL-ODK(51,3), U:MA3265SWL(52,-1), U:GI3JMC(55,-7), U:OE2XZR(48,13), U:ON6URE-BTL(51,3), U:DK0KK(51,7), K:PA7EY SDR | Almere(52,5)
+12:53:31 band 12m: 14 candidates with >= 5 decodes/slot: U:EA8-DF4UE(29,-14), U:GM0UDL-1(58,-4), U:OE3GBB-1(48,16), K:0-30 MHz SDR, M9PS(56,-3), U:F4VTQ(49,6), U:ON6URE-TEL(51,3), U:GI3JMC(55,-7), U:M0EYT(51,-2), U:G4KCM(51,-2), U:ONL-ODK(51,3), K:Eckrot's Kiwi I, 0(51,12), U:ON6URE-BTL(51,3), U:MA3265SWL(52,-1), U:OE2XZR(48,13)
+12:53:31 band 10m: 18 candidates with >= 5 decodes/slot: U:EA8-DF4UE(29,-14), U:EA8BFK(29,-14), U:GM0UDL(58,-4), U:OE3GBB-1(48,16), K:0-30 MHz SDR, EA2R(43,-3), U:YO3IVV(44,26), U:F4VTQ(49,6), U:ON6URE-TEL(51,3), U:MA3265SWL(52,-1), U:M0EYT(51,-2), U:ONL-ODK(51,3), U:G4KCM(51,-2), U:DIG647(51,6), U:OE2XZR(48,13), K:0-30 MHz SDR, DL7A(52,13), U:GI3JMC(55,-7), U:ON6URE-BTL(51,3), U:DK0KK(51,7)
+12:53:31 band 15m: 4 receivers, 191 probe decodes/slot
+12:53:31 band 17m: 4 receivers, 141 probe decodes/slot
+12:53:31 band 10m: relaxed AF group of 1, 61 probe decodes/slot
+12:53:31 chosen 15m  KiwiSDR    52  http://f1jeksdr1.ddns.net:8073/  15 kHz-30 MHz KiwiSDR2 - F1JEK/P - Franc
+12:53:31 chosen 15m  KiwiSDR    52  http://shtsf.ddns.net:8073/  F6KOH SHTSF | Le Havre, France
+12:53:31 chosen 15m  UberSDR  48.2  https://gm0udl.tunnel.ubersdr.org/  Fortrose, Scotland, UK
+12:53:31 chosen 15m  KiwiSDR    39  http://hb9re.ddns.net:8081/   Funkclub Schlössli - HB9RE - DMR2282157
+12:53:31 chosen 17m  UberSDR  41.4  https://gm0udl-1.tunnel.ubersdr.org/  Fortrose, Scotland, UK
+12:53:31 chosen 17m  KiwiSDR    36  http://sdr.autreradioautreculture.com:8074/  AutreRadioAutreCulture 2 | TREMOLAT (24)
+12:53:31 chosen 17m  KiwiSDR    32  http://5.10.166.25:8073/  0,5-30 MHz SDR, Bad Münstereifel
+12:53:31 chosen 17m  KiwiSDR    32  http://kiwisdr56.ddns.net:8073/  0-30 MHz SDR | SULNIAC 56250 , France.
+12:53:31 chosen 10m  UberSDR  60.9  https://ea8-df4ue.tunnel.ubersdr.org/  Fuerteventura, Canary Islands
+12:53:31 64 UberSDR decode feeds as spot-only confirmers

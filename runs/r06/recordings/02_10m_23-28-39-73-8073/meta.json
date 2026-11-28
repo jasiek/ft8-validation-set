@@ -1,0 +1,23 @@
+{
+ "station": "KC3MN 0-30 MHz SDR | Duryea, Pennsylvania , USA.",
+ "lat": 41.355,
+ "lon": -75.7778,
+ "label": "KC3MN 0-30 MHz SDR | Duryea, Pennsylvania , USA.",
+ "version": "1.902.0",
+ "url": "http://23.28.39.73:8073/",
+ "type": "KiwiSDR",
+ "grid": "FN21",
+ "gps_good": "0",
+ "loc_check": "67 km from FN21 centre (limit 110)",
+ "band": "10m",
+ "probe_decodes": 10,
+ "probe_sample": [
+  "170130  -2  0.2 1372 ~  AA6GT XE2KK RR73",
+  "170130  13  0.4 2410 ~  Z21ML K5XI DM52",
+  "170130  -9  0.3 1848 ~  CQ D2UY JI64",
+  "170130   0  0.6 2556 ~  K5TC <...> -15",
+  "170130 -11  0.3 1102 ~  KK4RXE V51CO -23"
+ ],
+ "freq_khz": 28074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r06/recordings/02_10m_23-28-39-73-8073"
+}

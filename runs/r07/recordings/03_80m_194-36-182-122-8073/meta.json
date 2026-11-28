@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, HA2NA - HA2QE (GRANTE Tower), Hungary",
+ "lat": 47.753112,
+ "lon": 18.705759,
+ "label": "0-30 MHz SDR, HA2NA - HA2QE (GRANTE Tower), Hungary",
+ "version": "1.902.0",
+ "url": "http://194.36.182.122:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN97IS",
+ "gps_good": "0",
+ "loc_check": "2 km from JN97IS centre (limit 14)",
+ "band": "80m",
+ "probe_decodes": 45,
+ "probe_sample": [
+  "180145  12  0.1 1610 ~  R3DH HG8LXL R+01",
+  "180145   9  0.1 2069 ~  R3DH UA3ZQN KO90",
+  "180145  26  0.1  500 ~  SV9MBH OE2CAL -17",
+  "180145  11  0.3 2183 ~  <...> DL8MKG JO52",
+  "180145  26  0.2 2900 ~  RX1AB UA2FBW KO04"
+ ],
+ "freq_khz": 3573.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r07/recordings/03_80m_194-36-182-122-8073"
+}

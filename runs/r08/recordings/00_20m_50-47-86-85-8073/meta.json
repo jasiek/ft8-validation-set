@@ -1,0 +1,23 @@
+{
+ "station": "KG7PD Kiwi2 SDR | Lynnwood, WA USA",
+ "lat": 47.85,
+ "lon": -122.31,
+ "label": "KG7PD Kiwi2 SDR | Lynnwood, WA USA",
+ "version": "1.902.0",
+ "url": "http://50.47.86.85:8073/",
+ "type": "KiwiSDR",
+ "grid": "CN87",
+ "gps_good": "5",
+ "loc_check": "65 km from CN87 centre (limit 103)",
+ "band": "20m",
+ "probe_decodes": 47,
+ "probe_sample": [
+  "000045  -3  0.2 1500 ~  CQ N6ADL CM98",
+  "000045  13  1.2 1992 ~  CQ WC9I DM32",
+  "000045   6  0.5 2403 ~  CQ KO6MDG CM98",
+  "000045   1  0.1 2478 ~  K9BXR K7STY -07",
+  "000045   6  0.3  651 ~  WB6VEX KF0PSC -09"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r08/recordings/00_20m_50-47-86-85-8073"
+}

@@ -1,0 +1,29 @@
+{
+ "url": "https://openwebrx.zl3bcj.duckdns.org/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "rtlsdr",
+ "profile_id": "40m",
+ "center_freq": 7500000,
+ "samp_rate": 2048000,
+ "audio_compression": "adpcm",
+ "max_clients": 5,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": -43.8118,
+  "lon": 172.252
+ },
+ "asl": 27,
+ "location": "Southbridge, Canterbury, New Zealand",
+ "locator": "RE66de",
+ "session_timeout": 86400,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938674.8834372,
+ "t_end_planned": 1794940571.0001202
+}

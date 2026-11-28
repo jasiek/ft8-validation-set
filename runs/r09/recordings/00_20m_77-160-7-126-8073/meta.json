@@ -1,0 +1,23 @@
+{
+ "station": "PE1MUQ | Netherlands",
+ "lat": 52.315707,
+ "lon": 5.971058,
+ "label": "PE1MUQ | Netherlands",
+ "version": "1.902.0",
+ "url": "http://77.160.7.126:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO22xh",
+ "gps_good": "5",
+ "loc_check": "1 km from JO22xh centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 12,
+ "probe_sample": [
+  "060030 -13 -0.1 1535 ~  9H1FJ UB9MEU MO64",
+  "060030  17  0.1 2821 ~  F4NBB UZ5CA RR73",
+  "060030 -10  0.2 1443 ~  9H1FJ RX3DTN KO85",
+  "060030 -17  0.3 1995 ~  <...> R9XAC R-05",
+  "060030  -5  0.1 2472 ~  CQ UN0GY MN83"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r09/recordings/00_20m_77-160-7-126-8073"
+}

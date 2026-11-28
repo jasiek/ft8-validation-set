@@ -1,0 +1,23 @@
+{
+ "station": "Eckrot's Kiwi II, 0-30 MHz SDR, Thuringia, Germany",
+ "lat": 50.93,
+ "lon": 11.68,
+ "label": "Eckrot's Kiwi II, 0-30 MHz SDR, Thuringia, Germany",
+ "version": "1.902.0",
+ "url": "http://erserver.ddns.net:8074/",
+ "type": "KiwiSDR",
+ "grid": "JO50uw",
+ "gps_good": "2",
+ "loc_check": "2 km from JO50uw centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 31,
+ "probe_sample": [
+  "160445  -7  0.1 1489 ~  US8UW EC3A -07",
+  "160445   4  0.2 2021 ~  C8K EA5CI IM98",
+  "160445  10  0.1 1791 ~  5R8IC YO4GIY -13",
+  "160445  11  0.6 1576 ~  W9AV R7DX KN84",
+  "160445  29  0.2 2854 ~  TN8GD M0MQV IO85"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r05/recordings/04_20m_erserver-ddns-net-8074"
+}

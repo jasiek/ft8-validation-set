@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz KIWI SDR form DL0HGN/DQ1V  | Germany, Hagenow",
+ "lat": 53.402192,
+ "lon": 11.218731,
+ "label": "0-30 MHz KIWI SDR form DL0HGN/DQ1V  | Germany, Hagenow",
+ "version": "1.902.0",
+ "url": "https://kiwi.dl0hgn.ipv64.net/",
+ "type": "KiwiSDR",
+ "grid": "JO53oj",
+ "gps_good": "6",
+ "loc_check": "1 km from JO53oj centre (limit 14)",
+ "band": "17m",
+ "probe_decodes": 29,
+ "probe_sample": [
+  "120100   3  0.1 1538 ~  S55X EA5BM R+13",
+  "120100  -7  0.1 1055 ~  OZ9FF F4NLW/P -02",
+  "120100   1  0.0  954 ~  WA1TFF UB4FGK LO33",
+  "120100  27  0.1 2302 ~  CQ ES1KK KO29",
+  "120100  -4  0.2  638 ~  RC6OG EA5SW R-01"
+ ],
+ "freq_khz": 18100.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/06_17m_kiwi-dl0hgn-ipv64-net"
+}

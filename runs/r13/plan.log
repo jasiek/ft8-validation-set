@@ -1,0 +1,11 @@
+16:27:11 99 fresh Kiwis pass status and location checks (of 325 sites)
+16:27:11 probing 48 (Kiwi, band) pairs on 48 Kiwis
+16:28:04 band 12m: 5 Kiwis with >= 5 decodes/slot: skip.land #3 | Scr(30,-92), 0 - 30 MHz SDR | 🇮(52,-10), F1UBL - JN08 near (49,2), N8GA Flatfoot Kiwi(40,-84), 0-30 MHz SDR, WPC4(36,-87)
+16:28:04 band 12m: 3 Kiwis, 22 probe decodes/slot
+16:28:04 chosen 12m     12  http://skip.land:8075/  skip.land #3 | ScratchMoney's 0-30 MHz 8
+16:28:04 chosen 12m      5  http://hill.n8ga.org:8075/  N8GA Flatfoot KiwiSDR #3 | Cable, OH
+16:28:04 chosen 12m      5  http://midtn.dynu.net:8073/  0-30 MHz SDR, WPC4ALP, Middle Tennessee,
+16:30:17 scan: 423 instances, 2 live (instance, band) pairs on ['12m']
+16:30:17 confirmer 12m  0/20  https://14alt266.freeboxos.fr/openwebrx/
+16:30:17 confirmer 12m  0/5  https://sdr.hosted.top/
+16:30:17 2 confirmers on ['12m']

@@ -1,0 +1,29 @@
+{
+ "url": "http://laradiocb.ddns.me:8073/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.89",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.89",
+ "sdr_id": "d08fc139-0cbb-4112-a712-f596b0e47cdc",
+ "profile_id": "1bc51b41-6f45-4546-a0d3-f459379b540f",
+ "center_freq": 7100000,
+ "samp_rate": 1000000,
+ "audio_compression": "adpcm",
+ "max_clients": 50,
+ "users_before": 3,
+ "lat_lon": {
+  "lat": 40.71576315376277,
+  "lon": -4.1557705822241315
+ },
+ "asl": 1348,
+ "location": "\ud83d\udccd Ubicado en la Sierra de Guadarrama, Madrid",
+ "locator": "IN70wr",
+ "session_timeout": 3600,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938672.651029,
+ "t_end_planned": 1794940571.0001059
+}

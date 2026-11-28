@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR | Wels AT",
+ "lat": 48.15224,
+ "lon": 13.998464,
+ "label": "0-30 MHz SDR | Wels AT",
+ "version": "1.902.0",
+ "url": "http://witikiwi.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN68xd",
+ "gps_good": "5",
+ "loc_check": "3 km from JN68xd centre (limit 14)",
+ "band": "80m",
+ "probe_decodes": 48,
+ "probe_sample": [
+  "185745  -1 -0.8 1498 ~  CQ SQ4KBF KO13",
+  "185745   8  0.1 1337 ~  UE4DX 9A5BDE JN83",
+  "185745  -5  0.3  247 ~  CQ RX6AOB KN94",
+  "185745   3 -0.2 1217 ~  OE8PIT OK4RQ +13",
+  "185745   1  0.2  323 ~  CQ RA3AV KO94"
+ ],
+ "freq_khz": 3573.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r11/recordings/00_80m_witikiwi-ddns-net-8073"
+}

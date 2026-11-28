@@ -1,0 +1,12 @@
+07:15:25 64 fresh Kiwis pass status and location checks (of 209 sites)
+07:15:25 probing 48 (Kiwi, band) pairs on 48 Kiwis
+07:16:02 band 60m: 7 Kiwis with >= 5 decodes/slot: OH6HPS SDR, 160m h(62,26), DG0JBD Marienberg (51,13), 20 kHz - 30 MHz Ro(52,4), 0-32 MHz SDR, HB9T(47,9), F1UBL - JN08 near (49,2), 0-30 MHz SDR, M9PS(56,-3), SV8RV | Zakynthos (38,21)
+07:16:02 band 60m: 4 Kiwis, 27 probe decodes/slot
+07:16:02 chosen 60m      7  http://62.45.55.124:8073/  20 kHz - 30 MHz Roelof Bakker , pa0rdt [
+07:16:02 chosen 60m      8  https://kiwi-dg0jbd.stbach.de/  DG0JBD Marienberg Germany
+07:16:02 chosen 60m      6  http://hb9ttu.dyndns.org:8073/  0-32 MHz SDR, HB9TTU, Russikon Switzerla
+07:16:02 chosen 60m      6  http://f1ubl.ddns.net:8072/  F1UBL - JN08 near Paris - Yvelines - Fra
+07:18:09 scan: 420 instances, 2 live (instance, band) pairs on ['60m']
+07:18:09 confirmer 60m  1/20  http://sdr.ukvpn.cloud:91/
+07:18:09 confirmer 60m  1/20  https://sdr.fomitchev.net/
+07:18:09 2 confirmers on ['60m']

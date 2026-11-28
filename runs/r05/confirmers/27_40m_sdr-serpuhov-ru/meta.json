@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr-serpuhov.ru/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.119",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.119",
+ "sdr_id": "159f2e63-2eeb-427c-b793-24aea6713e36",
+ "profile_id": "25b1b224-8468-46fb-8da1-ed6bd528dc48",
+ "center_freq": 7100000,
+ "samp_rate": 1024000,
+ "audio_compression": "none",
+ "max_clients": 100,
+ "users_before": 19,
+ "lat_lon": {
+  "lat": 54.917727384972494,
+  "lon": 37.427252188946035
+ },
+ "asl": 165,
+ "location": "RUSSIA, Serpuhov",
+ "locator": "KO84rw",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931667.2349381,
+ "t_end_planned": 1794933566.000284
+}

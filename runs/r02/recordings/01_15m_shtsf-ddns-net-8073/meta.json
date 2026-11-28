@@ -1,0 +1,27 @@
+{
+ "url": "http://shtsf.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "band": "15m",
+ "freq_khz": 21074.0,
+ "station": "F6KOH SHTSF | Le Havre, France",
+ "lat": 49.51,
+ "lon": 0.16,
+ "grid": "JN09bm",
+ "gps_good": "5",
+ "gps_enabled": null,
+ "callsign": null,
+ "probe_decodes": 52,
+ "probe_sample": [
+  "115300  19  0.1 1763 ~  DL4BBY <...> -08",
+  "115300  16  0.1 2826 ~  F4IRX TA2LE -10",
+  "115300   6  0.1 2351 ~  EA3GFA YL2GJX KO26",
+  "115300   6  0.1 1172 ~  2E0TZW <...> -09",
+  "115300   5  0.1 2560 ~  W3EWL SM7HZK JO76"
+ ],
+ "loc_check": "3 km from JN09bm centre (limit 14)",
+ "relaxed_group": null,
+ "passband_hz": [
+  200,
+  3000
+ ]
+}

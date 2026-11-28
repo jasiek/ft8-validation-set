@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR | Purmerend, Netherlands",
+ "lat": 52.5021,
+ "lon": 4.98509,
+ "label": "0-30 MHz SDR | Purmerend, Netherlands",
+ "version": "1.902.0",
+ "url": "http://92.108.29.14:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO22LM",
+ "gps_good": "5",
+ "loc_check": "3 km from JO22LM centre (limit 14)",
+ "band": "30m",
+ "probe_decodes": 11,
+ "probe_sample": [
+  "195530   6  0.3 2387 ~  VK6IR F5DBT R-07",
+  "195530  -6 -0.1 1656 ~  M7CWF EA3KK JN01",
+  "195530   5  0.2 2012 ~  M7CWF IK4UPK 73",
+  "195530  -4  0.1 2471 ~  VK6IR 9A7KT JN85",
+  "195530 -11  0.1  470 ~  VK6IR IZ2EID JN34"
+ ],
+ "freq_khz": 10136.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r12/recordings/01_30m_92-108-29-14-8073"
+}

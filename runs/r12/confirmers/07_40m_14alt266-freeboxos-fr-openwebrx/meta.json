@@ -1,0 +1,29 @@
+{
+ "url": "https://14alt266.freeboxos.fr/openwebrx/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "airspy",
+ "profile_id": "40m",
+ "center_freq": 7100000,
+ "samp_rate": 768000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 43.6228932497094,
+  "lon": 7.04648735875531
+ },
+ "asl": 165,
+ "location": "Sophia-Antipolis, France",
+ "locator": "JN33mo",
+ "session_timeout": 600,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795031960.551796,
+ "t_end_planned": 1795033856.003711
+}

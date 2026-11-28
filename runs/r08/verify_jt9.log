@@ -1,0 +1,36 @@
+spots indexed: 336413 for 1803 (band, call) pairs; reporters per band: 20m=1845, 30m=952
+xconf pool: 16 receivers in 1 run folder(s), 23518 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_20m_50-47-86-85-8073                     20m  4603    3670     706     198       0       3      26  99.9%
+01_20m_73-66-163-172-8073                   20m  4825    3775     826     171       0       4      49  99.9%
+02_20m_km6cq-hopto-org-8073                 20m  2324    1765     491      43       0       1      24  100.0%
+03_30m_108-36-83-213-8073                   30m  2536    1773     601     146       0       1      15  100.0%
+04_30m_w3piesdr-ddns-net-8073               30m  1743    1213     507      11       0       1      11  99.9%
+05_30m_74-114-21-161-8073                   30m  1424     973     393      48       0       1       9  99.9%
+06_30m_75-189-217-152-8073                  30m   948     657     267      21       0       1       2  99.9%
+07_20m_itapeva-websdr-com-br-8973           20m  2185    1670     364      95       1       4      51  99.8%
+TOTAL                                           20588   15496    4155     733       1      16     187  99.9%
+
+of checkable decodes: slot-confirmed 76.0%, xconf-only 20.4%, active-only 3.6%, repeat-only 0.0%, unconfirmed 0.1%
+in slots shared with a receiver >= 50 km away: 20588 decodes, cross-confirmed 16999 (82.6%); of 20401 checkable: slot 15496 (76.0%), confirmed (slot or xconf) 19651 (96.3%)
+slot matches only from reporters within 50 km (not counted as `slot`): 18
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+68, 02=+0, 03=+0, 04=+0, 05=+0, 06=+0, 07=+0
+
+unconfirmed:
+  00_20m_50-47-86-85-8073        261118_001130  2523.0  1O8HDB N26LIA FE64
+  00_20m_50-47-86-85-8073        261118_002300  1501.0  CQ W9XYZ EN37
+  00_20m_50-47-86-85-8073        261118_003215   502.0  LS5VML CD6VEE FA52
+  01_20m_73-66-163-172-8073      261118_000500   294.0  CQ D99EOM ME54
+  01_20m_73-66-163-172-8073      261118_000615   589.0  D1SLR LU3QRQ IO51
+  01_20m_73-66-163-172-8073      261118_001045  1834.0  CQ AQLG KD6TUE HP65
+  01_20m_73-66-163-172-8073      261118_002245  1834.0  0H4YWH P26HRP R 579 3574
+  02_20m_km6cq-hopto-org-8073    261118_002300   347.0  WV1AKV/P M03NRY/P R DF22
+  03_30m_108-36-83-213-8073      261118_001000  1759.0  FP0VNZ 0I0CMU 12A WPA
+  04_30m_w3piesdr-ddns-net-8073  261118_000800   894.0  H1AAK 3U5GWJ R RL48
+  05_30m_74-114-21-161-8073      261118_002630   769.0  CQ A3KOK AA82
+  06_30m_75-189-217-152-8073     261118_002115  1977.0  <...> YU7VBD 549 0589
+  07_20m_itapeva-websdr-com-br-8 261118_000830  1840.0  AJ6NQC B9AR IQ60
+  07_20m_itapeva-websdr-com-br-8 261118_001945  2697.0  7V9BRC KV4MGT R 539 0300
+  07_20m_itapeva-websdr-com-br-8 261118_002230  2423.0  CQ Y50BLS RL00
+  07_20m_itapeva-websdr-com-br-8 261118_003345  1731.0  CQ EZ2RNC NO72

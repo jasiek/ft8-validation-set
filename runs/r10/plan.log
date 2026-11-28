@@ -1,0 +1,34 @@
+13:00:45 89 fresh Kiwis pass status and location checks (of 262 sites)
+13:00:45 probing 60 (Kiwi, band) pairs
+13:01:41 band 20m: 5 Kiwis with >= 5 decodes/slot: DL2SBA | Fildersta(49,9), 0-30 MHz SDR | Rot(52,5), 0-30 MHz Loop 95m (46,7), 0-30 MHz SDR,  | H(51,12), LA6LU KiwiSDR - Ch(13,100)
+13:01:41 band 12m: 5 Kiwis with >= 5 decodes/slot: OH6HPS SDR, 160m h(62,26), emeraldsdr | Carlo(53,-7), S53A | Polsece Slo(46,14), 0-30 MHz SDR | SWI(47,8), DG0JBD Marienberg (51,13)
+13:01:41 band 17m: 4 Kiwis with >= 5 decodes/slot: EI0CF Finbar O'Con(55,-7), 0-30 MHz SDR, G3XO(51,-4), 0-30 MHz KIWI SDR (53,11), PA7EY SDR | Almere(52,5)
+13:01:41 band 15m: 4 Kiwis with >= 5 decodes/slot: KiwiSDR 2 @ DO1MF/(53,10), 0-30 MHz SDR, EA2R(43,-3), 0-30 MHz SDR | DL3(54,11), 0-30 MHz SDR, JAVA(47,6)
+13:01:41 band 10m: 3 Kiwis with >= 5 decodes/slot: 0-30 MHz KiwiSDR |(55,10), F1UBL - JN08 near (49,2), SV8RV | Zakynthos (38,21)
+13:01:41 band 20m: 4 Kiwis, 111 probe decodes/slot
+13:01:41 band 17m: 4 Kiwis, 106 probe decodes/slot
+13:01:41 band 20m: relaxed AS group of 1, 6 probe decodes/slot
+13:01:41 chosen 20m     32  http://dl2sba.ddns.net:8073/  DL2SBA | Filderstadt/Germany
+13:01:41 chosen 20m     29  http://37.251.31.182:8073/  0-30 MHz SDR | Rotterdam, Feijenoord, Th
+13:01:41 chosen 20m     28  http://81.13.254.159:8073/  0-30 MHz Loop 95m , HB9EXC, Switzerland
+13:01:41 chosen 20m     22  http://alfaromeo170.myqnapcloud.com:8073/  0-30 MHz SDR,  | Halle Saale  Saxony Anh
+13:01:41 chosen 17m     35  http://malinheadkiwi.hopto.org:8073/  EI0CF Finbar O'Connor | Malin, County Do
+13:01:41 chosen 17m     34  http://82.69.125.202:8073/  0-30 MHz SDR, G3XOU | Tavistock, Devon, 
+13:01:41 chosen 17m     29  https://kiwi.dl0hgn.ipv64.net/  0-30 MHz KIWI SDR form DL0HGN/DQ1V  | Ge
+13:01:41 chosen 17m      8  http://213.10.4.86:8073/  PA7EY SDR | Almere, Netherlands
+13:01:41 chosen 20m      6  http://la6lukiwisdrth.ddns.net:8073/  LA6LU KiwiSDR - Cha-Am, Thailand (0-30 M
+13:03:54 scan: 427 instances, 16 live (instance, band) pairs on ['17m', '20m']
+13:03:54 confirmer 17m  1/20  http://sdr.ukvpn.cloud:91/
+13:03:54 confirmer 20m  2/20  http://138.118.215.154:8073/
+13:03:54 confirmer 20m  4/20  http://nc-home.tgws.de:8773/
+13:03:54 confirmer 20m  1/5  http://radio.nkpa.co.uk/
+13:03:54 confirmer 20m  0/5  http://thomas0177.ddns.net:8077/
+13:03:54 confirmer 20m  0/10  http://yo2cps.go.ro:8073/
+13:03:54 confirmer 20m  0/20  http://yu1ado.duckdns.org:443/
+13:03:54 confirmer 20m  0/20  https://bn-rx.bluecylabs.com/
+13:03:54 confirmer 20m  0/5  https://rx.xv2da.com/
+13:03:54 confirmer 20m  25/100  https://sdr-serpuhov.ru/
+13:03:54 confirmer 20m  0/4  https://sdr.vanish125.netcraze.pro/
+13:03:54 confirmer 20m  0/20  https://sdr.wireless-access.de:9078/
+13:03:54 confirmer 20m  1/100  https://ub3aww.ru:8073/
+13:03:54 13 confirmers on ['17m', '20m']

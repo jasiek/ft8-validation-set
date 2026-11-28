@@ -1,0 +1,27 @@
+{
+ "url": "http://sdr.autreradioautreculture.com:8074/",
+ "type": "KiwiSDR",
+ "band": "17m",
+ "freq_khz": 18100.0,
+ "station": "AutreRadioAutreCulture 2 | TREMOLAT (24), FRANCE",
+ "lat": 44.869416,
+ "lon": 0.835143,
+ "grid": "JN04ku",
+ "gps_good": "8",
+ "gps_enabled": null,
+ "callsign": null,
+ "probe_decodes": 36,
+ "probe_sample": [
+  "115300   7  0.2  569 ~  CQ UX7QV KN29",
+  "115300   8  0.3  846 ~  R9FDE R2AL 73",
+  "115300  13  0.3 2569 ~  R9ODK RD3FY 73",
+  "115300  -3  1.1 1690 ~  2I0EVH DL3KR 73",
+  "115300   6  0.2  672 ~  CQ RZ1AS KO59"
+ ],
+ "loc_check": "4 km from JN04ku centre (limit 14)",
+ "relaxed_group": null,
+ "passband_hz": [
+  200,
+  3000
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "station": "S53A | Polsece Slovenia 900m ASL",
+ "lat": 45.83,
+ "lon": 14.49,
+ "label": "S53A | Polsece Slovenia 900m ASL",
+ "version": "1.902.0",
+ "url": "http://89.212.54.101:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN75ft",
+ "gps_good": "8",
+ "loc_check": "3 km from JN75ft centre (limit 14)",
+ "band": "160m",
+ "probe_decodes": 10,
+ "probe_sample": [
+  "185745   7  0.3 1700 ~  OH0Z IT9GUL JM78",
+  "185745 -10  0.4 1956 ~  GU4WRP IW8EDA JN70",
+  "185745  11  0.2 2324 ~  RA9AJ DL1MEV JN58",
+  "185745  -9  0.1 1540 ~  DL0GSH SQ7KMT JO91",
+  "185745  -7  0.3 1769 ~  GM1DMC LX1JH R-10"
+ ],
+ "freq_khz": 1840.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r11/recordings/05_160m_89-212-54-101-8073"
+}

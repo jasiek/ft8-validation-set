@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr.s59ekl.si/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.2",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.2",
+ "sdr_id": "eb2cdf9e-8dd3-4dc7-aa0e-6a5d07f0911b",
+ "profile_id": "c0096b0a-aadd-4f84-9a90-5b898ef062c5",
+ "center_freq": 14200000,
+ "samp_rate": 2048000,
+ "audio_compression": "adpcm",
+ "max_clients": 10,
+ "users_before": 4,
+ "lat_lon": {
+  "lat": 46.356830335200236,
+  "lon": 15.120766413765745
+ },
+ "asl": 340,
+ "location": "Velenje, Slovenia",
+ "locator": "JN76ni",
+ "session_timeout": null,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794981797.068179,
+ "t_end_planned": 1794983696.003959
+}

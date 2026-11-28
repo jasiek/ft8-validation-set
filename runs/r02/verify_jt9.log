@@ -1,0 +1,37 @@
+spots indexed: 504912 for 3440 (band, call) pairs; reporters per band: 10m=1598, 15m=1355, 17m=964
+
+station                                    band   dec    slot  active  repeat  unconf     n/a  conf%
+00_15m_f1jeksdr1-ddns-net-8073              15m  5115    3953    1029       6       3     124  99.9%
+01_15m_shtsf-ddns-net-8073                  15m  5121    3897    1058       7       3     156  99.9%
+02_15m_gm0udl-tunnel-ubersdr-org            15m  5389    4033    1183       9       1     163  100.0%
+03_15m_hb9re-ddns-net-8081                  15m  3970    3021     823       0       1     125  100.0%
+04_17m_gm0udl-1-tunnel-ubersdr-org          17m  4387    3294    1030       0       2      61  100.0%
+05_17m_sdr-autreradioautreculture-com-8074  17m  4418    3302    1083       0       1      32  100.0%
+06_17m_5-10-166-25-8073                     17m  3630    2726     855       0       1      48  100.0%
+07_17m_kiwisdr56-ddns-net-8073              17m  3480    2616     838       0       5      21  99.9%
+08_10m_ea8-df4ue-tunnel-ubersdr-org         10m  7948    5521    2358       6       2      61  100.0%
+TOTAL                                           43458   32363   10257      28      19     791  100.0%
+
+of checkable decodes: slot-confirmed 75.9%, active-only 24.0%, repeat-only 0.1%, unconfirmed 0.0%
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+0, 02=+0, 03=+0, 04=-1, 05=+0, 06=+14, 07=+14, 08=-1
+
+unconfirmed:
+  00_15m_f1jeksdr1-ddns-net-8073 261115_120545  1137.0  <...> R8QBH/1
+  00_15m_f1jeksdr1-ddns-net-8073 261115_121230  1628.0  H20XDG WC6DAR 21D NTX
+  00_15m_f1jeksdr1-ddns-net-8073 261115_121900   478.0  OY9NCX OU1XGF R NC78
+  01_15m_shtsf-ddns-net-8073     261115_121130  1549.0  KR1WBB 9Z1BA/P R IC47
+  01_15m_shtsf-ddns-net-8073     261115_122015   554.0  JK5BDF LB9GEX GG12
+  01_15m_shtsf-ddns-net-8073     261115_122115  2128.0  CQ AW4WR AH74
+  02_15m_gm0udl-tunnel-ubersdr-o 261115_122045  1392.0  DL1NB JO30
+  03_15m_hb9re-ddns-net-8081     261115_120715  1137.0  <...> R8QBH/1
+  04_17m_gm0udl-1-tunnel-ubersdr 261115_121100  2591.0  D36ALI/P 8U8LSA PN67
+  04_17m_gm0udl-1-tunnel-ubersdr 261115_121915  1799.0  2R0CCX 7W4MZF JO90
+  05_17m_sdr-autreradioautrecult 261115_115530  2690.0  4B3KUP EA9MBG/P IN58
+  06_17m_5-10-166-25-8073        261115_122230  2179.0  IW0VZ F4FIK 539 7607
+  07_17m_kiwisdr56-ddns-net-8073 261115_115715   347.0  LU0NAX/P PN0YZM GF53
+  07_17m_kiwisdr56-ddns-net-8073 261115_115745  2600.0  SS5MPT IB2RNJ R IR52
+  07_17m_kiwisdr56-ddns-net-8073 261115_115830   825.0  CQ N76HIQ JC53
+  07_17m_kiwisdr56-ddns-net-8073 261115_120730  1371.0  CQ C16EJA LG02
+  07_17m_kiwisdr56-ddns-net-8073 261115_121415  1792.0  H29LYX IZ5IJP 549 1255
+  08_10m_ea8-df4ue-tunnel-ubersd 261115_115415  2104.0  UA6HGM PB1WB +03
+  08_10m_ea8-df4ue-tunnel-ubersd 261115_121315  1705.0  PJ8XUR AQ38 33

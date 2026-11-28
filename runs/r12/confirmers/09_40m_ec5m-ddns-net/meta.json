@@ -1,0 +1,29 @@
+{
+ "url": "https://ec5m.ddns.net/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "rtlsdr",
+ "profile_id": "d4e23085-b8cb-4f04-ae5f-21ba2c39d317",
+ "center_freq": 7105000,
+ "samp_rate": 300000,
+ "audio_compression": "adpcm",
+ "max_clients": 12,
+ "users_before": 3,
+ "lat_lon": {
+  "lat": 38.62394,
+  "lon": -0.57982
+ },
+ "asl": 785,
+ "location": "Ibi ALICANTE SPAIN",
+ "locator": "IM98ro",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795031957.232162,
+ "t_end_planned": 1795033856.001804
+}

@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR KiwiSDR | IW2KPL Franco | Antenna : Windom 7-band OFC dipole (42 mt. long, from 80 mt. to 10 mt. bands) | Bergamo, Italy | JN45TQ",
+ "lat": 45.69,
+ "lon": 9.66,
+ "label": "0-30 MHz SDR KiwiSDR | IW2KPL Franco | Antenna : Windom 7-band OFC dipole (42 mt. long, from 80 mt. to 10 mt. bands) | Bergamo, Italy | JN45TQ",
+ "version": "1.902.0",
+ "url": "http://www.dxcluster.world/",
+ "type": "KiwiSDR",
+ "grid": "JN45TQ",
+ "gps_good": "4",
+ "loc_check": "3 km from JN45TQ centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 49,
+ "probe_sample": [
+  "160445 -14  0.1 1489 ~  US8UW EC3A -07",
+  "160445  25  0.2 2853 ~  TN8GD M0MQV IO85",
+  "160445  -4  0.1 1428 ~  OE3RWR EA1AS +04",
+  "160445   7  0.1  834 ~  5R8IC G4SJG IO92",
+  "160445  -1  0.2 1955 ~  F1CCQ <...> -14"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r05/recordings/03_20m_www-dxcluster-world"
+}

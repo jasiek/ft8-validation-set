@@ -1,0 +1,29 @@
+{
+ "url": "http://ea8ee.ddns.net:8073/",
+ "type": "OpenWebRX",
+ "band": "10m",
+ "dial_hz": 28074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "sdrplay",
+ "profile_id": "73bc83c7-93e5-4956-8cd7-8c64b704bc5d",
+ "center_freq": 27555000,
+ "samp_rate": 2000000,
+ "audio_compression": "adpcm",
+ "max_clients": 4,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 27.76307141772238,
+  "lon": -15.60191184930471
+ },
+ "asl": 70,
+ "location": "Gran Canaria Island",
+ "locator": "IL27es",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794935065.579496,
+ "t_end_planned": 1794936956.000415
+}

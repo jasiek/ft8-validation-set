@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr.surrealservers.net/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.121",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.121",
+ "sdr_id": "c7fa7980-1e86-49ff-9f39-6dbfefd3b1b3",
+ "profile_id": "b08e965e-39e6-452f-bd11-be442c76a4c9",
+ "center_freq": 14300000,
+ "samp_rate": 2400000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 37.39837482690734,
+  "lon": -79.18129126969339
+ },
+ "asl": 630,
+ "location": "Lynchburg",
+ "locator": "FM07jj",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931675.578141,
+ "t_end_planned": 1794933566.000152
+}

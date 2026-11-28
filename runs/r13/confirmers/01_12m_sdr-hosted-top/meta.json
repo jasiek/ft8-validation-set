@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr.hosted.top/",
+ "type": "OpenWebRX",
+ "band": "12m",
+ "dial_hz": 24915000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "0254dcc8-4f1c-4f26-997d-c45ae63039e7",
+ "profile_id": "d508e6bc-dda8-4126-a46b-4b665c08a849",
+ "center_freq": 24840000,
+ "samp_rate": 912000,
+ "audio_compression": "adpcm",
+ "max_clients": 5,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 43.340361448567165,
+  "lon": 25.00687087719175
+ },
+ "asl": 144,
+ "location": "Kamenets, Pleven, Bulgaria",
+ "locator": "KN23mi",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795102243.611584,
+ "t_end_planned": 1795104131.0001779
+}

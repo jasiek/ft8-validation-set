@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR | Jena Germany",
+ "lat": 50.93,
+ "lon": 11.57,
+ "label": "0-30 MHz SDR | Jena Germany",
+ "version": "1.902.0",
+ "url": "http://kiwisdr.ddnss.de:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO50sw",
+ "gps_good": "7",
+ "loc_check": "2 km from JO50sw centre (limit 14)",
+ "band": "160m",
+ "probe_decodes": 5,
+ "probe_sample": [
+  "185745  -4  0.3 1700 ~  OH0Z IT9GUL JM78",
+  "185745  11  0.2 2324 ~  RA9AJ DL1MEV JN58",
+  "185745   0  0.2 1769 ~  GM1DMC LX1JH R-10",
+  "185745 -21  0.4 1956 ~  GU4WRP IW8EDA JN70",
+  "185745 -23 -0.1 1358 ~  CQ DG4BRT JO43"
+ ],
+ "freq_khz": 1840.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r11/recordings/06_160m_kiwisdr-ddnss-de-8073"
+}

@@ -1,0 +1,16 @@
+18:01:24 44 fresh Kiwis pass status and location checks (of 122 sites)
+18:01:24 probing 40 (Kiwi, band) pairs
+18:02:06 band 20m: 2 Kiwis with >= 5 decodes/slot: KiwiSDR @ VE2RM | (45,-74), 0-30 MHz KiwiSDR C(36,-78)
+18:02:06 band 17m: 2 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR, W3PI(40,-80), 0-30 MHz SDR | Ind(28,-81)
+18:02:06 band 15m: 4 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR | New(41,-73), KM6CQ Ponderosa SD(39,-120), 0-30 MHz SDR | Den(40,-105), 0-30 MHz SDR, WPC4(36,-87)
+18:02:06 band 10m: 3 Kiwis with >= 5 decodes/slot: KF2DA KiwiSDR 2 | (42,-77), 0-30 MHz SDR | Sut(42,-72), KC3MN 0-30 MHz SDR(41,-76)
+18:02:06 band 10m: 3 Kiwis, 45 probe decodes/slot
+18:02:06 chosen 10m     21  http://kf2da.ddns.net:8073/  KF2DA KiwiSDR 2 | Elmira, NY
+18:02:06 chosen 10m     14  http://kiwisdr.njctech.com:8073/  0-30 MHz SDR | Sutton, MA USA
+18:02:06 chosen 10m     10  http://23.28.39.73:8073/  KC3MN 0-30 MHz SDR | Duryea, Pennsylvani
+18:04:12 scan: 429 instances, 5 live (instance, band) pairs on ['10m']
+18:04:12 confirmer 10m  0/4  http://ea8ee.ddns.net:8073/
+18:04:12 confirmer 10m  2/50  http://laradiocb.ddns.me:8073/
+18:04:12 confirmer 10m  2/15  https://3.websdr.jestok.com/
+18:04:12 confirmer 10m  2/24  https://websdr.frogden.org:8443/
+18:04:12 4 confirmers on ['10m']

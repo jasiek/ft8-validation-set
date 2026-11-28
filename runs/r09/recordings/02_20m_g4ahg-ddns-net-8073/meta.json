@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR | Nailsea, Bristol",
+ "lat": 51.421651,
+ "lon": -2.753674,
+ "label": "0-30 MHz SDR | Nailsea, Bristol",
+ "version": "1.902.0",
+ "url": "http://g4ahg.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "io81ok",
+ "gps_good": "0",
+ "loc_check": "3 km from io81ok centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 6,
+ "probe_sample": [
+  "060030  20  0.1 2781 ~  F4NBB UZ5CA RR73",
+  "060030   2  0.1  329 ~  RC9A D44JB RR73",
+  "060030  -6  0.1 2494 ~  RV9WJP UE6DX -19",
+  "060030  -6  0.2  728 ~  RA0ZIH R6ML 73",
+  "060030   3  0.1  389 ~  UB6ZDJ D44JB -21"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r09/recordings/02_20m_g4ahg-ddns-net-8073"
+}

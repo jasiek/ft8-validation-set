@@ -1,0 +1,29 @@
+{
+ "url": "http://in91np.ddns.net:8073/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.124",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.124",
+ "sdr_id": "rtlsdr",
+ "profile_id": "df166bf0-d547-4cc4-879e-9a558460bfb2",
+ "center_freq": 14100000,
+ "samp_rate": 2400000,
+ "audio_compression": "adpcm",
+ "max_clients": 8,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 41.639559,
+  "lon": -0.903432
+ },
+ "asl": 200,
+ "location": "Zaragoza, Espa\u00f1a",
+ "locator": "IN91np",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931668.810754,
+ "t_end_planned": 1794933566.00029
+}

@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR,  | Halle Saale  Saxony Anhalt Germany",
+ "lat": 51.480518,
+ "lon": 12.033653,
+ "label": "0-30 MHz SDR,  | Halle Saale  Saxony Anhalt Germany",
+ "version": "1.902.0",
+ "url": "http://alfaromeo170.myqnapcloud.com:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO61al",
+ "gps_good": "0",
+ "loc_check": "1 km from JO61al centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 22,
+ "probe_sample": [
+  "120100   4 -0.1 1332 ~  KD2WBX G0DJH -16",
+  "120100   2  0.1 1960 ~  <...> G4UJS -01",
+  "120100   0  0.0  917 ~  9A5ZD IZ6BYS JN72",
+  "120100   2  0.1  806 ~  CQ UX7QV KN29",
+  "120100  -2 -0.4 1193 ~  R4PCN F1PSX JN08"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/03_20m_alfaromeo170-myqnapcloud-com-8073"
+}

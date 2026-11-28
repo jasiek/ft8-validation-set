@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR | Rotterdam, Feijenoord, The Netherlands",
+ "lat": 51.890482,
+ "lon": 4.514297,
+ "label": "0-30 MHz SDR | Rotterdam, Feijenoord, The Netherlands",
+ "version": "1.902.0",
+ "url": "http://37.251.31.182:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO21fw",
+ "gps_good": "8",
+ "loc_check": "6 km from JO21fw centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 29,
+ "probe_sample": [
+  "120100   6  0.0 1656 ~  CQ IY5PIS JN53",
+  "120100   4  0.1 2206 ~  RJ3DC YO8VD -11",
+  "120100   7 -0.2 1815 ~  CQ EC3A JN00",
+  "120100  11  0.1 1271 ~  PD0REB OE3RWR R+16",
+  "120100  -1  0.1 1596 ~  K1JAK RA2FG KO04"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/01_20m_37-251-31-182-8073"
+}

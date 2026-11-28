@@ -1,0 +1,76 @@
+20:00:19 recording 7 receivers from 19:01:00Z for 30 min; pskr topics ['160m', '80m']
+20:00:19 11 OpenWebRX confirmers
+20:00:20 [pskr] connected, subscribed ['pskr/filter/v2/160m/FT8/#', 'pskr/filter/v2/80m/FT8/#']
+20:00:30 [owrx https://sdr.pajadam.me/] not used: WebSocket handshake refused: HTTP 302
+20:00:30 [owrx http://radio.nkpa.co.uk/] not used: WebSocket handshake refused: HTTP 301
+20:00:35 [owrx] http://thomas0177.ddns.net:8077/ 80m: on SDR 90694028-61f2-47a0-95e3-1f306f8539c7/38d7dd49-59f2-41c5-8b6f-c309689a4919 center 4000000, FT8 started
+20:00:35 [owrx] http://oh6kk.dy.fi:8073/ 160m: on SDR 49835bbc-ca42-420d-8875-52003c7f3103/b322ce30-b37d-42e5-913d-9340a0760e73 center 1125000, FT8 started
+20:00:37 [owrx] https://ub3aww.ru:8073/ 80m: on SDR 97d3d0ff-02ae-4f0e-951a-59796c4fbd7c/9dd280b2-fa5b-4e84-b232-185dda833109 center 3900000, FT8 started
+20:00:39 [owrx http://90.187.72.177:8073/] not used: no SDR currently on 80m (center 28700000)
+20:00:40 [owrx] http://yo2cps.go.ro:8073/ 80m: on SDR 299b853f-b39f-4744-ae29-1f4bca21e3aa/80m center 3700000, FT8 started
+20:00:41 [owrx] http://nc-home.tgws.de:8773/ 80m: on SDR 135dea3d-d03c-40ee-849f-5c0abbc3421b/19fd466a-728b-4811-8759-bbed7c030623 center 3600000, FT8 started
+20:00:44 [owrx] https://sdr.wireless-access.de:9078/ 80m: on SDR 140130cc-abe3-4b5d-aff1-6f6e53c5f989/221710b1-2142-453c-af9f-7b74ae7ca3a0 center 3650000, FT8 started
+20:00:47 [owrx] https://sdr-serpuhov.ru/ 80m: on SDR b2465f3c-e0f4-41e2-8489-ee7c51807a42/9e2982b0-348c-42cd-87f3-13af2ec0b7b5 center 4000000, FT8 started
+20:00:50 [owrx] https://waldbeere.crabdance.com/ 80m: on SDR sdrplay/80m center 3650000, FT8 started
+20:01:20 [pskr] 1755 spots so far; feed delay 2.1 min; stopping at 19:45:09Z
+20:02:20 [pskr] 4400 spots so far; feed delay 1.7 min; stopping at 19:44:41Z
+20:03:20 [pskr] 6466 spots so far; feed delay 1.5 min; stopping at 19:44:30Z
+20:04:20 [pskr] 8487 spots so far; feed delay 1.3 min; stopping at 19:44:16Z
+20:05:20 [pskr] 10671 spots so far; feed delay 1.2 min; stopping at 19:44:11Z
+20:06:27 [pskr] 13525 spots so far; feed delay 1.4 min; stopping at 19:44:24Z
+20:07:27 [pskr] 17459 spots so far; feed delay 1.4 min; stopping at 19:44:25Z
+20:08:27 [pskr] 19704 spots so far; feed delay 1.1 min; stopping at 19:44:05Z
+20:09:27 [pskr] 23290 spots so far; feed delay 0.7 min; stopping at 19:43:43Z
+20:10:27 [pskr] 26637 spots so far; feed delay 1.1 min; stopping at 19:44:05Z
+20:11:27 [pskr] 31045 spots so far; feed delay 1.0 min; stopping at 19:43:59Z
+20:12:27 [pskr] 37065 spots so far; feed delay 1.6 min; stopping at 19:44:39Z
+20:13:28 [pskr] 41291 spots so far; feed delay 1.2 min; stopping at 19:44:12Z
+20:14:28 [pskr] 44755 spots so far; feed delay 1.0 min; stopping at 19:43:59Z
+20:15:28 [pskr] 48436 spots so far; feed delay 0.6 min; stopping at 19:43:39Z
+20:16:28 [pskr] 52120 spots so far; feed delay 1.0 min; stopping at 19:44:01Z
+20:17:28 [pskr] 56191 spots so far; feed delay 1.7 min; stopping at 19:44:45Z
+20:18:28 [pskr] 59544 spots so far; feed delay 2.1 min; stopping at 19:45:04Z
+20:19:28 [pskr] 62686 spots so far; feed delay 2.4 min; stopping at 19:45:23Z
+20:20:28 [pskr] 65749 spots so far; feed delay 3.1 min; stopping at 19:46:06Z
+20:21:28 [pskr] 68459 spots so far; feed delay 2.7 min; stopping at 19:45:44Z
+20:22:28 [pskr] 72297 spots so far; feed delay 2.7 min; stopping at 19:45:40Z
+20:23:29 [pskr] 75790 spots so far; feed delay 3.0 min; stopping at 19:46:03Z
+20:24:29 [pskr] 79565 spots so far; feed delay 3.2 min; stopping at 19:46:13Z
+20:25:18 [owrx] http://thomas0177.ddns.net:8077/: SDR moved off 80m by someone else; stopping
+20:25:18 [owrx] http://thomas0177.ddns.net:8077/ 80m: 2964 decodes, 1 session(s)
+20:25:29 [pskr] 82954 spots so far; feed delay 3.0 min; stopping at 19:45:59Z
+20:26:29 [pskr] 86098 spots so far; feed delay 3.2 min; stopping at 19:46:12Z
+20:27:29 [pskr] 90024 spots so far; feed delay 4.0 min; stopping at 19:47:00Z
+20:28:29 [pskr] 94428 spots so far; feed delay 3.5 min; stopping at 19:46:28Z
+20:29:29 [pskr] 99403 spots so far; feed delay 3.3 min; stopping at 19:46:17Z
+20:30:29 [pskr] 103940 spots so far; feed delay 3.2 min; stopping at 19:46:13Z
+20:31:01 [02 80m] done: 120 slots
+20:31:01 [01 80m] done: 120 slots
+20:31:01 [06 160m] done: 120 slots
+20:31:01 [04 160m] done: 120 slots
+20:31:01 [00 80m] done: 120 slots
+20:31:01 [05 160m] done: 120 slots
+20:31:01 [03 80m] done: 120 slots
+20:31:29 [pskr] 107717 spots so far; feed delay 3.6 min; stopping at 19:46:36Z
+20:32:11 [owrx] http://yo2cps.go.ro:8073/ 80m: 3950 decodes, 1 session(s)
+20:32:11 [owrx] http://oh6kk.dy.fi:8073/ 160m: 1384 decodes, 1 session(s)
+20:32:11 [owrx] https://waldbeere.crabdance.com/ 80m: 3105 decodes, 1 session(s)
+20:32:11 [owrx] https://sdr.wireless-access.de:9078/ 80m: 3214 decodes, 1 session(s)
+20:32:11 [owrx] http://nc-home.tgws.de:8773/ 80m: 1764 decodes, 1 session(s)
+20:32:11 [owrx] https://sdr-serpuhov.ru/ 80m: 4128 decodes, 1 session(s)
+20:32:11 [owrx] https://ub3aww.ru:8073/ 80m: 4005 decodes, 1 session(s)
+20:32:11 audio done; capturing spots for 720s after the last slot, plus the feed's delay
+20:32:30 [pskr] 112257 spots so far; feed delay 3.7 min; stopping at 19:46:42Z
+20:33:31 [pskr] 115020 spots so far; feed delay 3.8 min; stopping at 19:46:46Z
+20:34:31 [pskr] 120132 spots so far; feed delay 5.1 min; stopping at 19:48:05Z
+20:35:31 [pskr] 124322 spots so far; feed delay 4.3 min; stopping at 19:47:18Z
+20:36:31 [pskr] 127774 spots so far; feed delay 4.5 min; stopping at 19:47:30Z
+20:37:31 [pskr] 132375 spots so far; feed delay 2.0 min; stopping at 19:45:02Z
+20:38:31 [pskr] 135600 spots so far; feed delay 1.0 min; stopping at 19:44:03Z
+20:39:32 [pskr] 139510 spots so far; feed delay 0.9 min; stopping at 19:43:54Z
+20:40:32 [pskr] 143268 spots so far; feed delay 0.8 min; stopping at 19:43:46Z
+20:41:32 [pskr] 146589 spots so far; feed delay 1.3 min; stopping at 19:44:20Z
+20:42:32 [pskr] 149508 spots so far; feed delay 1.7 min; stopping at 19:44:42Z
+20:43:32 [pskr] 153193 spots so far; feed delay 2.2 min; stopping at 19:45:12Z
+20:44:32 [pskr] 156490 spots so far; feed delay 2.2 min; stopping at 19:45:11Z
+20:45:11 [pskr] done: 158060 spots -> /Users/jps/github/ft8-validation-set/runs/r11/pskr_spots.jsonl (feed delay 2.2 min)

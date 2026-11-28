@@ -1,0 +1,29 @@
+{
+ "url": "https://websdr.dl8ldn.de/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "5de6783c-63e2-4078-94c7-2c6d19120ced",
+ "profile_id": "f36ad0dd-7d8d-4da9-acf1-893af2ddbff5",
+ "center_freq": 15000000,
+ "samp_rate": 2400000,
+ "audio_compression": "none",
+ "max_clients": 5,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 53.82714,
+  "lon": 9.94113
+ },
+ "asl": 33,
+ "location": "Kaltenkirchen, Germany",
+ "locator": "JO43xt",
+ "session_timeout": 7200,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794981798.887039,
+ "t_end_planned": 1794983696.0027947
+}

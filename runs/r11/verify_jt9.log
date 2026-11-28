@@ -1,0 +1,30 @@
+spots indexed: 158060 for 1153 (band, call) pairs; reporters per band: 160m=592, 80m=898
+xconf pool: 15 receivers in 1 run folder(s), 43874 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_80m_witikiwi-ddns-net-8073               80m  5297    3943    1204      32       0       1     117  100.0%
+01_80m_85-183-11-108-8073                   80m  5596    4125    1317      38       0       2     114  100.0%
+02_80m_internal-croci-it-8073               80m  4933    3675    1098      39       3       2     116  100.0%
+03_80m_kiwisdr-servepics-com-8073           80m  5165    3836    1191      17       0       3     118  99.9%
+04_160m_pdbh2d76wb7bt5z2-myfritz-net-8073  160m  2021    1380     505      64       0       2      70  99.9%
+05_160m_89-212-54-101-8073                 160m  1896    1302     483      40       0       1      70  99.9%
+06_160m_kiwisdr-ddnss-de-8073              160m  1407     980     367       2       0       0      58  100.0%
+TOTAL                                           26315   19241    6165     232       3      11     663  100.0%
+
+of checkable decodes: slot-confirmed 75.0%, xconf-only 24.0%, active-only 0.9%, repeat-only 0.0%, unconfirmed 0.0%
+in slots shared with a receiver >= 50 km away: 26315 decodes, cross-confirmed 25392 (96.5%); of 25652 checkable: slot 19241 (75.0%), confirmed (slot or xconf) 25406 (99.0%)
+slot matches only from reporters within 50 km (not counted as `slot`): 29
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+0, 02=+0, 03=+0, 04=+0, 05=+0, 06=+0
+
+unconfirmed:
+  00_80m_witikiwi-ddns-net-8073  261118_192300  2168.0  GG6MAU BR0JYK 549 6951
+  01_80m_85-183-11-108-8073      261118_190930  2620.0  LX1FKS ID04 43
+  01_80m_85-183-11-108-8073      261118_191930  2519.0  CQ T75YUI KD95
+  02_80m_internal-croci-it-8073  261118_190700  2529.0  9V3YTZ PO4FNJ JN80
+  02_80m_internal-croci-it-8073  261118_192300  2723.0  CQ 7T7MXO FO50
+  03_80m_kiwisdr-servepics-com-8 261118_192115   832.0  HO3CBZ OH6MNW 529 2925
+  03_80m_kiwisdr-servepics-com-8 261118_192445  1561.0  CQ WX5NLW AC77
+  03_80m_kiwisdr-servepics-com-8 261118_192545   577.0  PJ2APG/P W39FTG RI88
+  04_160m_pdbh2d76wb7bt5z2-myfri 261118_190430  1187.0  CQ D01GMW JO31
+  04_160m_pdbh2d76wb7bt5z2-myfri 261118_192915  2083.0  4O6FHJ 2V4MTD CB81
+  05_160m_89-212-54-101-8073     261118_191645  2329.0  G0OZK/P XL6SKY/P R LF85

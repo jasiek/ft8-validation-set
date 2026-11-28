@@ -1,0 +1,23 @@
+{
+ "station": "F1UBL - JN08 near Paris - Yvelines - France - 0-30 MHz SDR",
+ "lat": 48.77,
+ "lon": 1.94,
+ "label": "F1UBL - JN08 near Paris - Yvelines - France - 0-30 MHz SDR",
+ "version": "1.902.0",
+ "url": "http://f1ubl.ddns.net:8072/",
+ "type": "KiwiSDR",
+ "grid": "JN08xs",
+ "gps_good": "4",
+ "loc_check": "1 km from JN08xs centre (limit 14)",
+ "band": "60m",
+ "probe_decodes": 6,
+ "probe_sample": [
+  "061530  -7  0.1 1659 ~  IK4MTF OH3JF RR73",
+  "061530  -3  0.1 1468 ~  DL1UDO EA5HEU R-03",
+  "061530   9 -0.2  301 ~  KB9ZM OE8PIT RR73",
+  "061530 -12  0.1 1104 ~  CQ IS0AFM JM49",
+  "061530 -22  0.1 1397 ~  CQ DG4HAD JO54"
+ ],
+ "freq_khz": 5357.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r14/recordings/03_60m_f1ubl-ddns-net-8072"
+}

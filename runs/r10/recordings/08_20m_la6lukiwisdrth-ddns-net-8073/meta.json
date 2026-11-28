@@ -1,0 +1,24 @@
+{
+ "station": "LA6LU KiwiSDR - Cha-Am, Thailand (0-30 MHz SDR)",
+ "lat": 12.79,
+ "lon": 99.97,
+ "label": "LA6LU KiwiSDR - Cha-Am, Thailand (0-30 MHz SDR)",
+ "version": "1.902.0",
+ "url": "http://la6lukiwisdrth.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "NK92xt",
+ "gps_good": "4",
+ "loc_check": "3 km from NK92xt centre (limit 15)",
+ "band": "20m",
+ "probe_decodes": 6,
+ "probe_sample": [
+  "120100   2  0.0 1105 ~  CQ YC8BUL OI95",
+  "120100  -3  0.5  679 ~  OM7AMA VK2KET R-05",
+  "120100 -14 -0.2 1441 ~  UK8FCM YB1RUS OI33",
+  "120100  -8 -0.0  829 ~  BI4BDC YE1CAR RR73",
+  "120100 -25  0.2 1821 ~  CQ BH4THI PM01"
+ ],
+ "freq_khz": 14074.0,
+ "relaxed_group": true,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/08_20m_la6lukiwisdrth-ddns-net-8073"
+}

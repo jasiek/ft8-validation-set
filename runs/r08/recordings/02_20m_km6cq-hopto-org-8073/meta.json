@@ -1,0 +1,23 @@
+{
+ "station": "KM6CQ Ponderosa SDR .1-30 MHz | Washoe Valley, Nevada USA",
+ "lat": 39.31,
+ "lon": -119.79,
+ "label": "KM6CQ Ponderosa SDR .1-30 MHz | Washoe Valley, Nevada USA",
+ "version": "1.902.0",
+ "url": "http://km6cq.hopto.org:8073/",
+ "type": "KiwiSDR",
+ "grid": "DM09ch",
+ "gps_good": "0",
+ "loc_check": "0 km from DM09ch centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 27,
+ "probe_sample": [
+  "000045 -12 -0.0 1504 ~  KG9OH N8WCR -20",
+  "000045   1  0.3  650 ~  WB6VEX KF0PSC -09",
+  "000045  14  0.8  863 ~  KF0MSJ KJ7WLL CN85",
+  "000045  -9  0.2 1107 ~  KF0MSJ KW2E -16",
+  "000045  -5  0.1  508 ~  TT1GD W1ABY FN54"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r08/recordings/02_20m_km6cq-hopto-org-8073"
+}

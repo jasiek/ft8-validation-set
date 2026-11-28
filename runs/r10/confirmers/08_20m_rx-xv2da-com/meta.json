@@ -1,0 +1,29 @@
+{
+ "url": "https://rx.xv2da.com/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.113",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.113",
+ "sdr_id": "rtlsdr",
+ "profile_id": "cd2b6d8f-f3a5-41b7-bd6e-1c6c7976fa70",
+ "center_freq": 14150000,
+ "samp_rate": 256000,
+ "audio_compression": "adpcm",
+ "max_clients": 5,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 10.289737,
+  "lon": 105.75834
+ },
+ "asl": 20,
+ "location": "Vietnam",
+ "locator": "OK20vg",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795003445.723097,
+ "t_end_planned": 1795005341.000066
+}

@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr.wireless-access.de:9078/",
+ "type": "OpenWebRX",
+ "band": "80m",
+ "dial_hz": 3573000,
+ "version": "v1.2.128",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.128",
+ "sdr_id": "140130cc-abe3-4b5d-aff1-6f6e53c5f989",
+ "profile_id": "221710b1-2142-453c-af9f-7b74ae7ca3a0",
+ "center_freq": 3650000,
+ "samp_rate": 384000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 48.57915,
+  "lon": 13.46749
+ },
+ "asl": 390,
+ "location": "Passau, Germany",
+ "locator": "JN68rn",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795028444.931329,
+ "t_end_planned": 1795030331.0101638
+}

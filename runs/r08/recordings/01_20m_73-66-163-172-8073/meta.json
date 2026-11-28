@@ -1,0 +1,23 @@
+{
+ "station": "KE3BK 0-30 MHz SDR | Mountain House, CA",
+ "lat": 37.777474,
+ "lon": -121.54955,
+ "label": "KE3BK 0-30 MHz SDR | Mountain House, CA",
+ "version": "1.902.0",
+ "url": "http://73.66.163.172:8073/",
+ "type": "KiwiSDR",
+ "grid": "CM97fs",
+ "gps_good": "0",
+ "loc_check": "1 km from CM97fs centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 45,
+ "probe_sample": [
+  "000045  18  0.8  788 ~  KF0MSJ KJ7WLL CN85",
+  "000045 -11  0.2 2237 ~  D44JB JH1MFN QM06",
+  "000045  -8 -0.4 1519 ~  K1JAK N4QEP EM60",
+  "000045  11  0.2 1672 ~  C91RU WX7HS R-11",
+  "000045  -4  0.2 1875 ~  D44JB W6SOL DN17"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r08/recordings/01_20m_73-66-163-172-8073"
+}

@@ -1,0 +1,29 @@
+{
+ "url": "http://owrxbreezand.duckdns.org/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "rtlsdr",
+ "profile_id": "915b04a5-31ff-4630-8f10-9140709d6911",
+ "center_freq": 13100000,
+ "samp_rate": 2560000,
+ "audio_compression": "none",
+ "max_clients": 4,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 52.88704747759002,
+  "lon": 4.8548774754952895
+ },
+ "asl": 42,
+ "location": "Breezand,Nederland",
+ "locator": "JO22kv",
+ "session_timeout": 14400,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794981796.90907,
+ "t_end_planned": 1794983696.0037599
+}

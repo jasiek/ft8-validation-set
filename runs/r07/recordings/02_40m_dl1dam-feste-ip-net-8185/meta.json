@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHZ KIWISDR | Kamen, Germany",
+ "lat": 51.58,
+ "lon": 7.66,
+ "label": "0-30 MHZ KIWISDR | Kamen, Germany",
+ "version": "1.902.0",
+ "url": "http://dl1dam.feste-ip.net:8185/",
+ "type": "KiwiSDR",
+ "grid": "JO31tn",
+ "gps_good": "6",
+ "loc_check": "3 km from JO31tn centre (limit 14)",
+ "band": "40m",
+ "probe_decodes": 32,
+ "probe_sample": [
+  "180145  -6  0.1 1501 ~  XV9B RJ3DC KO95",
+  "180145   3  0.1  274 ~  DL2DBI UA3IHJ KO67",
+  "180145  -4  0.1  419 ~  IK7YZB EA5KDD -19",
+  "180145  -8  0.2  859 ~  TA1MB OK2BQN +05",
+  "180145  -8  0.1 1116 ~  <...> F4FCE JN06"
+ ],
+ "freq_khz": 7074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r07/recordings/02_40m_dl1dam-feste-ip-net-8185"
+}

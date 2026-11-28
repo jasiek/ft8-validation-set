@@ -1,0 +1,23 @@
+{
+ "station": "emeraldsdr | Carlow, Ireland",
+ "lat": 52.86717,
+ "lon": -6.858804,
+ "label": "emeraldsdr | Carlow, Ireland",
+ "version": "1.902.0",
+ "url": "http://emeraldsdr.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "IO62nu",
+ "gps_good": "6",
+ "loc_check": "2 km from IO62nu centre (limit 14)",
+ "band": "30m",
+ "probe_decodes": 20,
+ "probe_sample": [
+  "195530 -18  0.2 1496 ~  CQ DL2MCI JN57",
+  "195530   6  0.3 1819 ~  CQ F5RRS JN36",
+  "195530  -2 -0.1 1656 ~  M7CWF EA3KK JN01",
+  "195530  -1  0.1 2012 ~  M7CWF IK4UPK 73",
+  "195530  -9  0.3 1005 ~  CQ F4CYH JN26"
+ ],
+ "freq_khz": 10136.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r12/recordings/00_30m_emeraldsdr-ddns-net-8073"
+}

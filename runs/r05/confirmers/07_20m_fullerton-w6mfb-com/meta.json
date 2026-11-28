@@ -1,0 +1,29 @@
+{
+ "url": "https://fullerton.w6mfb.com/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "5a71346a-fc6a-4711-9afd-c08d04623709",
+ "profile_id": "380588a0-3286-4525-8c10-7062aa20ebd5",
+ "center_freq": 14175000,
+ "samp_rate": 384000,
+ "audio_compression": "adpcm",
+ "max_clients": 25,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 33.861090595913474,
+  "lon": -117.88901509985612
+ },
+ "asl": 68,
+ "location": "North Orange County, California, United States of America",
+ "locator": "DM13bu",
+ "session_timeout": 1800,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931670.976073,
+ "t_end_planned": 1794933566.0101798
+}

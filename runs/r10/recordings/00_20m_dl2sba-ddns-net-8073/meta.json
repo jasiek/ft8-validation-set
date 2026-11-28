@@ -1,0 +1,23 @@
+{
+ "station": "DL2SBA | Filderstadt/Germany",
+ "lat": 48.67,
+ "lon": 9.24,
+ "label": "DL2SBA | Filderstadt/Germany",
+ "version": "1.902.0",
+ "url": "http://dl2sba.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN48",
+ "gps_good": "7",
+ "loc_check": "26 km from JN48 centre (limit 102)",
+ "band": "20m",
+ "probe_decodes": 32,
+ "probe_sample": [
+  "120100  13  0.2  512 ~  IW2EPE/P MM0CEZ -04",
+  "120100   5  0.3 1266 ~  WB2BIN M8FQT IO93",
+  "120100   5  0.1  654 ~  CQ OZ6MM JO65",
+  "120100   6  0.1 2207 ~  RJ3DC YO8VD -11",
+  "120100   9  0.1 1996 ~  <...> G4UJS -01"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/00_20m_dl2sba-ddns-net-8073"
+}

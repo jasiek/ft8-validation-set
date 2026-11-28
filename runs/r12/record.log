@@ -1,0 +1,107 @@
+20:59:03 recording 4 receivers from 19:59:45Z for 30 min; pskr topics ['30m', '40m']
+20:59:03 18 OpenWebRX confirmers
+20:59:03 [pskr] connected, subscribed ['pskr/filter/v2/30m/FT8/#', 'pskr/filter/v2/40m/FT8/#']
+20:59:15 [owrx https://sdr.pajadam.me/] not used: WebSocket handshake refused: HTTP 302
+20:59:17 [owrx] https://sdr-serpuhov.ru/ 40m: on SDR 159f2e63-2eeb-427c-b793-24aea6713e36/25b1b224-8468-46fb-8da1-ed6bd528dc48 center 7100000, FT8 started
+20:59:17 [owrx] https://ec5m.ddns.net/ 40m: on SDR rtlsdr/d4e23085-b8cb-4f04-ae5f-21ba2c39d317 center 7105000, FT8 started
+20:59:17 [owrx] http://176.128.152.202:8073/ 40m: on SDR sdrplay/b62bdb63-7fe0-450f-b223-b567bea49de8 center 7100000, FT8 started
+20:59:19 [owrx] https://sdr.s59ekl.si/ 40m: on SDR eb2cdf9e-8dd3-4dc7-aa0e-6a5d07f0911b/d736ca70-4b26-4a17-8415-34dd37f6a2be center 7100000, FT8 started
+20:59:19 [owrx] https://ub3aww.ru:8073/ 40m: on SDR 0b9147e1-a0ea-4e96-9372-ae66d2ac4edf/b4aa45c7-7e94-4507-a79c-b7f8ab424603 center 6750000, FT8 started
+20:59:19 [owrx] https://openwebrx.zl3bcj.duckdns.org/ 30m: on SDR rtlsdr/ad74bdba-a586-44e8-894c-1f2c77b8192f center 9800000, FT8 started
+20:59:20 [owrx] https://sdr-1.giarel.li/ 40m: on SDR cc295ccc-f1e2-41e1-807b-a2f7d783b0b7/4f9f519c-1a9a-420c-b7ff-580046acfb95 center 7000000, FT8 started
+20:59:20 [owrx] https://14alt266.freeboxos.fr/openwebrx/ 40m: on SDR airspy/40m center 7100000, FT8 started
+20:59:22 [owrx] http://sdr.ukvpn.cloud:91/ 40m: on SDR 19888ef0-cac6-4416-be9d-3f1c9069dadb/14641213-1f62-4577-9869-8995c4e0380c center 6300000, FT8 started
+20:59:24 [owrx] https://sdr.henry.lan64.de/ 40m: on SDR 77e1092a-8042-49e2-a7cc-3b72d74303d8/57e96479-4946-4758-888e-a5374e3c602a center 7020000, FT8 started
+20:59:25 [owrx] https://openwebrx.iv3hqc.it/ 40m: on SDR a774da0b-1a75-4a7e-9309-1dd4c5123590/3d931e83-7e04-4faf-9f30-02b68b74b2da center 6900000, FT8 started
+20:59:26 [owrx] http://sdrkosutnjak.321.rs:8073/ 40m: on SDR 88cd8095-91b7-4509-a044-e6d86e4affe2/d29879ef-9265-43ca-9ada-f9aa85654e11 center 7100000, FT8 started
+20:59:26 [owrx] http://thomas0177.ddns.net:8077/ 40m: on SDR ca921a3e-93e7-4cf3-9cf0-4824b16fbcfe/3aed98f3-91b6-457a-b3f3-ec62b10a601e center 7000000, FT8 started
+20:59:35 [http://ea8bfk.ddns.net:8073/] KiwiError('server sent compressed audio'); retry in 20s
+20:59:38 [owrx] http://nc-home.tgws.de:8773/ 40m: on SDR 5a1cddc5-d20b-45e9-bc7a-0065dc2834ff/29f3b4a9-6c68-48f8-ba36-2defc38c7a33 center 7000000, FT8 started
+20:59:39 [owrx] http://sv1cmg.no-ip.org:8073/ 30m: on SDR 10d35a7b-cfc5-4282-a5d2-6861330a2a33/d70269fb-4efb-4b29-8be8-eff7b38e8c6c center 10000000, FT8 started
+20:59:41 [owrx] https://sdr.wireless-access.de:9078/ 40m: on SDR 89d372a3-2836-43c4-b2bb-4636d5de38be/0da1bc4f-ab9e-47a0-aa19-56d63e95c840 center 7100000, FT8 started
+20:59:45 [owrx] https://3.websdr.jestok.com/ 40m: on SDR a8cc9d7e-67d8-4ca6-bfb6-38d3656b0c07/51129d65-fbf3-4114-bd12-24cf0d44e946 center 6950000, FT8 started
+21:00:04 [pskr] 9167 spots so far; feed delay 4.5 min; stopping at 20:46:14Z
+21:01:04 [pskr] 14540 spots so far; feed delay 5.0 min; stopping at 20:46:43Z
+21:02:04 [pskr] 21672 spots so far; feed delay 0.8 min; stopping at 20:42:36Z
+21:03:04 [pskr] 28730 spots so far; feed delay 0.8 min; stopping at 20:42:33Z
+21:04:04 [pskr] 36239 spots so far; feed delay 1.2 min; stopping at 20:42:59Z
+21:05:04 [pskr] 43332 spots so far; feed delay 0.9 min; stopping at 20:42:39Z
+21:06:04 [pskr] 48770 spots so far; feed delay 1.3 min; stopping at 20:43:02Z
+21:07:04 [pskr] 55437 spots so far; feed delay 1.8 min; stopping at 20:43:33Z
+21:08:04 [pskr] 62676 spots so far; feed delay 2.2 min; stopping at 20:43:57Z
+21:09:04 [pskr] 71047 spots so far; feed delay 1.9 min; stopping at 20:43:40Z
+21:10:04 [pskr] 77706 spots so far; feed delay 2.2 min; stopping at 20:44:00Z
+21:11:04 [pskr] 83390 spots so far; feed delay 2.9 min; stopping at 20:44:39Z
+21:12:04 [pskr] 90552 spots so far; feed delay 2.7 min; stopping at 20:44:29Z
+21:13:04 [pskr] 96811 spots so far; feed delay 2.8 min; stopping at 20:44:34Z
+21:14:04 [pskr] 102701 spots so far; feed delay 3.5 min; stopping at 20:45:17Z
+21:15:04 [pskr] 108043 spots so far; feed delay 4.3 min; stopping at 20:46:03Z
+21:16:04 [pskr] 113586 spots so far; feed delay 4.2 min; stopping at 20:45:56Z
+21:17:05 [pskr] 120067 spots so far; feed delay 3.9 min; stopping at 20:45:38Z
+21:18:05 [pskr] 125619 spots so far; feed delay 4.1 min; stopping at 20:45:49Z
+21:19:05 [pskr] 131757 spots so far; feed delay 4.1 min; stopping at 20:45:53Z
+21:20:05 [http://kiwi.ea2rcf.org:8073/] stream error: ConnectionError('connection closed'); reconnecting in 5s
+21:20:05 [pskr] 139262 spots so far; feed delay 4.6 min; stopping at 20:46:20Z
+21:20:17 [http://kiwi.ea2rcf.org:8073/] stream error: ConnectionResetError(54, 'Connection reset by peer'); reconnecting in 10s
+21:20:27 [http://kiwi.ea2rcf.org:8073/] stream error: ConnectionRefusedError(61, 'Connection refused'); reconnecting in 20s
+21:21:05 [pskr] 146012 spots so far; feed delay 5.1 min; stopping at 20:46:54Z
+21:22:06 [pskr] 153053 spots so far; feed delay 4.6 min; stopping at 20:46:21Z
+21:23:06 [pskr] 159200 spots so far; feed delay 5.8 min; stopping at 20:47:33Z
+21:24:06 [pskr] 166781 spots so far; feed delay 5.5 min; stopping at 20:47:13Z
+21:25:06 [pskr] 172722 spots so far; feed delay 5.6 min; stopping at 20:47:20Z
+21:25:20 [owrx] http://sdr.ukvpn.cloud:91/: ConnectionError("server closed: b''"); reconnecting in 15 s
+21:25:48 [owrx] http://sdr.ukvpn.cloud:91/: TimeoutError('timed out'); reconnecting in 30 s
+21:26:06 [pskr] 178748 spots so far; feed delay 5.8 min; stopping at 20:47:36Z
+21:26:30 [owrx] http://sdr.ukvpn.cloud:91/: URLError(TimeoutError('timed out')); reconnecting in 60 s
+21:27:06 [pskr] 184806 spots so far; feed delay 6.0 min; stopping at 20:47:44Z
+21:27:32 [owrx] http://sdr.ukvpn.cloud:91/: URLError(OSError(51, 'Network is unreachable')); reconnecting in 120 s
+21:28:06 [pskr] 191377 spots so far; feed delay 6.1 min; stopping at 20:47:53Z
+21:29:06 [pskr] 197879 spots so far; feed delay 6.2 min; stopping at 20:47:59Z
+21:29:39 [owrx] http://sdr.ukvpn.cloud:91/ 40m: on SDR 19888ef0-cac6-4416-be9d-3f1c9069dadb/14641213-1f62-4577-9869-8995c4e0380c center 6300000, FT8 started
+21:29:46 [01 30m] done: 120 slots
+21:29:46 [03 40m] done: 119 slots
+21:29:46 [00 30m] done: 120 slots
+21:29:46 [02 30m] done: 116 slots
+21:30:06 [pskr] 203766 spots so far; feed delay 6.7 min; stopping at 20:48:26Z
+21:30:56 [owrx] https://3.websdr.jestok.com/ 40m: 164 decodes, 1 session(s)
+21:30:56 [owrx] http://thomas0177.ddns.net:8077/ 40m: 876 decodes, 1 session(s)
+21:30:56 [owrx] http://176.128.152.202:8073/ 40m: 3165 decodes, 1 session(s)
+21:30:56 [owrx] http://sdr.ukvpn.cloud:91/ 40m: 1616 decodes, 2 session(s)
+21:30:56 [owrx] https://sdr.henry.lan64.de/ 40m: 1024 decodes, 1 session(s)
+21:30:56 [owrx] http://nc-home.tgws.de:8773/ 40m: 1239 decodes, 1 session(s)
+21:30:56 [owrx] http://sv1cmg.no-ip.org:8073/ 30m: 20 decodes, 1 session(s)
+21:30:56 [owrx] https://sdr.wireless-access.de:9078/ 40m: 1867 decodes, 1 session(s)
+21:30:56 [owrx] http://sdrkosutnjak.321.rs:8073/ 40m: 2138 decodes, 1 session(s)
+21:30:56 [owrx] https://sdr-serpuhov.ru/ 40m: 5687 decodes, 1 session(s)
+21:30:56 [owrx] https://14alt266.freeboxos.fr/openwebrx/ 40m: 1999 decodes, 1 session(s)
+21:30:56 [owrx] https://ec5m.ddns.net/ 40m: 2567 decodes, 1 session(s)
+21:30:56 [owrx] https://sdr.s59ekl.si/ 40m: 2929 decodes, 1 session(s)
+21:30:56 [owrx] https://ub3aww.ru:8073/ 40m: 3658 decodes, 1 session(s)
+21:30:57 [owrx] https://openwebrx.iv3hqc.it/ 40m: 2160 decodes, 1 session(s)
+21:30:57 [owrx] https://sdr-1.giarel.li/ 40m: 788 decodes, 1 session(s)
+21:30:58 [owrx] https://openwebrx.zl3bcj.duckdns.org/ 30m: 245 decodes, 1 session(s)
+21:30:58 audio done; capturing spots for 720s after the last slot, plus the feed's delay
+21:31:06 [pskr] 207832 spots so far; feed delay 7.1 min; stopping at 20:48:52Z
+21:32:06 [pskr] 215080 spots so far; feed delay 6.9 min; stopping at 20:48:40Z
+21:33:06 [pskr] 221503 spots so far; feed delay 7.3 min; stopping at 20:49:05Z
+21:34:06 [pskr] 227230 spots so far; feed delay 7.4 min; stopping at 20:49:07Z
+21:35:06 [pskr] 232506 spots so far; feed delay 7.8 min; stopping at 20:49:34Z
+21:36:06 [pskr] 239441 spots so far; feed delay 7.9 min; stopping at 20:49:42Z
+21:37:06 [pskr] 244837 spots so far; feed delay 8.1 min; stopping at 20:49:50Z
+21:38:06 [pskr] 250622 spots so far; feed delay 9.0 min; stopping at 20:50:48Z
+21:39:07 [pskr] 256876 spots so far; feed delay 9.5 min; stopping at 20:51:15Z
+21:40:07 [pskr] 261965 spots so far; feed delay 9.3 min; stopping at 20:51:02Z
+21:41:07 [pskr] 266297 spots so far; feed delay 10.0 min; stopping at 20:51:48Z
+21:42:07 [pskr] 270156 spots so far; feed delay 10.1 min; stopping at 20:51:49Z
+21:43:07 [pskr] 275306 spots so far; feed delay 10.7 min; stopping at 20:52:27Z
+21:44:07 [pskr] 280138 spots so far; feed delay 10.9 min; stopping at 20:52:37Z
+21:45:07 [pskr] 285623 spots so far; feed delay 10.9 min; stopping at 20:52:37Z
+21:46:07 [pskr] 291193 spots so far; feed delay 10.8 min; stopping at 20:52:34Z
+21:47:07 [pskr] 298197 spots so far; feed delay 11.7 min; stopping at 20:53:26Z
+21:48:07 [pskr] 305707 spots so far; feed delay 11.3 min; stopping at 20:53:05Z
+21:49:07 [pskr] 312433 spots so far; feed delay 11.5 min; stopping at 20:53:17Z
+21:50:07 [pskr] 320199 spots so far; feed delay 11.5 min; stopping at 20:53:14Z
+21:51:07 [pskr] 326422 spots so far; feed delay 12.0 min; stopping at 20:53:47Z
+21:52:07 [pskr] 334444 spots so far; feed delay 11.6 min; stopping at 20:53:22Z
+21:53:07 [pskr] 343446 spots so far; feed delay 12.1 min; stopping at 20:53:54Z
+21:53:54 [pskr] done: 349705 spots -> /Users/jps/github/ft8-validation-set/runs/r12/pskr_spots.jsonl (feed delay 12.1 min)

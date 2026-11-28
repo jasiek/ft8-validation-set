@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr-1.giarel.li/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.125",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.125",
+ "sdr_id": "cc295ccc-f1e2-41e1-807b-a2f7d783b0b7",
+ "profile_id": "ba73f1ce-7159-4c4a-a8de-25342c4e4309",
+ "center_freq": 7600000,
+ "samp_rate": 2400000,
+ "audio_compression": "adpcm",
+ "max_clients": 10,
+ "users_before": 2,
+ "lat_lon": {
+  "lat": 49.7734575233212,
+  "lon": 4.73673122588266
+ },
+ "asl": 145,
+ "location": "Charleville-M\u00e9zi\u00e8res, France",
+ "locator": "JN29is",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938674.9163709,
+ "t_end_planned": 1794940571.0175393
+}

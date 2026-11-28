@@ -1,0 +1,23 @@
+{
+ "station": "K3GMQ - Bucks County, PA USA",
+ "lat": 40.3211,
+ "lon": -75.072,
+ "label": "K3GMQ - Bucks County, PA USA",
+ "version": "1.902.0",
+ "url": "http://108.36.83.213:8073/",
+ "type": "KiwiSDR",
+ "grid": "FN20lh",
+ "gps_good": "6",
+ "loc_check": "3 km from FN20lh centre (limit 14)",
+ "band": "30m",
+ "probe_decodes": 26,
+ "probe_sample": [
+  "000045   5  1.9 1493 ~  YU7YZ KQ4HQZ EM66",
+  "000045   5  1.5 1038 ~  CQ K4CSD EM78",
+  "000045   8  0.1 1962 ~  KF9UG KA5PUD RR73",
+  "000045  -7  0.4 1224 ~  YS1CH F4FTV R-08",
+  "000045  -6  0.2 2100 ~  YS1CH N3RUT FM09"
+ ],
+ "freq_khz": 10136.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r08/recordings/03_30m_108-36-83-213-8073"
+}

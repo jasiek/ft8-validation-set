@@ -1,0 +1,23 @@
+{
+ "station": "KiwiSDR @ VE2RM | Mont-Rigaud, QC, CANADA",
+ "lat": 45.451991,
+ "lon": -74.296633,
+ "label": "KiwiSDR @ VE2RM | Mont-Rigaud, QC, CANADA",
+ "version": "1.902.0",
+ "url": "http://74.114.21.161:8073/",
+ "type": "KiwiSDR",
+ "grid": "FN25uk",
+ "gps_good": "3",
+ "loc_check": "2 km from FN25uk centre (limit 14)",
+ "band": "30m",
+ "probe_decodes": 20,
+ "probe_sample": [
+  "000045 -21  1.9 1492 ~  YU7YZ KQ4HQZ EM66",
+  "000045  -2  0.1 2035 ~  2E0UMF CT7BRV R-12",
+  "000045  -5  0.1 2238 ~  A92AE EA4FAM R-13",
+  "000045   6  0.2 2856 ~  CQ E70SZ JN84",
+  "000045  11  0.1 2545 ~  KO4QEX EA3NE -09"
+ ],
+ "freq_khz": 10136.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r08/recordings/05_30m_74-114-21-161-8073"
+}

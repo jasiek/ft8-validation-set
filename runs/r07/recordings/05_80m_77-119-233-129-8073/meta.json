@@ -1,0 +1,23 @@
+{
+ "station": "OE4XLC Markt Allhau, Austria",
+ "lat": 47.29,
+ "lon": 16.11,
+ "label": "OE4XLC Markt Allhau, Austria",
+ "version": "1.902.0",
+ "url": "http://77.119.233.129:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN87BH",
+ "gps_good": "3",
+ "loc_check": "3 km from JN87BH centre (limit 14)",
+ "band": "80m",
+ "probe_decodes": 9,
+ "probe_sample": [
+  "180145   0  0.2  504 ~  SV9MBH OE2CAL -17",
+  "180145 -12  0.3 2188 ~  <...> DL8MKG JO52",
+  "180145 -12  0.2 2349 ~  SP4SHL F1PBZ -08",
+  "180145 -14  0.2 2275 ~  HF40BLP <...>",
+  "180145 -10 -0.1  755 ~  R8PG DK5SO JN58"
+ ],
+ "freq_khz": 3573.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r07/recordings/05_80m_77-119-233-129-8073"
+}

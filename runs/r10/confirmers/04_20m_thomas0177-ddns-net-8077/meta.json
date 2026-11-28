@@ -1,0 +1,29 @@
+{
+ "url": "http://thomas0177.ddns.net:8077/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "90694028-61f2-47a0-95e3-1f306f8539c7",
+ "profile_id": "b20913dd-0be5-4c3d-a96c-3c476a5b7120",
+ "center_freq": 14000000,
+ "samp_rate": 1000000,
+ "audio_compression": "adpcm",
+ "max_clients": 5,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 52.41876,
+  "lon": 13.30633
+ },
+ "asl": 90,
+ "location": "Berlin - Lichterfelde, Germany",
+ "locator": "JO62pk",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795003444.940789,
+ "t_end_planned": 1795005341.000195
+}

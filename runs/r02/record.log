@@ -1,0 +1,125 @@
+12:53:31 recording 9 receivers + 64 decode feeds from 11:53:45Z for 30 min; bands ['10m', '15m', '17m']
+12:53:32 [pskr] connected, subscribed ['pskr/filter/v2/10m/FT8/#', 'pskr/filter/v2/15m/FT8/#', 'pskr/filter/v2/17m/FT8/#']
+12:53:32 [https://oe6add.tunnel.ubersdr.org/] SSE decoder stream unavailable (503); giving up
+12:53:32 [spotter OE6ADD] 0 decodes
+12:54:32 [pskr] 9718 spots so far
+12:55:32 [pskr] 20371 spots so far
+12:56:32 [pskr] 28748 spots so far
+12:57:11 [http://sdr.meucorp.net/] SSE 502; retry in 10s
+12:57:22 [http://sdr.meucorp.net/] SSE 502; retry in 20s
+12:57:32 [pskr] 40428 spots so far
+12:58:32 [pskr] 55511 spots so far
+12:59:32 [pskr] 72328 spots so far
+13:00:32 [pskr] 83423 spots so far
+13:01:32 [pskr] 96734 spots so far
+13:02:32 [pskr] 109761 spots so far
+13:03:32 [pskr] 120081 spots so far
+13:04:32 [pskr] 132244 spots so far
+13:05:32 [pskr] 142631 spots so far
+13:06:32 [pskr] 152085 spots so far
+13:07:32 [pskr] 164312 spots so far
+13:08:32 [pskr] 175686 spots so far
+13:09:32 [pskr] 189434 spots so far
+13:10:32 [pskr] 200826 spots so far
+13:11:32 [pskr] 213956 spots so far
+13:12:32 [pskr] 224868 spots so far
+13:13:32 [pskr] 239552 spots so far
+13:14:32 [pskr] 254616 spots so far
+13:15:32 [pskr] 265667 spots so far
+13:16:32 [pskr] 278534 spots so far
+13:17:32 [pskr] 290911 spots so far
+13:18:32 [pskr] 303911 spots so far
+13:19:33 [pskr] 315025 spots so far
+13:20:33 [pskr] 324742 spots so far
+13:21:33 [pskr] 335522 spots so far
+13:22:33 [pskr] 346528 spots so far
+13:23:33 [pskr] 354799 spots so far
+13:23:46 [06 17m KiwiSDR] done: 120 slots
+13:23:46 [03 15m KiwiSDR] done: 120 slots
+13:23:46 [01 15m KiwiSDR] done: 120 slots
+13:23:46 [00 15m KiwiSDR] done: 120 slots
+13:23:46 [07 17m KiwiSDR] done: 119 slots
+13:23:46 [05 17m KiwiSDR] done: 120 slots
+13:23:46 [https://gm0udl-1.tunnel.ubersdr.org/] wrote 120 slots to /Users/jps/github/ft8-validation-set/runs/r02/recordings/04_17m_gm0udl-1-tunnel-ubersdr-org/slots; 0 reconnects, gaps 0, overlaps 0
+13:23:46 [https://ea8-df4ue.tunnel.ubersdr.org/] wrote 120 slots to /Users/jps/github/ft8-validation-set/runs/r02/recordings/08_10m_ea8-df4ue-tunnel-ubersdr-org/slots; 0 reconnects, gaps 0, overlaps 0
+13:23:46 [04 17m UberSDR] done: 120 slots
+13:23:46 [08 10m UberSDR] done: 120 slots
+13:23:46 [https://gm0udl.tunnel.ubersdr.org/] wrote 120 slots to /Users/jps/github/ft8-validation-set/runs/r02/recordings/02_15m_gm0udl-tunnel-ubersdr-org/slots; 0 reconnects, gaps 0, overlaps 0
+13:23:46 [02 15m UberSDR] done: 120 slots
+13:23:46 audio done; waiting 720s more for late PSK Reporter uploads
+13:24:16 [spotter ON8ST] 26295 decodes
+13:24:16 [spotter M0EYT] 20638 decodes
+13:24:16 [spotter ONL-ODK] 17633 decodes
+13:24:16 [spotter GI3JMC] 12809 decodes
+13:24:16 [spotter N2EPE] 28168 decodes
+13:24:16 [spotter NY4Q] 20704 decodes
+13:24:16 [spotter WESSEX] 29603 decodes
+13:24:16 [spotter EI4HQ] 33869 decodes
+13:24:16 [spotter NB3A] 22036 decodes
+13:24:16 [spotter K1HTV-4] 33011 decodes
+13:24:16 [spotter VU24DX] 0 decodes
+13:24:16 [spotter YO3IVV] 12621 decodes
+13:24:16 [spotter F4VTQ] 21819 decodes
+13:24:16 [spotter M0XDK-1] 15105 decodes
+13:24:16 [spotter MA3265SWL] 16577 decodes
+13:24:16 [spotter K3FEF] 35563 decodes
+13:24:16 [spotter JN68JA] 16820 decodes
+13:24:16 [spotter G4EYR] 17054 decodes
+13:24:16 [spotter N7QXB] 8302 decodes
+13:24:16 [spotter KI4FBL] 6467 decodes
+13:24:16 [spotter VA3ROM] 6442 decodes
+13:24:16 [spotter ZP6KFX] 1732 decodes
+13:24:16 [spotter VE4DRK] 0 decodes
+13:24:16 [spotter OE2XZR] 14221 decodes
+13:24:16 [spotter PD2RPS] 21680 decodes
+13:24:16 [spotter OE3GBB-1] 29277 decodes
+13:24:16 [spotter P0HER] 0 decodes
+13:24:16 [spotter K1JFJ] 21177 decodes
+13:24:16 [spotter HEPPEN] 0 decodes
+13:24:16 [spotter OE9GHV] 8527 decodes
+13:24:16 [spotter HB9RYZ-1] 0 decodes
+13:24:16 [spotter M0LTE] 0 decodes
+13:24:16 [spotter HB3XDC] 8285 decodes
+13:24:16 [spotter DIG647] 8376 decodes
+13:24:16 [spotter G7TAJ] 9491 decodes
+13:24:16 [spotter EA8BFK] 29280 decodes
+13:24:16 [spotter M9TWM-1] 11851 decodes
+13:24:16 [spotter M9PSY-1] 0 decodes
+13:24:16 [spotter HB9RYZ] 20578 decodes
+13:24:16 [spotter K5JBT] 7024 decodes
+13:24:16 [spotter G4KCM] 21794 decodes
+13:24:16 [spotter M9PSY] 0 decodes
+13:24:16 [spotter SV1BTL] 0 decodes
+13:24:16 [spotter ON6URE-TEL] 21809 decodes
+13:24:16 [spotter DK0KK] 11186 decodes
+13:24:16 [spotter GM0UDL-2] 3477 decodes
+13:24:16 [spotter K1RA] 0 decodes
+13:24:16 [spotter STUEY3D] 21651 decodes
+13:24:16 [spotter ON6URE-BTL] 16233 decodes
+13:24:16 [spotter PT2FHC] 8979 decodes
+13:24:16 [spotter AIRSDR] 8266 decodes
+13:24:16 [spotter F5VBD] 0 decodes
+13:24:16 [spotter S55HH] 0 decodes
+13:24:16 [spotter ROCKSDR] 0 decodes
+13:24:16 [spotter WT8P] 0 decodes
+13:24:16 [spotter KG6NFJ] 6271 decodes
+13:24:16 [spotter KB5AVY] 5818 decodes
+13:24:16 [spotter VE2SUS] 12 decodes
+13:24:16 [spotter K1YW] 0 decodes
+13:24:16 [spotter VU2CPL] 0 decodes
+13:24:16 [spotter KH2R] 0 decodes
+13:24:16 [spotter N9WTG] 0 decodes
+13:24:16 [spotter PP5RCA] 0 decodes
+13:24:33 [pskr] 363326 spots so far
+13:25:33 [pskr] 371891 spots so far
+13:26:33 [pskr] 385789 spots so far
+13:27:33 [pskr] 399885 spots so far
+13:28:33 [pskr] 413050 spots so far
+13:29:33 [pskr] 427804 spots so far
+13:30:33 [pskr] 439598 spots so far
+13:31:33 [pskr] 450673 spots so far
+13:32:33 [pskr] 463631 spots so far
+13:33:33 [pskr] 477211 spots so far
+13:34:33 [pskr] 490663 spots so far
+13:35:33 [pskr] 502855 spots so far
+13:35:46 [pskr] done: 504921 spots -> /Users/jps/github/ft8-validation-set/runs/r02/pskr_spots.jsonl

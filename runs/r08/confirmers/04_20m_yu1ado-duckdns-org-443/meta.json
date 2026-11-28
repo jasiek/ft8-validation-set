@@ -1,0 +1,29 @@
+{
+ "url": "http://yu1ado.duckdns.org:443/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.123",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.123",
+ "sdr_id": "rtlsdr",
+ "profile_id": "780c182b-2a86-4c82-9a37-60ab8e717fc4",
+ "center_freq": 14000000,
+ "samp_rate": 1024000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 4,
+ "lat_lon": {
+  "lat": 43.57657600667678,
+  "lon": 21.337048407505538
+ },
+ "asl": 200,
+ "location": "Krusevac, Serbia",
+ "locator": "KN03qn",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794960211.800978,
+ "t_end_planned": 1794962111.001176
+}

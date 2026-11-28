@@ -1,0 +1,16 @@
+spots indexed: 285261 for 1875 (band, call) pairs; reporters per band: 15m=1355, 17m=964
+xconf pool: 6 receivers in 1 run folder(s), 25322 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_15m_f1jeksdr1-ddns-net-8073              15m  5115    3953     821     209       6       2     124  100.0%
+01_15m_shtsf-ddns-net-8073                  15m  5121    3897     841     219       5       3     156  99.9%
+03_15m_hb9re-ddns-net-8081                  15m  3970    3015     694     136       0       0     125  100.0%
+05_17m_sdr-autreradioautreculture-com-8074  17m  4418    3302     857     226       0       1      32  100.0%
+06_17m_5-10-166-25-8073                     17m  3630    2725     778      78       0       1      48  100.0%
+07_17m_kiwisdr56-ddns-net-8073              17m  3480    2616     738     100       0       5      21  99.9%
+TOTAL                                           25734   19508    4729     968      11      12     506  100.0%
+
+of checkable decodes: slot-confirmed 77.3%, xconf-only 18.7%, active-only 3.8%, repeat-only 0.0%, unconfirmed 0.0%
+in slots shared with a receiver >= 50 km away: 25734 decodes, cross-confirmed 21890 (85.1%); of 25228 checkable: slot 19508 (77.3%), confirmed (slot or xconf) 24237 (96.1%)
+slot matches only from reporters within 50 km (not counted as `slot`): 7
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+0, 03=+0, 05=+0, 06=+14, 07=+14

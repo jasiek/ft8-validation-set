@@ -1,0 +1,29 @@
+{
+ "url": "https://openwebrx.db0nmb.de/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "9b48638e-8159-4ed7-a4d2-7c4277986a6d",
+ "profile_id": "758f56e1-3769-483f-8477-86fa14dde66c",
+ "center_freq": 14175000,
+ "samp_rate": 384000,
+ "audio_compression": "none",
+ "max_clients": 20,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 51.131656,
+  "lon": 11.837259
+ },
+ "asl": 225,
+ "location": "",
+ "locator": "JO51wd",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931672.212094,
+ "t_end_planned": 1794933566.000196
+}

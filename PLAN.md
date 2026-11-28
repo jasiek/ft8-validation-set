@@ -704,4 +704,7 @@ every continent, and day, dawn/dusk and night. r02's two Kiwi bands count if the
 ## Open questions for the user
 
 - Answered 2026-11-17: decisions 9–11 (dry runs count, `unconf` per slot, unattended runs with `RELAX_REGION`).
-- Storage for `runs/` (3c) is still open.
+- Storage for `runs/` (3c): the user asked on 2026-11-28 to commit the recordings and push them to Git LFS
+  in this repo. Committed: r02, r05–r14 (the set's runs; 7,172 FLAC slots, 1,391 MB, plus 262 `.jsonl.xz`,
+  38 MB), each packed copy first unpacked byte for byte to its manifest (7,819 files). Not committed: r01, r03,
+  r04, the failed plans, and `runs/*/excluded-ubersdr/` (gitignored).

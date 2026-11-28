@@ -1,0 +1,29 @@
+{
+ "url": "https://ea1rcr.org/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.125",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.125",
+ "sdr_id": "rtlsdr",
+ "profile_id": "40m",
+ "center_freq": 7500000,
+ "samp_rate": 1024000,
+ "audio_compression": "adpcm",
+ "max_clients": 16,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 42.5958758770379,
+  "lon": -2.69138476530048
+ },
+ "asl": 200,
+ "location": "Logro\u00f1o, La Rioja, Espa\u00f1a",
+ "locator": "IN82po",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938673.002035,
+ "t_end_planned": 1794940571.017592
+}

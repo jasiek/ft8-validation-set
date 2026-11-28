@@ -1,0 +1,23 @@
+{
+ "station": "EI0CF Finbar O'Connor | Malin, County Donegal,  Ireland",
+ "lat": 55.289837,
+ "lon": -7.262482,
+ "label": "EI0CF Finbar O'Connor | Malin, County Donegal,  Ireland",
+ "version": "1.902.0",
+ "url": "http://malinheadkiwi.hopto.org:8073/",
+ "type": "KiwiSDR",
+ "grid": "IO65IH",
+ "gps_good": "0",
+ "loc_check": "3 km from IO65IH centre (limit 14)",
+ "band": "17m",
+ "probe_decodes": 35,
+ "probe_sample": [
+  "120100   8  0.1  722 ~  <...> IK8HIS JN71",
+  "120100  17  0.2 2334 ~  HB9PAE N1NK 73",
+  "120100   0  0.2 1328 ~  CQ EH5CCE IM99",
+  "120100   2  0.1 1897 ~  <...> HA/G4RCR",
+  "120100  24  0.1 2522 ~  R9JQ/6 <...> 73"
+ ],
+ "freq_khz": 18100.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r10/recordings/04_17m_malinheadkiwi-hopto-org-8073"
+}

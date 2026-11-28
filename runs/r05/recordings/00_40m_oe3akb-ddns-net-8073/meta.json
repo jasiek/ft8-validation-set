@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, OE3AKB,Oberwoelbling, AUSTRIA",
+ "lat": 48.32,
+ "lon": 15.58,
+ "label": "0-30 MHz SDR, OE3AKB,Oberwoelbling, AUSTRIA",
+ "version": "1.902.0",
+ "url": "http://oe3akb.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN78sh",
+ "gps_good": "5",
+ "loc_check": "3 km from JN78sh centre (limit 14)",
+ "band": "40m",
+ "probe_decodes": 48,
+ "probe_sample": [
+  "160445   5  0.1 1991 ~  A61DD OK1MAT JO60",
+  "160445  18  0.1 2543 ~  CQ YO6LM KN25",
+  "160445  -6  0.1 1900 ~  PD2XX RA3LAT KO65",
+  "160445   7  0.2 2267 ~  CQ SN0SK JO93",
+  "160445  19  0.4 2598 ~  <...> OK1BID JO60"
+ ],
+ "freq_khz": 7074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r05/recordings/00_40m_oe3akb-ddns-net-8073"
+}

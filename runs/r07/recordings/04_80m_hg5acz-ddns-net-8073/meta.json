@@ -1,0 +1,23 @@
+{
+ "station": "1.7-30 MHz SDR, HG5ACZ, Hungary, JN87pq, FD4 windom",
+ "lat": 47.69104,
+ "lon": 17.253259,
+ "label": "1.7-30 MHz SDR, HG5ACZ, Hungary, JN87pq, FD4 windom",
+ "version": "1.902.0",
+ "url": "http://hg5acz.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN87pq",
+ "gps_good": "7",
+ "loc_check": "3 km from JN87pq centre (limit 14)",
+ "band": "80m",
+ "probe_decodes": 39,
+ "probe_sample": [
+  "180145  -2  0.1 2504 ~  CQ R2DVN KO94",
+  "180145   3  0.2 1666 ~  PA4GDR OK1FKY -14",
+  "180145  21  0.1  504 ~  SV9MBH OE2CAL -17",
+  "180145  14  0.2 2904 ~  RX1AB UA2FBW KO04",
+  "180145  -4  0.1 1908 ~  <...> IU8WPS JN70"
+ ],
+ "freq_khz": 3573.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r07/recordings/04_80m_hg5acz-ddns-net-8073"
+}

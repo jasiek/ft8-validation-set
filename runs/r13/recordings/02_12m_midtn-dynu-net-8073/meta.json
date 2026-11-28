@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, WPC4ALP, Middle Tennessee, USA",
+ "lat": 36.24,
+ "lon": -86.64,
+ "label": "0-30 MHz SDR, WPC4ALP, Middle Tennessee, USA",
+ "version": "1.902.0",
+ "url": "http://midtn.dynu.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "EM66",
+ "gps_good": "1",
+ "loc_check": "43 km from EM66 centre (limit 115)",
+ "band": "12m",
+ "probe_decodes": 5,
+ "probe_sample": [
+  "152715   2  0.5 2060 ~  CQ V31MA EK57",
+  "152715  -7  0.3  700 ~  KC1UVP EA2KP -10",
+  "152715 -18  0.5 1836 ~  GW4CQZ W4SO -11",
+  "152715 -23  0.3 1910 ~  EA5KB PY4PK GH61",
+  "152715  -9  1.5 2468 ~  C91RU WB4KTF EM10"
+ ],
+ "freq_khz": 24915.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r13/recordings/02_12m_midtn-dynu-net-8073"
+}

@@ -1,0 +1,22 @@
+# seed 1909704937
+# commit 2c2dcc276882f4eacb01f0b61cc9d2c105b15de6
+# runs runs/r02 runs/r05 runs/r06 runs/r07 runs/r08 runs/r09 runs/r10 runs/r11 runs/r12 runs/r13 runs/r14
+# block = 8 scored slots after 2 lead-in slots; line = run folder first_scored_slot
+# runs/r05: only slots before 261117_162815
+# small: 16 blocks, greedy cover of band/region/time of day, density levels
+runs/r02 00_15m_f1jeksdr1-ddns-net-8073 261115_120615
+runs/r02 06_17m_5-10-166-25-8073 261115_120815
+runs/r05 01_40m_109-164-114-15-8073 261117_161245
+runs/r06 02_10m_23-28-39-73-8073 261117_172715
+runs/r08 04_30m_w3piesdr-ddns-net-8073 261118_001030
+runs/r08 07_20m_itapeva-websdr-com-br-8973 261118_001830
+runs/r09 03_30m_kiwisdr-tko-zlwan-net-8073 261118_061415
+runs/r10 03_20m_alfaromeo170-myqnapcloud-com-8073 261118_123100
+runs/r10 08_20m_la6lukiwisdrth-ddns-net-8073 261118_121900
+runs/r10 08_20m_la6lukiwisdrth-ddns-net-8073 261118_123100
+runs/r11 02_80m_internal-croci-it-8073 261118_192330
+runs/r11 04_160m_pdbh2d76wb7bt5z2-myfritz-net-8073 261118_190730
+runs/r12 01_30m_92-108-29-14-8073 261118_201415
+runs/r12 03_40m_ea8bfk-ddns-net-8073 261118_202430
+runs/r13 02_12m_midtn-dynu-net-8073 261119_155345
+runs/r14 02_60m_hb9ttu-dyndns-org-8073 261120_064515

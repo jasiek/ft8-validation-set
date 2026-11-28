@@ -1,0 +1,29 @@
+{
+ "url": "http://sdrkosutnjak.321.rs:8073/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.124",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.124",
+ "sdr_id": "88cd8095-91b7-4509-a044-e6d86e4affe2",
+ "profile_id": "d29879ef-9265-43ca-9ada-f9aa85654e11",
+ "center_freq": 7100000,
+ "samp_rate": 910000,
+ "audio_compression": "adpcm",
+ "max_clients": 40,
+ "users_before": 7,
+ "lat_lon": {
+  "lat": 44.75897710057063,
+  "lon": 20.42326563848707
+ },
+ "asl": 201,
+ "location": "Ko\u0161utnjak, Beograd",
+ "locator": "KN04fs",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795031966.3160992,
+ "t_end_planned": 1795033856.0009298
+}

@@ -1,0 +1,24 @@
+{
+ "station": "KiwiSDR at Taikorea Road | Palmerston North, New Zealand",
+ "lat": -40.36,
+ "lon": 175.38,
+ "label": "KiwiSDR at Taikorea Road | Palmerston North, New Zealand",
+ "version": "1.842.0",
+ "url": "http://kiwisdr.tko.zlwan.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "RE79qp",
+ "gps_good": "1",
+ "loc_check": "1 km from RE79qp centre (limit 14)",
+ "band": "30m",
+ "probe_decodes": 29,
+ "probe_sample": [
+  "060045  -2  2.4  619 ~  R2BPS RW6HPS -05",
+  "060045   1  1.1 1453 ~  C8K EA5HM IM99",
+  "060045  13  1.0 2641 ~  <...> R7KKO +04",
+  "060045   1  1.0 1784 ~  I3WXX UA3PAB R+00",
+  "060045  -2  0.0  698 ~  CQ KB8GUN EM89"
+ ],
+ "freq_khz": 10136.0,
+ "relaxed_group": true,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r09/recordings/03_30m_kiwisdr-tko-zlwan-net-8073"
+}

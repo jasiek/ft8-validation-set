@@ -1,0 +1,28 @@
+spots indexed: 349658 for 2145 (band, call) pairs; reporters per band: 30m=1147, 40m=1947
+xconf pool: 21 receivers in 1 run folder(s), 35536 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_30m_emeraldsdr-ddns-net-8073             30m  1987    1435     379     157       0       3      13  99.8%
+01_30m_92-108-29-14-8073                    30m  1177     838     294      26       0       2      17  99.8%
+02_30m_kiwi-ea2rcf-org-8073                 30m  1444    1045     273     123       0       0       3  100.0%
+03_40m_ea8bfk-ddns-net-8073                 40m  6990    5732     974     243       0       7      34  99.9%
+TOTAL                                           11598    9050    1920     549       0      12      67  99.9%
+
+of checkable decodes: slot-confirmed 78.5%, xconf-only 16.7%, active-only 4.8%, repeat-only 0.0%, unconfirmed 0.1%
+in slots shared with a receiver >= 50 km away: 11598 decodes, cross-confirmed 7578 (65.3%); of 11531 checkable: slot 9050 (78.5%), confirmed (slot or xconf) 10970 (95.1%)
+slot matches only from reporters within 50 km (not counted as `slot`): 0
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+0, 02=+0, 03=+0
+
+unconfirmed:
+  00_30m_emeraldsdr-ddns-net-807 261118_202630   939.0  <...> NF4ISK JM96
+  00_30m_emeraldsdr-ddns-net-807 261118_202645  2694.0  3M8FKG RJ7XEU CH09
+  00_30m_emeraldsdr-ddns-net-807 261118_202700  2511.0  EU2LUQ 0O4DSU 529 3802
+  01_30m_92-108-29-14-8073       261118_200100  2907.0  CQ XYU 0C48TWT
+  01_30m_92-108-29-14-8073       261118_201215   582.0  RA4MQU 3M5JAB 589 7311
+  03_40m_ea8bfk-ddns-net-8073    261118_200700   893.0  IB3QVT WQ2MUH/P R DE56
+  03_40m_ea8bfk-ddns-net-8073    261118_201300   328.0  CQ DX IN80CE
+  03_40m_ea8bfk-ddns-net-8073    261118_201700  2837.0  CQ MX4AMQ MF29
+  03_40m_ea8bfk-ddns-net-8073    261118_201745  1656.0  BW5VDM YP3AAP R 559 3353
+  03_40m_ea8bfk-ddns-net-8073    261118_201930  2562.0  CQ 8J8KWQ EC92
+  03_40m_ea8bfk-ddns-net-8073    261118_202830  1221.0  HY1YUG ZT5NHJ KJ42
+  03_40m_ea8bfk-ddns-net-8073    261118_202930  1271.0  CQ OF3CKJ FN70

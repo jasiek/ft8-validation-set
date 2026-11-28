@@ -1,0 +1,29 @@
+{
+ "url": "http://nc-home.tgws.de:8773/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "135dea3d-d03c-40ee-849f-5c0abbc3421b",
+ "profile_id": "fcbb7b87-c44b-480f-8b7a-4b9c2f2ca920",
+ "center_freq": 7000000,
+ "samp_rate": 1000000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 3,
+ "lat_lon": {
+  "lat": 50.82,
+  "lon": 7.62
+ },
+ "asl": 210,
+ "location": "Windeck,NRW,FRG",
+ "locator": "JO30tt",
+ "session_timeout": 9000,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931673.2428212,
+ "t_end_planned": 1794933566.000148
+}

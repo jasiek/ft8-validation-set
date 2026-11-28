@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr.fomitchev.net/",
+ "type": "OpenWebRX",
+ "band": "60m",
+ "dial_hz": 5357000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "2de69a55-afcf-4f6d-aa1a-d4be71c698d6",
+ "profile_id": "60mFT8",
+ "center_freq": 5350000,
+ "samp_rate": 62500,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 1,
+ "lat_lon": {
+  "lat": 38.943781769843426,
+  "lon": -104.74556
+ },
+ "asl": 2040,
+ "location": "Colorado Springs, CO, USA",
+ "locator": "DM78pw",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1795155498.517708,
+ "t_end_planned": 1795157396.0004659
+}

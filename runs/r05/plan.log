@@ -1,0 +1,49 @@
+17:04:43 89 fresh Kiwis pass status and location checks (of 238 sites)
+17:04:43 probing 40 (Kiwi, band) pairs
+17:05:20 band 17m: 5 Kiwis with >= 5 decodes/slot: OH6HPS SDR, 160m h(62,26), F1UBL - JN08 near (49,2), 13RF029📶📻0-30 MHz (52,13), 1.7-30 MHz SDR, HG(48,17), OE4XLC Markt Allha(47,16)
+17:05:20 band 20m: 3 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR KiwiS(46,10), Eckrot's Kiwi II, (51,12), [DL0073SWL]  Berli(52,13)
+17:05:20 band 30m: 2 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR, HA2N(48,19), 0-30 MHz SDR, VICT(49,3)
+17:05:20 band 40m: 5 Kiwis with >= 5 decodes/slot: 0-30 MHz SDR, OE3A(48,16), 0-30 MHz SDR, DX.C(50,13), 0-30 MHz SDR, Welb(52,1), 0-30 MHZ KIWISDR |(52,8), 0-32 MHz SDR, HB9T(47,9)
+17:05:20 band 40m: 3 Kiwis, 137 probe decodes/slot
+17:05:20 band 20m: 3 Kiwis, 91 probe decodes/slot
+17:05:20 chosen 40m     48  http://oe3akb.ddns.net:8073/  0-30 MHz SDR, OE3AKB,Oberwoelbling, AUST
+17:05:20 chosen 40m     45  http://109.164.114.15:8073/  0-30 MHz SDR, DX.CZ | Marianske Lazne, C
+17:05:20 chosen 40m     44  http://ixworthsdr.hopto.org:8073/  0-30 MHz SDR, Welbrook ALA1530N Loop, SW
+17:05:20 chosen 20m     49  http://www.dxcluster.world/  0-30 MHz SDR KiwiSDR | IW2KPL Franco | A
+17:05:20 chosen 20m     31  http://erserver.ddns.net:8074/  Eckrot's Kiwi II, 0-30 MHz SDR, Thuringi
+17:05:20 chosen 20m     11  http://thomas0177.ddns.net:8074/  [DL0073SWL]  Berlin - Lichterfelde 🇩🇪🇩🇪🇩
+17:07:33 scan: 432 instances, 38 live (instance, band) pairs on ['20m', '40m']
+17:07:33 confirmer 20m  0/20  http://82.67.147.130:8080/
+17:07:33 confirmer 20m  0/8  http://in91np.ddns.net:8073/
+17:07:33 confirmer 20m  0/4  http://owrxbreezand.duckdns.org/
+17:07:33 confirmer 20m  1/20  http://sdr.ukvpn.cloud:91/
+17:07:33 confirmer 20m  0/8  http://webrx.ddns.net/
+17:07:33 confirmer 20m  0/20  https://14alt266.freeboxos.fr/openwebrx/
+17:07:33 confirmer 20m  0/20  https://bn-rx.bluecylabs.com/
+17:07:33 confirmer 20m  1/25  https://fullerton.w6mfb.com/
+17:07:33 confirmer 20m  1/20  https://openwebrx.db0nmb.de/
+17:07:33 confirmer 20m  1/10  https://owrxp.ng5p.com/
+17:07:33 confirmer 20m  2/25  https://rx.oh6ah.fi/
+17:07:33 confirmer 20m  0/5  https://rx.xv2da.com/
+17:07:33 confirmer 20m  0/10  https://sdr.s59ekl.si/
+17:07:33 confirmer 20m  1/20  https://sdr.surrealservers.net/
+17:07:33 confirmer 40m  0/5  http://9v1kg.bpmsg.com:8074/
+17:07:33 confirmer 40m  3/20  http://nc-home.tgws.de:8773/
+17:07:33 confirmer 40m  0/20  http://radarmaarssen.nl:8073/
+17:07:33 confirmer 40m  1/15  http://raveheart.goip.de:8073/
+17:07:33 confirmer 40m  6/40  http://sdrkosutnjak.321.rs:8073/
+17:07:33 confirmer 40m  0/20  http://sdrmaarssen.nl:8073/
+17:07:33 confirmer 40m  0/5  http://sv9tnf.ham.gd:8073/
+17:07:33 confirmer 40m  0/5  http://thomas0177.ddns.net:8077/
+17:07:33 confirmer 40m  2/15  https://3.websdr.jestok.com/
+17:07:33 confirmer 40m  4/12  https://ec5m.ddns.net/
+17:07:33 confirmer 40m  0/7  https://openwebrx.iv3hqc.it/
+17:07:33 confirmer 40m  2/5  https://openwebrx.zl3bcj.duckdns.org/
+17:07:33 confirmer 40m  2/10  https://sdr-1.giarel.li/
+17:07:33 confirmer 40m  19/100  https://sdr-serpuhov.ru/
+17:07:33 confirmer 40m  0/20  https://sdr.henry.lan64.de/
+17:07:33 confirmer 40m  0/32  https://sdr.pajadam.me/
+17:07:33 confirmer 40m  1/4  https://sdr.vanish125.netcraze.pro/
+17:07:33 confirmer 40m  0/20  https://sdr.wireless-access.de:9078/
+17:07:33 confirmer 40m  2/100  https://ub3aww.ru:8073/
+17:07:33 33 confirmers on ['20m', '40m']

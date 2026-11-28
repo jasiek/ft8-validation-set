@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, DX.CZ | Marianske Lazne, Czech",
+ "lat": 49.94,
+ "lon": 12.56,
+ "label": "0-30 MHz SDR, DX.CZ | Marianske Lazne, Czech",
+ "version": "1.902.0",
+ "url": "http://109.164.114.15:8073/",
+ "type": "KiwiSDR",
+ "grid": "JN69GW",
+ "gps_good": "3",
+ "loc_check": "1 km from JN69GW centre (limit 14)",
+ "band": "40m",
+ "probe_decodes": 45,
+ "probe_sample": [
+  "160445   4  0.7 1502 ~  DG5NAB PA0WDN -24",
+  "160445  16  0.1 2543 ~  CQ YO6LM KN25",
+  "160445  11  0.3 1569 ~  RM0F HA7TM JN97",
+  "160445  -5  0.1 1900 ~  PD2XX RA3LAT KO65",
+  "160445  17  0.4  358 ~  EW2MS DK9ZC 73"
+ ],
+ "freq_khz": 7074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r05/recordings/01_40m_109-164-114-15-8073"
+}

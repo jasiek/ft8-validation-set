@@ -1,0 +1,29 @@
+{
+ "url": "http://sdrmaarssen.nl:8073/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "d1703c19-d23e-463f-a9a4-5296a0a96b61",
+ "profile_id": "beae558a-83b4-413e-95fc-23151ffca40f",
+ "center_freq": 7100000,
+ "samp_rate": 250000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 52.12904,
+  "lon": 5.0189
+ },
+ "asl": 12,
+ "location": "Maarssen, The Netherlands",
+ "locator": "JO22md",
+ "session_timeout": 3600,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938677.870978,
+ "t_end_planned": 1794940571.000322
+}

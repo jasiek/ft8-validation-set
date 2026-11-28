@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR | DL3ZID    Schwerin",
+ "lat": 53.599,
+ "lon": 11.329,
+ "label": "0-30 MHz SDR | DL3ZID    Schwerin",
+ "version": "1.902.0",
+ "url": "http://pdbh2d76wb7bt5z2.myfritz.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "JO53PO",
+ "gps_good": "6",
+ "loc_check": "3 km from JO53PO centre (limit 14)",
+ "band": "160m",
+ "probe_decodes": 16,
+ "probe_sample": [
+  "185745   4  0.3 1700 ~  OH0Z IT9GUL JM78",
+  "185745  14  0.2 1769 ~  GM1DMC LX1JH R-10",
+  "185745  -2  0.2 2324 ~  RA9AJ DL1MEV JN58",
+  "185745  -9  0.2 2195 ~  LY7M R3LDK KO64",
+  "185745  -7  0.2 2487 ~  SP6AXW F4HGF 73"
+ ],
+ "freq_khz": 1840.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r11/recordings/04_160m_pdbh2d76wb7bt5z2-myfritz-net-8073"
+}

@@ -1,0 +1,23 @@
+{
+ "station": "N8GA Flatfoot KiwiSDR #3 | Cable, OH",
+ "lat": 40.187121,
+ "lon": -83.648692,
+ "label": "N8GA Flatfoot KiwiSDR #3 | Cable, OH",
+ "version": "1.902.0",
+ "url": "http://hill.n8ga.org:8075/",
+ "type": "KiwiSDR",
+ "grid": "EN80ee",
+ "gps_good": "8",
+ "loc_check": "2 km from EN80ee centre (limit 14)",
+ "band": "12m",
+ "probe_decodes": 5,
+ "probe_sample": [
+  "152715  17  0.4 1833 ~  GW4CQZ W4SO -11",
+  "152715  -3  0.2  696 ~  KC1UVP EA2KP -10",
+  "152715  10  1.3 2464 ~  C91RU WB4KTF EM10",
+  "152715 -16  0.4 2057 ~  CQ V31MA EK57",
+  "152715 -25  1.3 1293 ~  VE1JBC OZ1IIL JO47"
+ ],
+ "freq_khz": 24915.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r13/recordings/01_12m_hill-n8ga-org-8075"
+}

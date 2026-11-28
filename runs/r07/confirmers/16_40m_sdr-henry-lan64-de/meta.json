@@ -1,0 +1,29 @@
+{
+ "url": "https://sdr.henry.lan64.de/",
+ "type": "OpenWebRX",
+ "band": "40m",
+ "dial_hz": 7074000,
+ "version": "v1.2.119",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.119",
+ "sdr_id": "77e1092a-8042-49e2-a7cc-3b72d74303d8",
+ "profile_id": "57e96479-4946-4758-888e-a5374e3c602a",
+ "center_freq": 7020000,
+ "samp_rate": 2400000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 50.9450462296244,
+  "lon": 13.6703080233291
+ },
+ "asl": 200,
+ "location": "Dresden ,Germany",
+ "locator": "JO60uw",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794938680.087769,
+ "t_end_planned": 1794940571.000428
+}

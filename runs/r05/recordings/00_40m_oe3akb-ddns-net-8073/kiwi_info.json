@@ -1,0 +1,6 @@
+{
+ "sample_rate": 11998.932811,
+ "inactivity_timeout_mins": 60,
+ "ip_limit_mins": 240,
+ "chan_no_pwd": 0
+}

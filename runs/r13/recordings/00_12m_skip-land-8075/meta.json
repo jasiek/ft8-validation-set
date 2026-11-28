@@ -1,0 +1,23 @@
+{
+ "station": "skip.land #3 | ScratchMoney's 0-30 MHz 8 Channel KiwiSDR (v2) | Full-wave 80m Skywire horizontal Loop. BEST Kiwi SNR in South USA @ night!",
+ "lat": 30.109409,
+ "lon": -92.124941,
+ "label": "skip.land #3 | ScratchMoney's 0-30 MHz 8 Channel KiwiSDR (v2) | Full-wave 80m Skywire horizontal Loop. BEST Kiwi SNR in South USA @ night!",
+ "version": "1.902.0",
+ "url": "http://skip.land:8075/",
+ "type": "KiwiSDR",
+ "grid": "EM30wc",
+ "gps_good": "4",
+ "loc_check": "1 km from EM30wc centre (limit 15)",
+ "band": "12m",
+ "probe_decodes": 12,
+ "probe_sample": [
+  "152715  15  0.4 2775 ~  WF1B WD8QLY R+06",
+  "152715   6  0.2  697 ~  KC1UVP EA2KP -10",
+  "152715  16  0.4 2057 ~  CQ V31MA EK57",
+  "152715  12  0.5 1514 ~  PE9JAN K8LMH -18",
+  "152715  -5  1.4 2465 ~  C91RU WB4KTF EM10"
+ ],
+ "freq_khz": 24915.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r13/recordings/00_12m_skip-land-8075"
+}

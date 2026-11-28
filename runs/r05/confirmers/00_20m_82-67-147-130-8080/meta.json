@@ -1,0 +1,29 @@
+{
+ "url": "http://82.67.147.130:8080/",
+ "type": "OpenWebRX",
+ "band": "20m",
+ "dial_hz": 14074000,
+ "version": "v1.2.130",
+ "server_hello": "CLIENT DE SERVER server=openwebrx version=v1.2.130",
+ "sdr_id": "sdrplay",
+ "profile_id": "5673ff4a-8c76-4cb9-818e-935fc739549f",
+ "center_freq": 14175000,
+ "samp_rate": 384000,
+ "audio_compression": "adpcm",
+ "max_clients": 20,
+ "users_before": 0,
+ "lat_lon": {
+  "lat": 50.20411309776767,
+  "lon": 2.584360575239688
+ },
+ "asl": 160,
+ "location": "La Cauchie",
+ "locator": "JO10he",
+ "session_timeout": 0,
+ "passband_hz": [
+  200,
+  3000
+ ],
+ "t_start": 1794931673.913673,
+ "t_end_planned": 1794933566.0001688
+}

@@ -1,0 +1,9 @@
+00_15m_f1jeksdr1-ddns-net-8073                slots=120  decodes=5115
+01_15m_shtsf-ddns-net-8073                    slots=120  decodes=5121
+02_15m_gm0udl-tunnel-ubersdr-org              slots=120  decodes=5389
+03_15m_hb9re-ddns-net-8081                    slots=120  decodes=3970
+04_17m_gm0udl-1-tunnel-ubersdr-org            slots=120  decodes=4387
+05_17m_sdr-autreradioautreculture-com-8074    slots=120  decodes=4418
+06_17m_5-10-166-25-8073                       slots=120  decodes=3630
+07_17m_kiwisdr56-ddns-net-8073                slots=119  decodes=3480
+08_10m_ea8-df4ue-tunnel-ubersdr-org           slots=120  decodes=7948

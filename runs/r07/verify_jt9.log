@@ -1,0 +1,35 @@
+spots indexed: 410654 for 2403 (band, call) pairs; reporters per band: 40m=2112, 80m=871
+xconf pool: 30 receivers in 1 run folder(s), 63517 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_40m_fenuradio-kiwi2-ddns-net-8074        40m  6499    4917    1397     142       0       2      41  100.0%
+01_40m_kiwi-x26-de                          40m  5850    4366    1319     120       0       5      40  99.9%
+02_40m_dl1dam-feste-ip-net-8185             40m  2844    2172     636      10       0       4      22  99.9%
+03_80m_194-36-182-122-8073                  80m  5141    3183    1693     126       0       3     136  99.9%
+04_80m_hg5acz-ddns-net-8073                 80m  4269    2621    1471      52       0       2     123  100.0%
+05_80m_77-119-233-129-8073                  80m  2961    1785    1038      24       0       1     113  100.0%
+TOTAL                                           27564   19044    7554     474       0      17     475  99.9%
+
+of checkable decodes: slot-confirmed 70.3%, xconf-only 27.9%, active-only 1.7%, repeat-only 0.0%, unconfirmed 0.1%
+in slots shared with a receiver >= 50 km away: 27564 decodes, cross-confirmed 25217 (91.5%); of 27089 checkable: slot 19044 (70.3%), confirmed (slot or xconf) 26598 (98.2%)
+slot matches only from reporters within 50 km (not counted as `slot`): 4
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+68, 02=+0, 03=+3, 04=+0, 05=+0
+
+unconfirmed:
+  00_40m_fenuradio-kiwi2-ddns-ne 261117_181845  1296.0  B58TRG RL3EJD/P R PH49
+  00_40m_fenuradio-kiwi2-ddns-ne 261117_182615  1605.0  EX7CQ G67PAF NR42
+  01_40m_kiwi-x26-de             261117_180800  1603.0  D70IOG KX1WNY 599 7810
+  01_40m_kiwi-x26-de             261117_180845  1200.0  CQ 7Z1DM LL46
+  01_40m_kiwi-x26-de             261117_182245  2491.0  9M6RVS/P 4S6CFV R QF94
+  01_40m_kiwi-x26-de             261117_182815  1363.0  KP6KIT PK7DYS R PD95
+  01_40m_kiwi-x26-de             261117_183415  2377.0  T75ZWG U46MCE 231
+  02_40m_dl1dam-feste-ip-net-818 261117_180700  1463.0  71/K1ABC 23
+  02_40m_dl1dam-feste-ip-net-818 261117_182745  2591.0  CQ ID5HDK GC90
+  02_40m_dl1dam-feste-ip-net-818 261117_182900  1683.0  2C0INC HF6FLB R LR03
+  02_40m_dl1dam-feste-ip-net-818 261117_183315   283.0  CQ IMO50/E4FCY
+  03_80m_194-36-182-122-8073     261117_181115  2693.0  NF6FNI GP5WTG/P -11
+  03_80m_194-36-182-122-8073     261117_182430  3002.0  JR8VRJ 8E2EV 549 5160
+  03_80m_194-36-182-122-8073     261117_183300  1308.0  <...> B9/0X9600/G
+  04_80m_hg5acz-ddns-net-8073    261117_180815  1313.0  <...> B9/0X9600/G
+  04_80m_hg5acz-ddns-net-8073    261117_181115   216.0  B1WCD EP9DNA R 539 3183
+  05_80m_77-119-233-129-8073     261117_183000  1159.0  FQ2FOY TH3RNB 599 4036

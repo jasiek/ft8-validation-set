@@ -1,0 +1,24 @@
+{
+ "station": "0-30 MHz SDR, EA8BFK, Fuerteventura, Canary Islands",
+ "lat": 28.60994,
+ "lon": -13.842623,
+ "label": "0-30 MHz SDR, EA8BFK, Fuerteventura, Canary Islands",
+ "version": "1.902.0",
+ "url": "http://ea8bfk.ddns.net:8073/",
+ "type": "KiwiSDR",
+ "grid": "IL38bo",
+ "gps_good": "1",
+ "loc_check": "3 km from IL38bo centre (limit 15)",
+ "band": "40m",
+ "probe_decodes": 70,
+ "probe_sample": [
+  "195530  -9  0.1 1503 ~  E75C M0CQL IO93",
+  "195530   4  1.0 1800 ~  SN0SK F4MGP R+06",
+  "195530  17  0.2  601 ~  CQ LA6RJA JO38",
+  "195530  -7  0.1 2254 ~  2E0PMS F6BEC 73",
+  "195530   1  0.1  813 ~  UA6YW OZ2HC RR73"
+ ],
+ "freq_khz": 7074.0,
+ "relaxed_group": true,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r12/recordings/03_40m_ea8bfk-ddns-net-8073"
+}

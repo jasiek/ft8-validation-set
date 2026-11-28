@@ -1,0 +1,23 @@
+{
+ "station": "[DL0073SWL]  Berlin - Lichterfelde \ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea",
+ "lat": 52.41876,
+ "lon": 13.30633,
+ "label": "0-32 MHz \ud83d\ude03 [DL0073SWL] \ud83d\ude03 KiwiSDR Berlin/Lichterfelde Germany \ud83d\udcfb\ud83c\udfb6\ud83c\udfb6\ud83c\udfb6\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83d\ude03\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83c\udde9\ud83c\uddea\ud83c\udfb6\ud83c\udfb6\ud83c\udfb6\ud83d\udcfb",
+ "version": "1.902.0",
+ "url": "http://thomas0177.ddns.net:8074/",
+ "type": "KiwiSDR",
+ "grid": "JO62pk",
+ "gps_good": "4",
+ "loc_check": "2 km from JO62pk centre (limit 14)",
+ "band": "20m",
+ "probe_decodes": 11,
+ "probe_sample": [
+  "160445   4  0.4 2659 ~  <...> UA6FM -10",
+  "160445   7  0.6 1576 ~  W9AV R7DX KN84",
+  "160445 -14  0.2 2022 ~  C8K EA5CI IM98",
+  "160445 -17 -0.1 2095 ~  CQ F6IJT IN88",
+  "160445 -20  0.1 1428 ~  OE3RWR EA1AS +04"
+ ],
+ "freq_khz": 14074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r05/recordings/05_20m_thomas0177-ddns-net-8074"
+}

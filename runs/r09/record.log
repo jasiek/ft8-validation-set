@@ -1,0 +1,91 @@
+07:03:10 recording 4 receivers from 06:03:45Z for 30 min; pskr topics ['20m', '30m']
+07:03:10 15 OpenWebRX confirmers
+07:03:11 [pskr] connected, subscribed ['pskr/filter/v2/20m/FT8/#', 'pskr/filter/v2/30m/FT8/#']
+07:03:16 [owrx] http://owrxbreezand.duckdns.org/ 20m: on SDR rtlsdr/915b04a5-31ff-4630-8f10-9140709d6911 center 13100000, FT8 started
+07:03:17 [owrx] https://sdr.s59ekl.si/ 20m: on SDR eb2cdf9e-8dd3-4dc7-aa0e-6a5d07f0911b/c0096b0a-aadd-4f84-9a90-5b898ef062c5 center 14200000, FT8 started
+07:03:18 [owrx] http://82.67.147.130:8080/ 20m: on SDR sdrplay/5673ff4a-8c76-4cb9-818e-935fc739549f center 14175000, FT8 started
+07:03:18 [owrx] https://websdr.dl8ldn.de/ 20m: on SDR 5de6783c-63e2-4078-94c7-2c6d19120ced/f36ad0dd-7d8d-4da9-acf1-893af2ddbff5 center 15000000, FT8 started
+07:03:19 [owrx] https://rxtb.hmpepca.com/ 20m: on SDR rtlsdr/20m_ft8 center 14074000, FT8 started
+07:03:19 [owrx] http://thomas0177.ddns.net:8077/ 20m: on SDR 90694028-61f2-47a0-95e3-1f306f8539c7/b20913dd-0be5-4c3d-a96c-3c476a5b7120 center 14000000, FT8 started
+07:03:20 [owrx] https://14alt266.freeboxos.fr/openwebrx/ 20m: on SDR airspy/20m center 14175000, FT8 started
+07:03:22 [owrx] https://bn-rx.bluecylabs.com/ 20m: on SDR rtlsdr/20m_ft8 center 14074000, FT8 started
+07:03:22 [owrx] https://sdr.vanish125.netcraze.pro/ 30m: on SDR sdrplay/30m center 10125000, FT8 started
+07:03:25 [owrx] http://yo2cps.go.ro:8073/ 20m: on SDR 299b853f-b39f-4744-ae29-1f4bca21e3aa/20m center 14200000, FT8 started
+07:03:26 [owrx] http://138.118.215.154:8073/ 20m: on SDR eed671ff-39cc-4652-8e4b-ee3a4c9a0719/19e52617-6137-48f7-8155-41593219bc1a center 14175000, FT8 started
+07:03:27 [owrx] https://sdr-serpuhov.ru/ 20m: on SDR de36664c-f692-4328-9397-3c8238a5f041/fe233231-5ef9-46fa-a37a-e25c9160d873 center 14400000, FT8 started
+07:03:27 [owrx] https://ub3aww.ru:8073/ 20m: on SDR bc7eee29-8ba8-4696-a0b0-c5c7e5376f0b/6644e4e2-97d6-4a49-89ce-f096bb314421 center 13400000, FT8 started
+07:03:42 [owrx] http://nc-home.tgws.de:8773/ 20m: on SDR 12807b72-bfac-4aae-bce2-0dcd7e34632b/7af6217e-3ee5-4797-9462-14a546473a47 center 14000000, FT8 started
+07:03:44 [owrx] https://sdr.wireless-access.de:9078/ 30m: on SDR 80537e3e-0875-4859-9a3f-cfcbf8c3e4f0/7cf366f3-c7b5-4857-a3cf-f0a79e80954c center 10100000, FT8 started
+07:03:45 [http://g4ahg.ddns.net:8073/] KiwiError('too_busy=4'); retry in 20s
+07:04:14 [pskr] 4523 spots so far; feed delay 1.1 min; stopping at 06:46:50Z
+07:05:14 [pskr] 8554 spots so far; feed delay 0.9 min; stopping at 06:46:41Z
+07:06:14 [pskr] 12664 spots so far; feed delay 1.3 min; stopping at 06:47:01Z
+07:07:15 [pskr] 17199 spots so far; feed delay 1.1 min; stopping at 06:46:51Z
+07:08:15 [pskr] 20481 spots so far; feed delay 1.3 min; stopping at 06:47:01Z
+07:09:15 [pskr] 24200 spots so far; feed delay 0.9 min; stopping at 06:46:41Z
+07:10:15 [pskr] 28222 spots so far; feed delay 0.9 min; stopping at 06:46:42Z
+07:11:15 [pskr] 33144 spots so far; feed delay 0.8 min; stopping at 06:46:31Z
+07:12:15 [pskr] 37888 spots so far; feed delay 0.9 min; stopping at 06:46:41Z
+07:13:17 [pskr] 43587 spots so far; feed delay 1.0 min; stopping at 06:46:47Z
+07:14:17 [pskr] 49416 spots so far; feed delay 1.0 min; stopping at 06:46:48Z
+07:15:17 [pskr] 54165 spots so far; feed delay 1.0 min; stopping at 06:46:48Z
+07:16:17 [pskr] 59314 spots so far; feed delay 1.0 min; stopping at 06:46:43Z
+07:17:17 [pskr] 64478 spots so far; feed delay 0.8 min; stopping at 06:46:33Z
+07:18:17 [pskr] 69993 spots so far; feed delay 1.0 min; stopping at 06:46:48Z
+07:19:17 [pskr] 75526 spots so far; feed delay 1.2 min; stopping at 06:46:59Z
+07:20:17 [pskr] 80364 spots so far; feed delay 0.8 min; stopping at 06:46:34Z
+07:21:22 [pskr] 84977 spots so far; feed delay 1.0 min; stopping at 06:46:44Z
+07:22:04 [owrx] https://bn-rx.bluecylabs.com/: ConnectionError("server closed: b''"); reconnecting in 15 s
+07:22:20 [owrx] https://bn-rx.bluecylabs.com/: <HTTPError 502: 'Bad Gateway'>; reconnecting in 30 s
+07:22:22 [pskr] 90040 spots so far; feed delay 0.9 min; stopping at 06:46:39Z
+07:22:51 [owrx] https://bn-rx.bluecylabs.com/: <HTTPError 502: 'Bad Gateway'>; reconnecting in 60 s
+07:23:22 [pskr] 95602 spots so far; feed delay 0.7 min; stopping at 06:46:29Z
+07:23:51 [owrx] https://bn-rx.bluecylabs.com/: <HTTPError 502: 'Bad Gateway'>; reconnecting in 120 s
+07:24:23 [pskr] 102149 spots so far; feed delay 0.7 min; stopping at 06:46:30Z
+07:25:23 [pskr] 108382 spots so far; feed delay 1.0 min; stopping at 06:46:45Z
+07:25:52 [owrx] https://bn-rx.bluecylabs.com/: <HTTPError 502: 'Bad Gateway'>; reconnecting in 120 s
+07:26:23 [pskr] 114156 spots so far; feed delay 0.7 min; stopping at 06:46:30Z
+07:27:23 [pskr] 120336 spots so far; feed delay 0.7 min; stopping at 06:46:30Z
+07:28:00 [owrx] https://bn-rx.bluecylabs.com/ 20m: on SDR rtlsdr/20m_ft8 center 14074000, FT8 started
+07:28:09 [owrx] http://82.67.147.130:8080/: SDR moved off 20m by someone else; stopping
+07:28:09 [owrx] http://82.67.147.130:8080/ 20m: 1860 decodes, 1 session(s)
+07:28:24 [pskr] 125769 spots so far; feed delay 1.2 min; stopping at 06:46:55Z
+07:29:24 [pskr] 131193 spots so far; feed delay 0.8 min; stopping at 06:46:35Z
+07:30:24 [pskr] 137464 spots so far; feed delay 1.0 min; stopping at 06:46:46Z
+07:31:24 [pskr] 142518 spots so far; feed delay 1.4 min; stopping at 06:47:11Z
+07:32:24 [pskr] 148692 spots so far; feed delay 0.6 min; stopping at 06:46:21Z
+07:33:25 [pskr] 154625 spots so far; feed delay 0.6 min; stopping at 06:46:22Z
+07:33:46 [01 20m] done: 120 slots
+07:33:46 [00 20m] done: 120 slots
+07:33:46 [03 30m] done: 120 slots
+07:33:46 [02 20m] done: 117 slots
+07:34:25 [owrx] https://14alt266.freeboxos.fr/openwebrx/: SDR moved off 20m by someone else; stopping
+07:34:26 [owrx] https://14alt266.freeboxos.fr/openwebrx/ 20m: 1354 decodes, 1 session(s)
+07:34:30 [pskr] 160077 spots so far; feed delay 0.8 min; stopping at 06:46:36Z
+07:34:56 [owrx] http://thomas0177.ddns.net:8077/ 20m: 571 decodes, 1 session(s)
+07:34:56 [owrx] http://nc-home.tgws.de:8773/ 20m: 894 decodes, 1 session(s)
+07:34:56 [owrx] http://yo2cps.go.ro:8073/ 20m: 2921 decodes, 1 session(s)
+07:34:56 [owrx] http://owrxbreezand.duckdns.org/ 20m: 176 decodes, 1 session(s)
+07:34:56 [owrx] https://sdr.wireless-access.de:9078/ 30m: 1099 decodes, 1 session(s)
+07:34:56 [owrx] https://sdr.s59ekl.si/ 20m: 763 decodes, 1 session(s)
+07:34:56 [owrx] https://sdr-serpuhov.ru/ 20m: 4138 decodes, 1 session(s)
+07:34:56 [owrx] https://ub3aww.ru:8073/ 20m: 2655 decodes, 1 session(s)
+07:34:57 [owrx] http://138.118.215.154:8073/ 20m: 1925 decodes, 1 session(s)
+07:34:57 [owrx] https://sdr.vanish125.netcraze.pro/ 30m: 487 decodes, 1 session(s)
+07:34:57 [owrx] https://rxtb.hmpepca.com/ 20m: 3 decodes, 1 session(s)
+07:34:58 [owrx] https://websdr.dl8ldn.de/ 20m: 1808 decodes, 1 session(s)
+07:34:58 [owrx] https://bn-rx.bluecylabs.com/ 20m: 147 decodes, 2 session(s)
+07:34:58 audio done; capturing spots for 720s after the last slot, plus the feed's delay
+07:35:30 [pskr] 166067 spots so far; feed delay 0.7 min; stopping at 06:46:26Z
+07:36:30 [pskr] 171649 spots so far; feed delay 1.2 min; stopping at 06:46:57Z
+07:37:30 [pskr] 178307 spots so far; feed delay 0.8 min; stopping at 06:46:31Z
+07:38:31 [pskr] 183846 spots so far; feed delay 1.0 min; stopping at 06:46:43Z
+07:39:31 [pskr] 190347 spots so far; feed delay 0.8 min; stopping at 06:46:32Z
+07:40:31 [pskr] 196352 spots so far; feed delay 0.7 min; stopping at 06:46:27Z
+07:41:31 [pskr] 202172 spots so far; feed delay 0.7 min; stopping at 06:46:27Z
+07:42:31 [pskr] 208939 spots so far; feed delay 0.7 min; stopping at 06:46:28Z
+07:43:32 [pskr] 216957 spots so far; feed delay 0.9 min; stopping at 06:46:38Z
+07:44:32 [pskr] 223777 spots so far; feed delay 1.1 min; stopping at 06:46:53Z
+07:45:32 [pskr] 230153 spots so far; feed delay 1.0 min; stopping at 06:46:44Z
+07:46:32 [pskr] 236003 spots so far; feed delay 0.8 min; stopping at 06:46:34Z
+07:46:37 [pskr] done: 236700 spots -> /Users/jps/github/ft8-validation-set/runs/r09/pskr_spots.jsonl (feed delay 0.8 min)

@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR, EA2RCF Radioclub Foronda. | Vitoria-Gasteiz, Spain",
+ "lat": 42.859133,
+ "lon": -2.681861,
+ "label": "0-30 MHz SDR, EA2RCF Radioclub Foronda. | Vitoria-Gasteiz, Spain",
+ "version": "1.902.0",
+ "url": "http://kiwi.ea2rcf.org:8073/",
+ "type": "KiwiSDR",
+ "grid": "IN82pu",
+ "gps_good": "0",
+ "loc_check": "2 km from IN82pu centre (limit 14)",
+ "band": "30m",
+ "probe_decodes": 9,
+ "probe_sample": [
+  "195530  -8 -0.3 1194 ~  CQ KE4YOG FM15",
+  "195530  -7  0.3 1321 ~  EA4IRX TF4CU RR73",
+  "195530 -12  0.3 1919 ~  CQ G8TV IO80",
+  "195530  -7  0.1 1989 ~  F5RAV NM3B RRR",
+  "195530  -8  0.3  958 ~  IU1CIW N0YO EM98"
+ ],
+ "freq_khz": 10136.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r12/recordings/02_30m_kiwi-ea2rcf-org-8073"
+}

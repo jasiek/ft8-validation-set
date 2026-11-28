@@ -1,0 +1,21 @@
+spots indexed: 236471 for 1681 (band, call) pairs; reporters per band: 20m=1520, 30m=929
+xconf pool: 19 receivers in 1 run folder(s), 24535 confirming decodes
+
+station                                    band   dec    slot   xconf  active  repeat  unconf     n/a  conf%
+00_20m_77-160-7-126-8073                    20m  1926    1466     366      11       0       0      83  100.0%
+01_20m_90-46-27-243-8073                    20m  2312    1700     490      26       0       1      95  100.0%
+02_20m_g4ahg-ddns-net-8073                  20m  1349    1001     273       2       0       3      70  99.8%
+03_30m_kiwisdr-tko-zlwan-net-8073           30m  3029    2106     227     641       0       1      54  100.0%
+TOTAL                                            8616    6273    1356     680       0       5     302  99.9%
+
+of checkable decodes: slot-confirmed 75.5%, xconf-only 16.3%, active-only 8.2%, repeat-only 0.0%, unconfirmed 0.1%
+in slots shared with a receiver >= 50 km away: 8616 decodes, cross-confirmed 5857 (68.0%); of 8314 checkable: slot 6273 (75.5%), confirmed (slot or xconf) 7629 (91.8%)
+slot matches only from reporters within 50 km (not counted as `slot`): 2
+per-receiver freq offset vs spots (Hz): 00=+0, 01=+0, 02=+35, 03=+0
+
+unconfirmed:
+  01_20m_90-46-27-243-8073       261118_060430  2881.0  HD2RYL ZF4YKK R GE83
+  02_20m_g4ahg-ddns-net-8073     261118_060645   825.0  XZ6ZTX CS8CLE 599 7849
+  02_20m_g4ahg-ddns-net-8073     261118_060845   720.0  UC6EML ZK8YPA JR77
+  02_20m_g4ahg-ddns-net-8073     261118_061145  2810.0  CQ FQ3AVZ BA06
+  03_30m_kiwisdr-tko-zlwan-net-8 261118_062015  2050.0  TNX 73 GL

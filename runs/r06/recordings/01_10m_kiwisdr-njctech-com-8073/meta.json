@@ -1,0 +1,23 @@
+{
+ "station": "0-30 MHz SDR | Sutton, MA USA",
+ "lat": 42.11,
+ "lon": -71.71,
+ "label": "0-30 MHz SDR | Sutton, MA USA",
+ "version": "1.902.0",
+ "url": "http://kiwisdr.njctech.com:8073/",
+ "type": "KiwiSDR",
+ "grid": "FN42dc",
+ "gps_good": "8",
+ "loc_check": "1 km from FN42dc centre (limit 14)",
+ "band": "10m",
+ "probe_decodes": 14,
+ "probe_sample": [
+  "170130  -7  0.2 1498 ~  CQ AG6X DM12",
+  "170130   7  0.3 1859 ~  Z21ML W7VA -17",
+  "170130  23  0.5 2956 ~  CQ DX AA6MU CM87",
+  "170130  -6  0.2  609 ~  N6AV C8K -07",
+  "170130  -1  0.6 2521 ~  K5TC <...> -15"
+ ],
+ "freq_khz": 28074.0,
+ "dir": "/Users/jps/github/ft8-validation-set/runs/r06/recordings/01_10m_kiwisdr-njctech-com-8073"
+}
